@@ -1,0 +1,53 @@
+name: Build MICRODOSE for Mac (AU + VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Configure (universal: Apple Silicon + Intel)"
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Sign (ad-hoc) and package
+        run: |
+          A=build/Microdose_artefacts/Release
+          mkdir -p dist/MICRODOSE
+          cp -R "$A/AU/MICRODOSE.component" "$A/VST3/MICRODOSE.vst3" dist/MICRODOSE/
+          cp -R "$A/Standalone/MICRODOSE.app" dist/MICRODOSE/
+          for b in dist/MICRODOSE/MICRODOSE.component dist/MICRODOSE/MICRODOSE.vst3 dist/MICRODOSE/MICRODOSE.app; do codesign --force --deep --sign - "$b"; done
+          cp INSTALL.txt dist/MICRODOSE/
+          cd dist && ditto -c -k --sequesterRsrc --keepParent MICRODOSE MICRODOSE-mac.zip
+
+      - name: Validate the Audio Unit (auval)
+        continue-on-error: true
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R dist/MICRODOSE/MICRODOSE.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 3
+          auval -v aumu Mdos Ebmi
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: MICRODOSE-mac
+          path: dist/MICRODOSE-mac.zip
+
+      - name: Publish as a release (main branch)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: MICRODOSE build ${{ github.run_number }}
+          body: Universal macOS build (Apple Silicon + Intel). Download MICRODOSE-mac.zip below, then follow INSTALL.txt inside it.
+          files: dist/MICRODOSE-mac.zip
