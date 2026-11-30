@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICRODOSE acid bass</title>
+<style>@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-Medium.ttf") format("truetype");font-weight:500}@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype");font-weight:600}@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-Bold.ttf") format("truetype");font-weight:700}@font-face{font-family:"Michroma";src:url("fonts/Michroma-Regular.ttf") format("truetype")}@font-face{font-family:"Share Tech Mono";src:url("fonts/ShareTechMono-Regular.ttf") format("truetype")}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Michroma&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Faditjah';src:url(data:font/otf;base64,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) format('opentype');font-display:block}
+
+/* VOICE: a real object photographed on a desk, not an interface
+   IDEA: a powder-coated acid-yellow bass line box with black end cheeks and a front lip
+   PICTURE: the hardware itself — grain, screws, rubber buttons, LED lenses, smoked step window, backlit LCD
+   COLOUR and TYPE: acid yellow coat, black print, amber LEDs, yellow-green LCD; Michroma logo, Barlow Condensed print, Share Tech Mono LCD
+   LAYOUT: desk → device (cheeks, panel, lip) → printed manual notes beneath */
+:root{color-scheme:dark;--ink:#111;--print:#111;--led:#ff6a1a;--red:#ff2e2e;--acid:#ffd60a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:#111;font:600 15px/1.4 "Barlow Condensed",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse 90% 60% at 50% 30%,#3b3833 0%,#1d1c1a 60%,#0f0e0d 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.35;mix-blend-mode:overlay}
+.wrap{max-width:1300px;margin:0 auto;padding:clamp(18px,4vw,56px) max(2.5vw,6px) 40px}
+.device{position:relative;padding:0 clamp(14px,2.2vw,30px);filter:drop-shadow(0 38px 30px rgba(0,0,0,.55)) drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+.cheek{position:absolute;top:-6px;bottom:0;width:clamp(16px,2.4vw,32px);border-radius:9px;background:linear-gradient(90deg,#3a3a3a 0%,#161616 22%,#0b0b0b 60%,#1e1e1e 92%,#2c2c2c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 10px rgba(0,0,0,.6)}
+.cheek::after{display:none;content:"";position:absolute;left:18%;right:18%;top:10px;bottom:10px;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.cheek.l{left:0;box-shadow:inset -5px 0 6px -2px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14)}.cheek.r{right:0;box-shadow:inset 5px 0 6px -2px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14)}
+.box{position:relative;z-index:1;border-radius:3px 3px 0 0;padding:clamp(16px,2.4vw,30px) clamp(14px,2.4vw,32px) clamp(18px,2.4vw,28px);
+ background:linear-gradient(172deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 30%,rgba(0,0,0,0) 72%,rgba(0,0,0,.12) 100%),#f6c80d;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(120,90,0,.55),inset 0 -2px 0 rgba(0,0,0,.25)}
+.lip{position:relative;z-index:1;height:clamp(26px,3vw,36px);background:linear-gradient(180deg,#a88400 0%,#d6a800 16%,#b89000 70%,#7a5e00 100%);border-radius:0 0 6px 6px;box-shadow:inset 0 1px 0 rgba(255,240,170,.55),inset 0 -2px 3px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.lip span{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.32em;color:rgba(30,22,0,.75);text-shadow:0 1px 0 rgba(255,230,140,.35)}
+
+.box::before,.lip::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fafafa 0%,#c4c7ca 35%,#7d8186 80%,#55595e 100%);box-shadow:0 1px 1px rgba(255,255,255,.6),0 -1px 1px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(0,0,0,.4)}
+.screw::before,.screw::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:1.6px;margin:-.8px 0 0 -3.5px;background:#3a3d41;border-radius:1px;box-shadow:0 .5px 0 rgba(255,255,255,.5);transform:rotate(28deg)}
+.screw::after{transform:rotate(118deg)}
+.s1{top:8px;left:8px}.s2{top:8px;right:8px}.s3{bottom:8px;left:8px}.s4{bottom:8px;right:8px}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:18px;padding:0 10px}
+.brand{display:flex;align-items:center;gap:14px}
+.smile{width:clamp(54px,7vw,72px);height:auto;flex:none;transform-origin:50% 50%;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.4))}
+.smile.bump{animation:bump .16s ease-out}
+@keyframes bump{40%{transform:scale(1.1) rotate(-6deg)}}
+h1{font:400 clamp(24px,4.2vw,42px)/1 "Michroma",sans-serif;margin:0;letter-spacing:.04em;color:#111;text-shadow:0 1px 0 rgba(255,240,170,.5)}
+h1 i{font-style:normal;color:#f0c20c;-webkit-text-stroke:1.4px #111;text-shadow:none}
+.sub{margin:6px 0 0;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#111;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{background:#111;color:#f0c20c;padding:1px 7px;letter-spacing:.12em}
+.lcd{position:relative;width:min(230px,100%);height:58px;padding:7px 12px;border-radius:3px;background:linear-gradient(180deg,#bcd56f,#a2bf4e 60%,#93b043);box-shadow:0 0 0 3px #1a1a1a,0 0 0 4px rgba(255,255,255,.4),inset 0 3px 6px rgba(0,0,0,.45);font:400 19px/22px "Share Tech Mono",monospace;color:#1d2909;display:flex;flex-direction:column;justify-content:center;overflow:hidden;text-shadow:1px 1px 0 rgba(30,45,8,.18)}
+.lcd span{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 38%,transparent 39%);pointer-events:none}
+.tr{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+button,select,input{font:700 14px "Barlow Condensed",sans-serif}
+button{position:relative;min-height:36px;padding:0 13px;border:0;border-radius:4px;background:linear-gradient(180deg,#4a4c50 0%,#2c2e31 55%,#222326 100%);color:#e8e8e6;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 1px #000,0 3px 0 #050505,0 5px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.4)}
+button:active{transform:translateY(2px);box-shadow:0 0 0 1px #000,0 1px 0 #050505,0 2px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+button:disabled{opacity:.5;cursor:default}
+.led::before,#play::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:radial-gradient(circle at 35% 30%,#7a2a20,#2a0a06 70%);box-shadow:inset 0 1px 1px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12)}
+.led.on::before,#play.on::before{background:radial-gradient(circle at 35% 30%,#fff1d8,#ff4a2a 45%,#c01400 90%);box-shadow:0 0 6px 2px rgba(255,60,30,.8),0 0 14px rgba(255,60,30,.5)}
+button:focus-visible,select:focus-visible,input:focus-visible,.kn:focus-visible{outline:2px solid #111;outline-offset:3px}
+#play{min-width:110px;min-height:48px;font-size:17px;border-radius:5px;background:linear-gradient(180deg,#e2463a 0%,#b51d14 55%,#9a140d 100%);color:#fff;box-shadow:0 0 0 1px #3a0503,0 4px 0 #3d0604,0 7px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 4px rgba(0,0,0,.35)}
+select,input[type=number],input[type=text]{min-height:36px;border:0;border-radius:2px;padding:0 8px;font:400 17px "Share Tech Mono",monospace;color:#1d2909;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 40%,transparent 41%),linear-gradient(180deg,#bcd56f,#9fbc4b);box-shadow:0 0 0 2px #1a1a1a,0 0 0 3px rgba(255,255,255,.35),inset 0 2px 4px rgba(0,0,0,.4)}
+select{padding-right:22px;appearance:none;-webkit-appearance:none;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 40%,transparent 41%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%231d2909'/%3E%3C/svg%3E") no-repeat right 7px center,linear-gradient(180deg,#bcd56f,#9fbc4b)}
+option,optgroup{background:#1a1a1a;color:#e8e8e6}
+input[type=number]{width:78px}
+label.f{display:flex;flex-direction:column;font:700 11.5px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#111;gap:6px}
+.banks{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:18px}
+.bank{position:relative;border-top:2px solid #111;border-left:1px solid rgba(17,17,17,.55);padding:0 10px 6px;margin-top:8px}
+.bank h2{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:8px;align-items:center;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.22em;margin:-10px 0 6px -11px;padding:2px 9px 2px 8px;background:#111;color:#f0c20c}
+.kns{display:flex;flex-wrap:wrap;gap:2px 8px}
+.kn{width:78px;text-align:center;cursor:ns-resize;touch-action:none;user-select:none;padding:4px 0 2px;border-radius:6px}
+.kr{position:relative;width:72px;height:72px;margin:0 auto}
+.kr::before{content:"";position:absolute;left:14px;right:10px;top:20px;bottom:4px;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.42),rgba(0,0,0,0) 68%);filter:blur(2px)}
+.tk{position:absolute;inset:0;width:100%;height:100%}
+.tk line{stroke:#111;stroke-width:2.2;stroke-linecap:butt}
+.tk line.top{stroke-width:4.2}
+.kk{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#e6e6e2 0%,#cbccc7 45%,#aeafaa 78%,#8e8f8a 100%);box-shadow:0 5px 5px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.55),inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 4px rgba(0,0,0,.25)}
+.cw{position:absolute;inset:0;overflow:hidden;border-radius:50%;filter:drop-shadow(0 2.5px 2px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(0,0,0,.35))}
+.rot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lt{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.6),rgba(255,255,255,0) 40%),radial-gradient(circle at 70% 85%,rgba(0,0,0,.16),rgba(0,0,0,0) 55%)}
+.kn b{display:none}
+.kn span{display:block;margin-top:3px;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#111;white-space:nowrap}
+.sw{display:flex;gap:6px}.sw button{min-height:24px;padding:0 9px;font-size:11.5px}
+.era{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.era button{min-height:28px;padding:0 9px;font-size:11.5px}
+.starter{margin-top:22px}
+.starter .row{align-items:flex-end}
+.seq{margin-top:24px;border-top:2px solid #111;border-left:1px solid rgba(17,17,17,.55);padding:0 10px 4px;position:relative}
+.seq>h2,.lower h2{display:inline-flex;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.22em;margin:-10px 0 8px -11px;padding:2px 9px 2px 8px;background:#111;color:#f0c20c}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end;margin-bottom:12px}
+.bar .sp{flex:1}
+.slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{min-width:42px;padding:0 6px}
+.scroll{overflow-x:auto;position:relative;border-radius:5px;padding:12px 12px 8px;background:radial-gradient(ellipse at 50% 0%,#1d1a17,#0a0908 70%);box-shadow:0 0 0 4px #1b1b1b,0 0 0 5px rgba(255,255,255,.45),0 -1px 0 5px rgba(0,0,0,.35),inset 0 4px 12px rgba(0,0,0,.95)}
+.scroll::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.02) 34%,transparent 34.2%),linear-gradient(180deg,rgba(255,255,255,.04),transparent 18%)}
+#grid{display:grid;grid-template-columns:86px repeat(16,minmax(32px,1fr));gap:4px 5px;min-width:680px;user-select:none}
+.rl{font:600 12.5px "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:4px;padding-right:4px;white-space:nowrap;color:#8d8a84}
+.rl.tonic{color:#e9e6df}.rl em{font:400 11px "Share Tech Mono",monospace;font-style:normal;margin-left:auto}
+.rl.guc{color:#ff7a62}.rl b{color:var(--red);font-size:10px}
+.c{height:18px;margin:2px 0;background:radial-gradient(ellipse at 50% 30%,#2a1a12,#160c07 75%);border-radius:3px;cursor:pointer;position:relative;font:700 11px/18px "Barlow Condensed",sans-serif;text-align:center;color:#2a0f02;box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.05)}
+.c.tr{background:radial-gradient(ellipse at 50% 30%,#3a2618,#1f130b 75%)}
+.c.gc{background:radial-gradient(ellipse at 50% 30%,#3d1712,#200a07 75%)}
+.c:nth-child(17n+6),.c:nth-child(17n+10),.c:nth-child(17n+14){margin-left:4px}
+.c.x{opacity:.3}
+.c.on{background:radial-gradient(ellipse at 50% 40%,#fff3d6 0%,#ffb066 22%,#ff6a1a 55%,#c43c00 100%);box-shadow:0 0 6px rgba(255,106,26,.95),0 0 16px rgba(255,106,26,.5),inset 0 -1px 2px rgba(120,30,0,.6)}
+.c.on.ac{background:radial-gradient(ellipse at 50% 40%,#ffe8e0 0%,#ff7a6a 22%,#ff2e2e 55%,#a80000 100%);box-shadow:0 0 7px rgba(255,46,46,.95),0 0 18px rgba(255,46,46,.55),inset 0 -1px 2px rgba(90,0,0,.6)}
+.c.tie{background:radial-gradient(ellipse at 50% 40%,#c86a2a,#7a3410 80%);box-shadow:0 0 5px rgba(255,106,26,.35)}
+.c.sl::after{content:"";position:absolute;right:-7px;top:50%;width:10px;height:3px;background:#ffe14a;transform:translateY(-50%);z-index:1;box-shadow:0 0 6px rgba(255,214,10,.9);border-radius:2px}
+.c.ph{outline:1.5px solid rgba(255,255,255,.75);outline-offset:1px}
+.cr{height:24px;line-height:24px;font-size:11px;letter-spacing:.08em;color:#6e6a63;background:linear-gradient(180deg,#3a3b3e,#232427);box-shadow:0 0 0 1px #000,0 2px 0 #000,inset 0 1px 0 rgba(255,255,255,.12)}
+.cr.y{color:#ffe14a;text-shadow:0 0 6px rgba(255,214,10,.9)}.cr.ya{color:#ff6a5a;text-shadow:0 0 6px rgba(255,46,46,.95)}
+.num{background:none;box-shadow:none;color:#77736c;cursor:default;font:400 12px/14px "Share Tech Mono",monospace;height:30px;padding-top:12px}
+.num::before{content:"";position:absolute;left:50%;top:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a2412,#1e0904 70%);box-shadow:inset 0 1px 1px #000}
+.num.ph{outline:none;color:#ffb27a}.num.ph::before{background:radial-gradient(circle at 35% 30%,#fff1d8,#ff7a2a 45%,#c43c00 90%);box-shadow:0 0 6px 2px rgba(255,106,26,.85)}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:24px}
+.lower .bank{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+#cents{width:100%}
+.steps{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#111;margin:8px 0 0}
+#keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(25px,1fr));gap:4px;margin-top:4px;padding:8px 8px 12px;background:linear-gradient(#0c0c0c,#1a1a1a);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 1px 0 1px rgba(255,255,255,.4),inset 0 3px 6px #000}
+#keys button{height:76px;padding:0 0 8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:700 12px "Barlow Condensed",sans-serif;color:#3a3a36;letter-spacing:.04em;background:linear-gradient(180deg,#d9d9d3 0%,#fbfbf7 8%,#f1f1ec 70%,#dcdcd5 100%);border-radius:2px 2px 5px 5px;box-shadow:0 0 0 1px #000,0 5px 0 #8c8c84,0 6px 0 #000,0 9px 6px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.06)}
+#keys button.t0{background:linear-gradient(180deg,#c9561a 0%,#ff8a3d 8%,#f26a1f 70%,#d4550f 100%);color:#2a1104;box-shadow:0 0 0 1px #000,0 5px 0 #8a3207,0 6px 0 #000,0 9px 6px rgba(0,0,0,.5)}
+#keys button.dn{transform:translateY(4px);box-shadow:0 0 0 1px #000,0 1px 0 #8c8c84,0 2px 0 #000,0 3px 3px rgba(0,0,0,.5);filter:brightness(.94)}
+#stat{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#111}
+#kbo{font:700 11px "Barlow Condensed",sans-serif;color:#f0c20c;letter-spacing:.12em}
+.manual{max-width:1100px;margin:34px auto 0;padding:0 clamp(10px,3vw,40px);color:#bdb8ad;font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.manual h3{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f0c20c;margin:0 0 6px}
+.manual p{margin:0 0 14px;max-width:80ch}
+.pmeta{display:block;font:400 14px "Share Tech Mono",monospace;color:#f0c20c;margin-bottom:2px}
+.hint b{color:var(--red)}
+@media(max-width:900px){.banks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.banks .bank:first-child{grid-column:1/-1}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.banks{grid-template-columns:minmax(0,1fr)}.kn{width:72px}.top{padding:0}.lcd{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){.smile.bump{animation:none}}
+
+h1{font-family:"Faditjah","Michroma",sans-serif;font-weight:400;font-size:clamp(32px,5.4vw,58px);letter-spacing:.02em;line-height:1}
+h1 i{color:#b3140f;-webkit-text-stroke:0}
+.sub,.sub .badge{font-family:"Faditjah","Barlow Condensed",sans-serif;font-weight:400;font-synthesis:none}
+.sub{font-size:13px;letter-spacing:.08em}
+
+/* 3D stage */
+:root{--cw:clamp(16px,2.4vw,30px);--T:46px}
+.wrap{perspective:2600px;perspective-origin:50% 72%;overflow:visible;max-width:1200px}
+.stage{transform-style:preserve-3d;pointer-events:none;padding:0 5.5%}
+.device,.device *{pointer-events:auto}
+.floor,.gshadow,.box::before,.lip::before,.kr::before,.hl,.st,.sk{pointer-events:none!important}
+.stage *{transform-style:preserve-3d}
+.device{filter:none;padding:0 var(--cw);transform:rotateX(26deg);transform-origin:50% 50%}
+.floor{position:absolute;left:-18vw;right:-18vw;top:-140px;bottom:-300px;transform:translateZ(calc(var(--T) * -1));pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 50%,#4a4640 0%,#2c2a27 45%,rgba(20,19,18,0) 78%)}
+.gshadow{position:absolute;left:calc(var(--cw) - 10px);right:calc(var(--cw) - 10px);top:30px;bottom:-34px;transform:translateZ(calc(var(--T) * -1 + 1px));background:rgba(0,0,0,.82);filter:blur(22px);border-radius:30px;pointer-events:none}
+.cheek{top:-2px;bottom:0;width:var(--cw);border-radius:4px;transform:translateZ(12px);background:linear-gradient(90deg,#2e2e2e 0%,#191919 30%,#101010 70%,#1c1c1c 100%)}
+.cheek::before{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--T) + 12px);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(180deg,#232323,#0a0a0a);border-radius:0 0 4px 4px}
+.box{border-radius:2px}
+.box::before,.lip::before{mix-blend-mode:normal;opacity:.16}
+.lip{position:absolute;left:var(--cw);right:var(--cw);top:100%;height:var(--T);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 3px 3px}
+.lip span{transform:none}
+/* knobs */
+.kr::before{left:12px;right:6px;top:22px;bottom:2px;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.5),rgba(0,0,0,0) 68%);filter:blur(3px)}
+.kk{position:absolute;inset:10px;border-radius:50%;background:none;box-shadow:none}
+.st{position:absolute;left:50%;top:50%;transform-origin:50% 0;backface-visibility:hidden}
+.sk{position:absolute;inset:0;border-radius:50%;transform:translateZ(7px);background:radial-gradient(circle at 40% 32%,#f2f2ef 0%,#d6d6d2 50%,#b9bab5 85%,#a8a9a4 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.capz{position:absolute;inset:8px;transform:translateZ(17px)}
+.rot{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f4f4f1 0%,#e3e3df 60%,#cfcfca 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.rot::after{content:"";position:absolute;left:50%;top:2px;width:4px;height:13px;margin-left:-2px;border-radius:2px;background:#fdfdfb;box-shadow:0 0 0 1px #8f908b,inset 0 1px 1px rgba(0,0,0,.25)}
+.hl{position:absolute;inset:8px;border-radius:50%;transform:translateZ(17.2px);pointer-events:none;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),radial-gradient(circle at 68% 80%,rgba(0,0,0,.12),rgba(0,0,0,0) 55%)}
+/* buttons with real caps */
+button{transform:translateZ(4px);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.35)}
+button::after{content:"";position:absolute;left:0;right:0;top:100%;height:4px;transform-origin:50% 0;transform:rotateX(-90deg);background:#0b0b0c;border-radius:0 0 3px 3px}
+button:active{transform:translateZ(1.5px);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.12)}
+#play{transform:translateZ(7px);box-shadow:0 0 0 1px #3a0503,inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 4px rgba(0,0,0,.3)}
+#play::after{height:7px;background:linear-gradient(#7a0d08,#4a0604)}
+#play:active{transform:translateZ(3px)}
+#keys button{transform:translateZ(9px);box-shadow:0 0 0 1px #000,inset 0 -6px 0 rgba(0,0,0,.05)}
+#keys button::after{height:9px;background:linear-gradient(#cfcfc8,#9a9a92)}
+#keys button.t0::after{background:linear-gradient(#d4550f,#8a3207)}
+#keys button.dn{transform:translateZ(3px);filter:none;box-shadow:0 0 0 1px #000}
+.sw button{transform:translateZ(3px)}.sw button::after{height:3px}
+.device,.device *{pointer-events:none}
+.device button,.device select,.device input,.device .kn,.device .kr,.device .kk,.device .capz,.device .rot,#grid .c,.device .scroll{pointer-events:auto}
+@media(max-width:760px){.stage{padding:0}.device{transform:none;margin-top:0}.wrap{perspective:6500px;perspective-origin:50% 72%}}
+
+.cheek::after{display:block;content:"";position:absolute;top:0;bottom:0;left:auto;right:auto;width:calc(var(--T) + 12px);border-radius:0;background:linear-gradient(180deg,#1b1b1b,#060606);backface-visibility:hidden}
+.cheek.l::after{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.cheek.r::after{left:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.wrap{cursor:grab}body.orbiting,body.orbiting *{cursor:grabbing!important;user-select:none}
+.view{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px auto 0;padding:8px 12px;width:max-content;max-width:100%;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.view span{font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f0c20c;margin-right:4px}
+.view button{transform:none;min-height:34px;min-width:40px;font-size:13px;box-shadow:0 0 0 1px #000,0 3px 0 #050505,inset 0 1px 0 rgba(255,255,255,.2)}
+.view button::after{display:none}
+.view button:active{transform:translateY(2px)}
+html{overflow-x:clip}
+
+/* black knobs */
+.kr::before{background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.6),rgba(0,0,0,0) 68%)}
+.sk{background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),repeating-conic-gradient(#2c2d31 0 5deg,#141518 5deg 10deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.18)}
+.capz{border-radius:50%}
+.disc{position:absolute;inset:8.5px;transform:translateZ(.3px);border-radius:50%;background:conic-gradient(from 20deg,#8d9196,#eef0f2 10%,#9a9ea3 22%,#d9dce0 36%,#878b90 50%,#f2f4f6 62%,#9da1a6 76%,#dde0e3 88%,#8d9196),radial-gradient(circle,#c8cbcf,#8d9196);box-shadow:0 0 0 1px #000,inset 0 1px 2px rgba(0,0,0,.45)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,.05) 0 1px,rgba(255,255,255,.04) 1px 2px)}
+.rot{border-radius:50%;background:linear-gradient(#ffd9b5,#ff7a26 40%,#ff5a0a) no-repeat 50% 1px/4.5px 9px,radial-gradient(circle at 50% 42%,#3a3c41 0%,#1c1d20 55%,#0d0d0f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),inset 0 -1px 2px rgba(0,0,0,.8)}
+.rot::after{display:none}
+.hl{background:radial-gradient(circle at 33% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 82%,rgba(0,0,0,.25),rgba(0,0,0,0) 55%)}
+
+.banks{grid-template-columns:minmax(0,2fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.95fr)}
+.scled{display:inline-block;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a2412,#1e0904 70%);box-shadow:inset 0 1px 1px #000}
+.scled.on{background:radial-gradient(circle at 35% 30%,#fff1d8,#ff7a2a 45%,#c43c00 90%);box-shadow:0 0 6px 2px rgba(255,106,26,.85)}
+@media(max-width:1100px){.banks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.banks .bank:first-child{grid-column:auto}}
+@media(max-width:600px){.banks{grid-template-columns:minmax(0,1fr)}}
+
+.banks{grid-template-columns:minmax(0,2fr) minmax(0,1.25fr) minmax(0,1.25fr)}
+.banks .modfx{grid-column:1}.banks .scbank{grid-column:2/4}
+@media(max-width:1100px){.banks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.banks .bank:first-child{grid-column:1/-1}.banks .modfx,.banks .scbank{grid-column:auto}}
+@media(max-width:600px){.banks{grid-template-columns:minmax(0,1fr)}}
+
+.banks{grid-template-columns:minmax(0,1.7fr) minmax(0,1.25fr) minmax(0,1fr)}
+.banks .modfx,.banks .scbank{grid-column:auto}
+.c:nth-child(n){margin-left:0}
+#grid .gb{margin-left:3px}#grid .bb{margin-left:9px}
+#grid .bb::before{content:"";position:absolute;left:-6px;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.18)}
+.pages{display:flex;flex-wrap:wrap;gap:6px}.pages button{min-width:44px;padding:0 6px;font-size:12px}
+.pages button.pl{color:#ffb27a}
+@media(max-width:1100px){.banks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.banks .bank:first-child{grid-column:1/-1}}
+@media(max-width:600px){.banks{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="wrap">
+<div class="stage"><div class="device"><div class="floor"></div><div class="gshadow"></div><div class="cheek l"></div><div class="cheek r"></div>
+<div class="box"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+<div class="top">
+ <div class="brand"><svg class="smile" id="smile" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.6" fill="#fff200" stroke="#000" stroke-width="3.6"/><ellipse cx="36.7" cy="31.2" rx="5.9" ry="15" fill="#000"/><ellipse cx="63.3" cy="31.2" rx="5.9" ry="15" fill="#000"/><path d="M15.4 51.2C17 71.5 32 85.6 50 85.6S83 71.5 84.6 51.2" fill="none" stroke="#000" stroke-width="2.4"/><path d="M10.6 51.6Q15 49.9 20.2 49.6M89.4 51.6Q85 49.9 79.8 49.6" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round"/></svg><div><h1>MICRO<i>DOSE</i></h1><p class="sub"><span class="badge">MD-53</span>Microtonal bass line synthesizer</p></div></div>
+ <div class="lcd" aria-live="polite"><span id="lcd1">MD-53</span><span id="lcd2"></span></div>
+ <div class="tr">
+  <button id="play" aria-pressed="false">Play</button>
+  <label class="f">Tempo<input id="bpm" type="number" min="60" max="200" step="1"></label>
+  <label class="f">Octave<select id="trn"><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option></select></label>
+  <button id="midi" class="led">MIDI in</button>
+ </div>
+</div>
+<div class="banks">
+ <div class="bank"><h2>VOICE <span class="sw"><button class="led" data-w="0">Saw</button><button class="led" data-w="1">Sqr</button></span></h2><div class="kns" id="kvoice"></div></div>
+ <div class="bank"><h2>DRIVE</h2><div class="kns" id="kdrv"></div><div class="era" id="dtypes"></div></div>
+ <div class="bank"><h2>DELAY</h2><div class="kns" id="kdly"></div></div>
+ <div class="bank"><h2>VINTAGE</h2><div class="kns" id="kvin"></div><div class="era" id="era"></div></div>
+ <div class="bank modfx"><h2>MOD FX <span class="sw"><button class="led" data-fx="0">Off</button><button class="led" data-fx="1">Phaser</button><button class="led" data-fx="2">Flanger</button></span></h2><div class="kns" id="kmod"></div><div class="era"><button data-fxp="m">Moroder phase</button><button data-fxp="j">Jet flange</button></div></div>
+ <div class="bank scbank"><h2>SIDECHAIN <span class="sw"><button class="led" id="scon" aria-pressed="false">Kick</button></span><i class="scled" id="scled"></i></h2><div class="kns" id="ksc"></div></div>
+</div>
+<div class="bank starter"><h2>STARTER PATTERNS</h2>
+ <div class="row"><label class="f" style="flex:1 1 300px">Load into current slot<select id="pre"></select></label><button id="undo" disabled>Undo load</button></div>
+</div>
+<div class="seq"><h2>SEQUENCER</h2>
+ <div class="bar">
+  <span class="slots" id="slots"></span>
+  <label class="f">Meter<select id="ts"></select></label><label class="f">Length<select id="len"></select></label><span class="pages" id="pages"></span><button id="follow" class="led on">Follow</button>
+  <button id="rand">Random</button><button id="shl" aria-label="Shift left">◀</button><button id="shr" aria-label="Shift right">▶</button>
+  <button id="copy">Copy</button><button id="paste">Paste</button><button id="clr">Clear</button>
+  <span class="sp"></span><div class="kns" id="ktr"></div>
+ </div>
+ <div class="scroll"><div id="grid"></div></div>
+</div>
+<div class="lower">
+ <div class="bank"><h2>TUNING</h2>
+  <div class="row">
+   <label class="f">System<select id="sys"></select></label>
+   <label class="f">Makam / maqam<select id="mk"></select></label>
+   <label class="f">Karar<select id="tn"></select></label>
+   <label class="f">Oct<select id="to"><option>1</option><option>2</option><option>3</option></select></label>
+  </div>
+  <label class="f" style="margin-top:12px">Degree cents<input id="cents" type="text" inputmode="decimal"></label>
+  <p class="steps" id="steps"></p>
+ </div>
+ <div class="bank"><h2>KEYS <span id="kbo"></span></h2>
+  <div id="keys"></div>
+  <div class="row" style="margin-top:14px">
+   <label class="f">Loop<select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option></select></label>
+   <button id="exp">Export WAV</button><span id="stat"></span>
+  </div>
+ </div>
+</div>
+</div>
+<div class="lip"><span>MICRODOSE · MD-53 · 53-TET / 24-TET</span></div>
+</div></div>
+<div class="view" aria-label="View controls"><span>View</span><button data-v="l" aria-label="Spin left">⟲</button><button data-v="r" aria-label="Spin right">⟳</button><button data-v="u" aria-label="Tilt back">▲</button><button data-v="d" aria-label="Tilt forward">▼</button><button data-v="top">Top</button><button data-v="angle">Angle</button><button data-v="reset">Reset</button></div>
+<div class="manual">
+ <h3>Pattern notes</h3><p id="pdesc"></p>
+ <h3>Playing</h3>
+ <p class="hint">Click a cell to place a note, click it again for a rest. Accent is red, slide holds the gate and glides into the next note, tie extends the previous note. Lighter row = karar (tonic); <b>◆</b> row = güçlü / ghammaz (dominant), the note the melody leans on.</p>
+ <p class="hint">Keys A S D F G H J K L ; ' play scale degrees, Z/X shift octave, hold Shift for accent, Space plays/stops. Overlapping notes slide. Patterns run up to 64 steps over four pages (Follow flips pages with the playhead). Meter sets the bar length and beat grouping: the grid draws bar and beat lines from it, and the sidechain kick lands on every beat, including uneven aksak beats like 2+2+2+3. MIDI: C3 = tonic, each key up or down = the next scale degree. Drag knobs up/down (Shift for fine), double-click to reset. Drag the desk or any empty part of the panel to rotate the synth in 3D, double-click there to reset the view, or use the view buttons. Export saves the loop as a 24-bit WAV inside a .zip.</p>
+</div>
+</div>
+<script>
+/*ENGINE*/
+class Engine{
+constructor(sr,st){st=st||{};this.sr=sr;this.fs=sr*2;
+this.P=Object.assign({tune:0,cutoff:.35,reso:.7,envmod:.55,decay:.35,accent:.7,wave:0,slide:.35,vol:.8,drive:0,tone:.6,dtime:2,dfb:.35,dmix:0,tape:0,wow:0,crackle:0,lofi:0,age:0,bpm:128,swing:0,transpose:0,scon:0,scamt:.6,scatk:.25,screl:.45,fxt:0,fxr:.3,fxd:.75,fxf:.55,fxm:.8,analog:.6,dtype:0,dlvl:.5,dwet:1},st.params||{});
+this.pat=st.pat||[];this.len=st.len||16;this.scale=st.scale||[0,200,300,500,700,800,1000];this.tonic=st.tonic==null?33:st.tonic;
+this.playing=false;this.cnt=0;this.step=-1;this.rel=-1;this.hold=false;
+this.ph=0;this.lf=6.78;this.lt=6.78;this.glide=false;this.gate=false;this.meg=0;this.veg=0;this.vs=0;this.acc=false;this.ac=0;this.held=[];
+this.z1=0;this.z2=0;this.z3=0;this.z4=0;this.k8=0;this.hpx=0;this.hpy=0;this.sqx=0;this.sqy=0;this.dcx=0;this.dcy=0;
+this.hb=new Float64Array(16);this.hbi=0;this.tlp=0;
+const D=Math.ceil(sr*2.6);this.dL=new Float32Array(D);this.dR=new Float32Array(D);this.dN=D;this.dw=0;this.dts=-1;this.flL=0;this.flR=0;
+this.wL=new Float32Array(8192);this.wR=new Float32Array(8192);this.ww=0;this.wph=0;this.fph=0;this.drift=0;this.dtg=0;
+this.lph=1;this.lhL=0;this.lhR=0;this.a1L=0;this.a2L=0;this.a1R=0;this.a2R=0;this.pop=0;this.sn=0;this.seed=22222;this.sc=0;this.scA=false;this.abs=0;this.setG(st.g||[4,4,4,4]);this.drP=0;this.drPt=0;this.drC=0;this.drCt=0;this.nDet=0;this.nCut=0;this.nDec=1;this.humPh=0;this.trLo=0;this.oLP=0;this.oLP2=0;this.psL=new Float64Array(6);this.psR=new Float64Array(6);this.pfL=0;this.pfR=0;this.mlfo=0;this.fgL=new Float32Array(2048);this.fgR=new Float32Array(2048);this.fgw=0;this.fyL=0;this.fyR=0;this.onStep=null;this.coef(400);}
+setG(g){const a=[];for(const x of g){a.push(true);for(let i=1;i<x;i++)a.push(false);}this.gs=a.length?a:[true];}
+dsh(t,x){switch(t){case 0:return Math.tanh(x+.25)-.24491866;case 1:return x>0?1-Math.exp(-x):(Math.exp(1.5*x)-1)/1.5;case 2:return x/Math.pow(1+x*x*x*x,.25);case 3:{const z=x*2.5,f=z>0?1-Math.exp(-z):Math.exp(z)-1;return .75*f+.35*Math.abs(f)-.12;}default:return Math.sin(x*1.1);}}
+rnd(){let x=this.seed|0;x^=x<<13;x^=x>>>17;x^=x<<5;this.seed=x>>>0;return this.seed/4294967296;}
+blep(t,dt){if(t<dt){t/=dt;return t+t-t*t-1;}if(t>1-dt){t=(t-1)/dt;return t*t+t+t+1;}return 0;}
+coef(fc){const g=Math.tan(Math.PI*Math.min(fc*1.51,this.fs*.42)/this.fs);const G4=.5*g/(1+g),G3=.5*g/(1+g-.5*g*G4),G2=.5*g/(1+g-.5*g*G3),G1=g/(1+g-g*G2);
+this.gam=G4*G3*G2*G1;this.S1=G4*G3*G2;this.S2=G4*G3;this.S3=G4;this.al=g/(1+g);this.g=g;
+this.b1=1/(1+g-g*G2);this.b2=1/(1+g-.5*g*G3);this.b3=1/(1+g-.5*g*G4);this.b4=1/(1+g);
+this.m1=1+G1*G2;this.m2=1+G2*G3;this.m3=1+G3*G4;this.e1=G2;this.e2=G3;this.e3=G4;}
+pitch(d,o){const L=this.scale.length||1,oo=Math.floor(d/L),i=d-oo*L;const c=this.scale[i]+1200*(oo+o+(this.P.transpose|0))+this.P.tune*100;return Math.log2(440)+((this.tonic-69)*100+c)/1200;}
+trig(t,a){const an=this.P.analog||0;this.nDet=(this.rnd()-.5)*3.2*an;this.nCut=(this.rnd()-.5)*.12*an;this.nDec=1+(this.rnd()-.5)*.12*an;this.lf=t;this.lt=t;this.glide=false;this.meg=1;this.acc=a;this.vs=1;this.gate=true;}
+slideTo(t,a){this.lt=t;this.glide=true;this.acc=a;}
+gateOff(){this.gate=false;this.hold=false;if(this.vs===1||this.vs===2)this.vs=3;}
+advance(sb){const len=Math.max(1,this.len|0);this.step=(this.step+1)%len;if(this.gs[this.abs%this.gs.length])this.scA=true;this.abs++;const sw=this.P.swing*.5,dur=sb*(this.step%2===0?1+sw:1-sw);this.cnt+=dur;
+const s=this.pat[this.step]||{m:'r'},nx=this.pat[(this.step+1)%len]||{m:'r'},m=s.m||'r';
+if(m==='r'){this.gateOff();this.rel=-1;}else{
+if(m==='n'){const t=this.pitch(s.d|0,s.o|0);if(this.gate&&this.hold)this.slideTo(t,!!s.a);else this.trig(t,!!s.a);}
+if(this.gate){if(s.s||nx.m==='t'){this.hold=true;this.rel=-1;}else{this.hold=false;this.rel=Math.max(1,Math.floor(dur*.5));}}}
+if(this.onStep)this.onStep(this.step);}
+msg(d){switch(d.t){case'p':this.P[d.k]=d.v;break;case'pat':this.pat=d.s;this.len=d.len;if(d.g)this.setG(d.g);break;case'scale':this.scale=d.c;break;case'tonic':this.tonic=d.v;break;
+case'play':this.playing=true;this.step=-1;this.cnt=0;this.abs=0;break;
+case'stop':this.playing=false;this.gateOff();this.rel=-1;if(this.onStep)this.onStep(-1);break;
+case'on':{const t=this.pitch(d.d,0);if(this.held.length&&this.gate)this.slideTo(t,!!d.a);else this.trig(t,!!d.a);this.held=this.held.filter(x=>x!==d.d);this.held.push(d.d);this.rel=-1;this.hold=false;break;}
+case'off':{this.held=this.held.filter(x=>x!==d.d);if(!this.held.length)this.gateOff();else this.slideTo(this.pitch(this.held[this.held.length-1],0),this.acc);break;}}}
+process(OL,OR,n){const P=this.P,sr=this.sr,fs=this.fs,TP=2*Math.PI;
+const AN=P.analog||0;const megN=Math.exp(-1/(.2*Math.pow(12.5,P.decay)*.42*fs*this.nDec)),megA=Math.exp(-1/(.075*fs));
+const attC=1-Math.exp(-1/(.0018*fs)),vegD=Math.exp(-1/(2.2*fs)),relC=Math.exp(-1/(.0045*fs));
+const glC=1-Math.exp(-1/(.02*Math.pow(10,P.slide)*fs));
+const chC=1-Math.exp(-1/((.002+P.reso*.03)*fs)),disC=1-Math.exp(-1/((.03+P.reso*.45)*fs));
+const base=Math.log2(55)+P.cutoff*6.8-P.envmod*.9,envO=P.envmod*4.6;
+const K=15.4*Math.pow(P.reso,1.25),mk=2.1*(1+K*.19),acc=P.accent,saw=P.wave<.5;
+const hpA=Math.exp(-TP*44/fs),sqA=Math.exp(-TP*25/fs),dcA=Math.exp(-TP*20/sr);
+const dr=P.drive,dty=P.dtype|0,dg=1+45*dr*dr,dW=dr>.001?P.dwet:0,dLv=Math.pow(2,(P.dlvl-.5)*2),dComp=(dty===4?.45:.4/Math.max(.08,Math.abs(this.dsh(dty,.6*dg))))*dLv;
+const tA=1-Math.exp(-TP*Math.min(sr*.45,700*Math.pow(2,P.tone*4.8))/sr);
+const sb=sr*60/P.bpm/4,DV=[1,2,3,4,6,8],dT=Math.min(this.dN-4,DV[P.dtime|0]*sb);if(this.dts<0)this.dts=dT;
+const fb=P.dfb*.92,dm=P.dmix,dlA=1-Math.exp(-TP*3800/sr);
+const lo=P.lofi,loW=Math.min(1,lo*8),lrate=Math.min(1,44100*Math.pow(2,-lo*2.9)/sr),q=Math.pow(2,15-lo*10);
+const scOn=P.scon>.5,scAmt=P.scamt,scAC=1-Math.exp(-1/(.0005*Math.pow(100,P.scatk)*sr)),scRC=1-Math.exp(-1/(.03*Math.pow(20,P.screl)*sr));
+const mxT=P.fxt|0,mxI=.05*Math.pow(160,P.fxr)/sr,mxSpan=Math.pow(2,P.fxd*5.2),mxM=P.fxm,mxPF=P.fxf*.85,mxFF=P.fxf*.9,mxD=P.fxd;
+const tp=P.tape,td=1+tp*3.2,tn=1/Math.pow(td,.65),tW=Math.min(1,tp*5),wo=P.wow,wI=TP*.55/sr,fI=TP*6.3/sr;
+const ag=P.age,agA=1-Math.exp(-TP*Math.min(sr*.45,20000*Math.pow(2,-ag*3.1))/sr),hs=ag*ag*.012,cr=P.crackle,vol=P.vol*P.vol*1.4;
+const H=[.0118,0,-.0587,0,.2969,.5,.2969,0,-.0587,0,.0118];const drS=1-Math.exp(-1/(1.6*sr)),humI=TP*50/sr,trA=1-Math.exp(-TP*120/sr),oA=1-Math.exp(-TP*(22000-AN*6500)/sr),vb=.09*AN,vbo=Math.tanh(vb);
+for(let i=0;i<n;i++){
+if(this.playing){while(this.cnt<=0)this.advance(sb);this.cnt--;}
+if(AN>0){if(this.rnd()<.00006)this.drPt=(this.rnd()*2-1)*4.5*AN;if(this.rnd()<.00005)this.drCt=(this.rnd()*2-1)*.07*AN;this.drP+=(this.drPt-this.drP)*drS;this.drC+=(this.drCt-this.drC)*drS;}
+const pOff=AN>0?(this.drP+this.nDet+(this.rnd()-.5)*.25*AN)/1200:0,cOff=AN>0?this.drC+this.nCut:0;
+if(this.rel>0){if(--this.rel<=0){this.rel=-1;this.gateOff();}}
+for(let o=0;o<2;o++){
+if(this.glide)this.lf+=(this.lt-this.lf)*glC;
+const dt=Math.pow(2,this.lf+pOff)/fs;let p=this.ph+dt;if(p>=1)p-=1;this.ph=p;let x;
+if(saw){x=2*p-1-this.blep(p,dt);x-=.07*(x*x-.333);}
+else{let s=p<.5?1:-1;s+=this.blep(p,dt);let p2=p+.5;if(p2>=1)p2-=1;s-=this.blep(p2,dt);const y=sqA*(this.sqy+s-this.sqx);this.sqx=s;this.sqy=y;x=y*.9;}
+const h=hpA*(this.hpy+x-this.hpx);this.hpx=x;this.hpy=h;x=h;
+this.meg*=this.acc?megA:megN;
+if(this.vs===1){this.veg+=(1.05-this.veg)*attC;if(this.veg>=1){this.veg=1;this.vs=2;}}else if(this.vs===2)this.veg*=vegD;else if(this.vs===3){this.veg*=relC;if(this.veg<1e-5){this.veg=0;this.vs=0;}}
+const ai=this.acc?this.meg*acc:0;this.ac+=(ai-this.ac)*(ai>this.ac?chC:disC);
+if(++this.k8>=8){this.k8=0;let f=Math.pow(2,base+cOff+envO*this.meg+this.ac*2.8);if(f>sr*.45)f=sr*.45;if(f<25)f=25;this.coef(f);}
+const fb4=this.b4*this.z4,fb3=this.b3*(this.z3+fb4*this.g),fb2=this.b2*(this.z2+fb3*this.g),fb1=this.b1*(this.z1+fb2*this.g);
+const sig=this.S1*fb1+this.S2*fb2+this.S3*fb3+fb4;let u=Math.tanh((x*1.3-K*sig)/(1+K*this.gam));const al=this.al;
+let xi=u*this.m1+fb2+this.e1*fb1,v=(xi-this.z1)*al;const y1=v+this.z1;this.z1=v+y1;
+xi=y1*this.m2+fb3+this.e2*fb2;v=(.5*xi-this.z2)*al;const y2=v+this.z2;this.z2=v+y2;
+xi=y2*this.m3+fb4+this.e3*fb3;v=(.5*xi-this.z3)*al;const y3=v+this.z3;this.z3=v+y3;
+v=(.5*y3-this.z4)*al;const y4=v+this.z4;this.z4=v+y4;
+let y=y4*mk*this.veg*(1+(this.acc?.35*acc:0)+this.ac*.85)*.55;
+if(AN>0){y+=((Math.tanh(1.4*y+vb)-vbo)/1.4-y)*AN;}
+if(dW>0){const s=this.dsh(dty,dg*y)*dComp;y+=(s-y)*dW;}
+this.hb[this.hbi]=y;this.hbi=(this.hbi+1)&15;}
+let y=0;for(let k=0;k<11;k++)y+=H[k]*this.hb[(this.hbi-1-k)&15];
+const dc=dcA*(this.dcy+y-this.dcx);this.dcx=y;this.dcy=dc;y=dc;
+this.tlp+=(y-this.tlp)*tA;y+=(this.tlp-y)*dW;
+this.dts+=(dT-this.dts)*.0004;let rp=this.dw-this.dts;if(rp<0)rp+=this.dN;const ri=rp|0,fr=rp-ri,r2=(ri+1)%this.dN;
+const rl=this.dL[ri]+(this.dL[r2]-this.dL[ri])*fr,rr=this.dR[ri]+(this.dR[r2]-this.dR[ri])*fr;
+this.flL+=(rl-this.flL)*dlA;this.flR+=(rr-this.flR)*dlA;this.dL[this.dw]=y+this.flR*fb;this.dR[this.dw]=this.flL*fb;this.dw=(this.dw+1)%this.dN;
+let l=y+dm*rl,r=y+dm*rr;
+if(mxT){this.mlfo+=mxI;if(this.mlfo>=1)this.mlfo-=1;const sL=.5-.5*Math.cos(TP*this.mlfo),sR=.5-.5*Math.cos(TP*(this.mlfo+.25));
+if(mxT===1){const tL=Math.tan(Math.PI*Math.min(sr*.45,120*Math.pow(mxSpan,sL))/sr),aL=(tL-1)/(tL+1),tR=Math.tan(Math.PI*Math.min(sr*.45,120*Math.pow(mxSpan,sR))/sr),aR=(tR-1)/(tR+1);
+ let xl=l+this.pfL*mxPF,xr=r+this.pfR*mxPF;for(let k=0;k<6;k++){let yv=aL*xl+this.psL[k];this.psL[k]=xl-aL*yv;xl=yv;yv=aR*xr+this.psR[k];this.psR[k]=xr-aR*yv;xr=yv;}
+ this.pfL=Math.tanh(xl);this.pfR=Math.tanh(xr);l=(l*(1-mxM*.5)+xl*mxM*.5)*(1+mxM*.25);r=(r*(1-mxM*.5)+xr*mxM*.5)*(1+mxM*.25);}
+else{const dL=(.25+mxD*5.5*sL)*.001*sr,dR=(.25+mxD*5.5*sR)*.001*sr;let pL=this.fgw-dL;if(pL<0)pL+=2048;let pR=this.fgw-dR;if(pR<0)pR+=2048;
+ const iL=pL|0,fL=pL-iL,iR=pR|0,fR=pR-iR,yl=this.fgL[iL]+(this.fgL[(iL+1)&2047]-this.fgL[iL])*fL,yr=this.fgR[iR]+(this.fgR[(iR+1)&2047]-this.fgR[iR])*fR;
+ this.fgL[this.fgw]=Math.tanh(l+yl*mxFF);this.fgR[this.fgw]=Math.tanh(r+yr*mxFF);this.fgw=(this.fgw+1)&2047;l=l*(1-mxM*.5)+yl*mxM*.5;r=r*(1-mxM*.5)+yr*mxM*.5;}}
+if(this.scA){this.sc+=(1-this.sc)*scAC;if(this.sc>.985)this.scA=false;}else this.sc-=this.sc*scRC;
+if(scOn){const g=1-scAmt*this.sc;l*=g;r*=g;}
+if(loW>0){this.lph+=lrate;if(this.lph>=1){this.lph-=1;this.lhL=Math.round(l*q)/q;this.lhR=Math.round(r*q)/q;}l+=(this.lhL-l)*loW;r+=(this.lhR-r)*loW;}
+if(tW>0){l+=(Math.tanh(l*td)*tn-l)*tW;r+=(Math.tanh(r*td)*tn-r)*tW;}
+this.wL[this.ww]=l;this.wR[this.ww]=r;this.wph+=wI;if(this.wph>TP)this.wph-=TP;this.fph+=fI;if(this.fph>TP)this.fph-=TP;
+if(this.rnd()<.0004)this.dtg=this.rnd()*2-1;this.drift+=(this.dtg-this.drift)*.00006;
+const dl=sr*(.0075+wo*(.0032*Math.sin(this.wph)+.00035*Math.sin(this.fph)+.0015*this.drift));let wp=this.ww-dl;if(wp<0)wp+=8192;const wi=wp|0,wf=wp-wi,w2=(wi+1)&8191;
+l=this.wL[wi]+(this.wL[w2]-this.wL[wi])*wf;r=this.wR[wi]+(this.wR[w2]-this.wR[wi])*wf;this.ww=(this.ww+1)&8191;
+this.a1L+=(l-this.a1L)*agA;this.a2L+=(this.a1L-this.a2L)*agA;this.a1R+=(r-this.a1R)*agA;this.a2R+=(this.a1R-this.a2R)*agA;l=this.a2L;r=this.a2R;
+if(hs>0){l+=(this.rnd()*2-1)*hs;r+=(this.rnd()*2-1)*hs;}
+if(cr>0){if(this.rnd()<cr*cr*.0009)this.pop=(this.rnd()*.9+.1)*cr*.6*(this.rnd()<.5?-1:1);const pk=this.pop;this.pop*=-.55;this.sn+=((this.rnd()*2-1)-this.sn)*.08;const nz=this.sn*cr*.012;l+=pk+nz;r+=pk*.8+nz;}
+if(AN>0){this.humPh+=humI;if(this.humPh>TP)this.humPh-=TP;const hm=(Math.sin(this.humPh)+.5*Math.sin(2*this.humPh)+.25*Math.sin(3*this.humPh))*.00028*AN+(this.rnd()*2-1)*.00012*AN;
+ const m=(l+r)*.5;this.trLo+=(m-this.trLo)*trA;const ls=(Math.tanh(this.trLo*1.25)/1.25-this.trLo)*AN;l+=ls+hm;r+=ls+hm;
+ this.oLP+=(l-this.oLP)*oA;this.oLP2+=(r-this.oLP2)*oA;l=this.oLP;r=this.oLP2;}
+OL[i]=Math.tanh(l*vol);OR[i]=Math.tanh(r*vol);}}
+}
+/*END*/
+</script>
+<script>
+{
+const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);
+const bridge=o=>{try{window.__JUCE__.backend.emitEvent('md',o)}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SYS={
+ tr:{n:'Turkish makam · 53-TET',u:1200/53,unit:'koma',s:{'Rast':[9,8,5,9,9,8,5],'Uşşak':[8,5,9,9,4,9,9],'Hüseyni':[8,5,9,9,8,5,9],'Hicaz':[5,12,5,9,4,9,9],'Hicazkâr':[5,12,5,9,5,12,5],'Karcığar':[8,5,9,5,12,5,9],'Saba':[8,5,5,13,4,9,9],'Segâh':[5,9,9,8,5,9,8],'Hüzzam':[5,9,5,12,5,9,8],'Kürdî':[4,9,9,9,4,9,9],'Nihâvend':[9,4,9,9,4,13,5],'Suzinak':[9,8,5,9,5,12,5],'Nikriz':[9,4,13,5,9,4,9],'Uzzal':[5,12,5,9,8,5,9],'Zirgüleli Hicaz':[5,12,5,9,5,12,5],'Mahur':[9,9,4,9,9,9,4]}},
+ ar:{n:'Arabic maqam · 24-TET',u:50,unit:'quarter tones',s:{'Rast':[4,3,3,4,4,3,3],'Bayati':[3,3,4,4,2,4,4],'Hijaz':[2,6,2,4,2,4,4],'Saba':[3,3,2,6,2,4,4],'Sikah':[3,4,4,3,3,4,3],'Huzam':[3,4,2,6,2,4,3],'Nahawand':[4,2,4,4,2,6,2],'Kurd':[2,4,4,4,2,4,4],'Ajam':[4,4,2,4,4,4,2],'Husseini':[3,3,4,4,3,3,4],'Saba Zamzam':[2,4,2,6,2,4,4],'Nawa Athar':[4,2,6,2,2,6,2],'Nikriz':[4,2,6,2,4,2,4],'Suznak':[4,3,3,4,2,6,2],'Hijazkar':[2,6,2,4,2,6,2],'Jiharkah':[4,4,2,4,4,3,3]}},
+ we:{n:'Western · 12-TET',u:100,unit:'semitones',s:{'Minor':[2,1,2,2,1,2,2],'Phrygian':[1,2,2,2,1,2,2],'Phrygian dominant':[1,3,1,2,1,2,2],'Chromatic':[1,1,1,1,1,1,1,1,1,1,1,1]}},
+ cu:{n:'Custom cents',u:1,unit:'cents',s:{'Custom':null}}};
+const GUC={tr:{'Rast':4,'Uşşak':3,'Hüseyni':4,'Hicaz':3,'Hicazkâr':4,'Karcığar':3,'Saba':2,'Segâh':2,'Hüzzam':2,'Kürdî':3,'Nihâvend':4,'Suzinak':4,'Nikriz':4,'Uzzal':4,'Zirgüleli Hicaz':3,'Mahur':4},ar:{'Rast':4,'Bayati':3,'Hijaz':3,'Saba':2,'Sikah':2,'Huzam':2,'Nahawand':4,'Kurd':3,'Ajam':4,'Husseini':4,'Saba Zamzam':2,'Nawa Athar':4,'Nikriz':4,'Suznak':4,'Hijazkar':4,'Jiharkah':4},we:{'Minor':4,'Phrygian':4,'Phrygian dominant':4}};
+const NOTES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],DIVN=['1/16','1/8','3/16','1/4','3/8','1/2'];
+const PDEF={tune:0,cutoff:.35,reso:.7,envmod:.55,decay:.35,accent:.7,wave:0,slide:.35,vol:.8,drive:0,tone:.6,dtime:2,dfb:.35,dmix:0,tape:0,wow:0,crackle:0,lofi:0,age:0,bpm:128,swing:0,transpose:0,scon:0,scamt:.6,scatk:.25,screl:.45,fxt:0,fxr:.3,fxd:.75,fxf:.55,fxm:.8,analog:.6,dtype:0,dlvl:.5,dwet:1};
+const pct=v=>Math.round(v*100)+'';
+const KN={
+ kvoice:[['tune','Tune',-1,1,v=>(v>=0?'+':'')+Math.round(v*100)+'¢'],['cutoff','Cutoff'],['reso','Reso'],['envmod','Env mod'],['decay','Decay',0,1,v=>Math.round(200*Math.pow(12.5,v))+' ms'],['accent','Accent'],['slide','Slide',0,1,v=>Math.round(20*Math.pow(10,v))+' ms'],['vol','Volume'],['analog','Analog']],
+ kdrv:[['drive','Drive'],['tone','Tone'],['dlvl','Level',0,1,v=>{const d=(v-.5)*12;return (d>=0?'+':'')+d.toFixed(1)+' dB';}],['dwet','Mix']],
+ kdly:[['dtime','Time',0,5,v=>DIVN[v],1],['dfb','Feedback'],['dmix','Mix']],
+ kvin:[['tape','Tape'],['wow','Wow/flut'],['crackle','Crackle'],['lofi','Lo-fi'],['age','Age']],
+ ktr:[['swing','Swing',0,1,v=>Math.round(50+v*25)+'%']],
+ kmod:[['fxr','Rate',0,1,v=>{const f=.05*Math.pow(160,v);return (f<1?f.toFixed(2):f.toFixed(1))+' Hz';}],['fxd','Depth'],['fxf','Feedback'],['fxm','Mix']],
+ ksc:[['scamt','Amount'],['scatk','Attack',0,1,v=>{const m=.5*Math.pow(100,v);return (m<10?m.toFixed(1):Math.round(m))+' ms';}],['screl','Release',0,1,v=>Math.round(30*Math.pow(20,v))+' ms']]};
+const SPEC={};for(const g in KN)for(const a of KN[g])SPEC[a[0]]={l:a[1],mn:a[2]??0,mx:a[3]??1,f:a[4]||pct,st:a[5]||0};
+const ERA=[['Clean',{tape:0,wow:0,crackle:0,lofi:0,age:0}],["'88 House",{tape:.35,wow:.12,crackle:0,lofi:0,age:.18}],["'92 Rave",{tape:.2,wow:.05,crackle:0,lofi:.42,age:.08}],["'96 Vinyl",{tape:.4,wow:.25,crackle:.45,lofi:0,age:.32}],['Cassette',{tape:.6,wow:.6,crackle:0,lofi:0,age:.5}]];
+const TS=[['Simple',[['4/4',[4,4,4,4]],['3/4',[4,4,4]],['5/4',[4,4,4,4,4]],['7/4',[4,4,4,4,4,4,4]],['6/8 (3+3)',[6,6]],['12/8 (3+3+3+3)',[6,6,6,6]]]],
+ ['Odd /8 (aksak)',[['5/8 (2+3)',[4,6]],['5/8 (3+2)',[6,4]],['7/8 (2+2+3)',[4,4,6]],['7/8 (3+2+2)',[6,4,4]],['9/8 (2+2+2+3)',[4,4,4,6]],['9/8 (3+3+3)',[6,6,6]],['10/8 (3+2+2+3)',[6,4,4,6]],['11/8 (2+2+3+2+2)',[4,4,6,4,4]]]],
+ ['Fast /16',[['5/16 (2+3)',[2,3]],['7/16 (2+2+3)',[2,2,3]],['7/16 (3+2+2)',[3,2,2]],['9/16 (2+2+2+3)',[2,2,2,3]],['10/16 (3+2+2+3)',[3,2,2,3]]]]];
+const TSG={};TS.forEach(([,a])=>a.forEach(([k,g])=>TSG[k]=g));
+const TSMAP={'Hicaz — aksak 9/8':'9/16 (2+2+2+3)','Karcığar — curcuna 10/8':'10/16 (3+2+2+3)','Kürdî — Türk aksağı 5/8':'5/16 (2+3)','Saba — devr-i hindî 7/8':'7/16 (3+2+2)','Hüseyni — Laz horon 7/16':'7/16 (2+2+3)','Uşşak — zeybek 9/8':'9/16 (2+2+2+3)','Hijaz — dawr hindi 7/8':'7/16 (3+2+2)'};
+const grp=p=>TSG[p.ts]||TSG['4/4'];const barLen=p=>grp(p).reduce((a,b)=>a+b,0);
+const N=(d,a,s,o)=>({m:'n',d,a:a?1:0,s:s?1:0,o:o||0}),R=()=>({m:'r',d:0,a:0,s:0,o:0}),T=()=>({m:'t',d:0,a:0,s:0,o:0});
+const PRE=[
+{g:'Turkish makam',n:'Hicaz — the classic',sys:'tr',mk:'Hicaz',tn:9,to:1,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(7),N(0),N(1,0,1),N(2),N(3,1),N(2,0,1),N(1),N(0),N(7,1),R(),N(3,0,1),N(2),N(1),N(1,1,1)],
+ d:'Karar A (Dügâh), güçlü Neva (degree 4). The sound everyone recognises: the wide augmented second between degrees 2 and 3 (5 + 12 komas). The line climbs to Neva, then falls Neva → Nim Hicaz → Dik Kürdi → tonic, the classic Hicaz cadence; the last step slides into the downbeat.'},
+{g:'Turkish usul (rhythm)',n:'Hicaz — aksak 9/8',sys:'tr',mk:'Hicaz',tn:9,to:1,tune:0,bpm:140,len:9,
+ s:[N(0,1),N(0),N(3,1),N(2,0,1),N(1,1),N(2),N(0,1),N(7),N(1,0,1)],
+ d:'The same makam in aksak 9/8, grouped 2+2+2+3 like a Roman havası. Pattern length is 9: an accent opens each group, and the long last group turns around on degree 2, sliding home.'},
+{g:'Turkish makam',n:'Uşşak',sys:'tr',mk:'Uşşak',tn:9,to:1,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(1,0,1),N(0),N(7),N(0),N(2),N(3,1),R(),N(3),N(5,0,1),N(4),N(3,1,1),N(2),N(1,0,1),N(0)],
+ d:'Karar A, güçlü Neva (degree 4). Degree 2 is a koma-flat second (8 komas, about 181¢), between a Western minor and major second; that note is the colour. The line rises to Neva, touches Acem (degree 6) and Hüseyni, then descends Neva → Çargâh → Segâh → Dügâh.'},
+{g:'Turkish makam',n:'Hüseyni',sys:'tr',mk:'Hüseyni',tn:9,to:1,tune:0,bpm:124,len:16,
+ s:[N(4,1),N(4),N(7),N(4),N(5,0,1),N(4),N(3),N(4,1,1),N(3),N(2),N(1,0,1),N(0),N(0,1),N(7),N(1,0,1),N(0)],
+ d:'Descending-then-ascending seyir: it opens high on the güçlü, Hüseyni (degree 5), bends through Eviç (degree 6, a koma-flat sixth), walks down to the karar and springs back up.'},
+{g:'Turkish makam',n:'Rast',sys:'tr',mk:'Rast',tn:7,to:1,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(4),N(0),N(2,0,1),N(3),N(4,1),R(),N(4),N(6,0,1),N(7,1),N(4),N(3,0,1),N(2),N(1,0,1),N(0)],
+ d:'Karar G (Rast), güçlü Neva (degree 5). Degrees 3 (Segâh) and 7 (Eviç) sit about a koma below Western major; that is what makes it Rast rather than major. Ascending seyir, with the cadence Çargâh → Segâh → Dügâh → Rast.'},
+{g:'Turkish makam',n:'Saba',sys:'tr',mk:'Saba',tn:9,to:1,tune:0,bpm:118,len:16,
+ s:[N(0,1),N(0),N(1),N(2,1,1),N(3),N(2),N(1,0,1),N(2),N(0,1),N(7),N(3,0,1),N(4),N(3,1,1),N(2),N(1,0,1),N(0)],
+ d:'Karar A, güçlü Çargâh (degree 3). Degree 4 (the Hicaz note) is a diminished fourth, so it never feels at rest: the line keeps pressing on it and falling back to Çargâh. The mood is mournful; the cadence runs Çargâh → Segâh → Dügâh.'},
+{g:'Turkish makam',n:'Karcığar',sys:'tr',mk:'Karcığar',tn:9,to:1,tune:0,bpm:128,len:16,
+ s:[N(0,1),N(0),N(3),N(0),N(3,0,1),N(4),N(5,1),N(4,0,1),N(3),N(7),N(5,1,1),N(4),N(3,1),N(2,0,1),N(1),N(0)],
+ d:'Uşşak below, Hicaz above: the augmented second appears between degrees 5 and 6, on top of güçlü Neva (degree 4). The line climbs into the upper Hicaz, then comes home through Uşşak’s koma-flat second.'},
+{g:'Turkish makam',n:'Hicazkâr',sys:'tr',mk:'Hicazkâr',tn:7,to:1,tune:0,bpm:128,len:16,
+ s:[N(0,1),N(1,0,1),N(2),N(0),N(4,1),N(5,0,1),N(6),N(7,1),R(),N(7),N(6,0,1),N(5),N(4,1),N(2,0,1),N(1),N(0)],
+ d:'Karar G, güçlü Neva (degree 5). Hicaz sits on the karar and again on Neva, so there are two augmented seconds (degrees 2→3 and 6→7), and degree 7 pulls hard to the octave.'},
+{g:'Turkish makam',n:'Nihâvend — easiest entry',sys:'tr',mk:'Nihâvend',tn:7,to:1,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(2),N(4),N(0),N(5,1,1),N(4),N(2),N(0,1),N(7),N(6,0,1),N(7),N(4,1),N(3,0,1),N(2),N(1,0,1)],
+ d:'Karar G, güçlü Neva (degree 5). Close to Western harmonic minor: a raised degree 7 (a 13-koma step) leads to the octave. The cadence runs Neva → Çargâh → Kürdî → Dügâh → Rast. The best first step for Western ears.'},
+{g:'Turkish makam',n:'Kürdî',sys:'tr',mk:'Kürdî',tn:9,to:1,tune:0,bpm:130,len:16,
+ s:[N(0,1),N(1,0,1),N(0),N(0),N(7,1),N(0),N(3),N(1),N(0,1),N(0),N(2,0,1),N(3),N(4,1),N(3),N(1,0,1),N(0)],
+ d:'Karar A, güçlü Neva (degree 4). The second is a narrow 4 komas (about 91¢), so it sounds Phrygian and sits very naturally in acid. A tonic–octave pump, resolving through that narrow second.'},
+{g:'Turkish makam',n:'Segâh',sys:'tr',mk:'Segâh',tn:11,to:1,tune:-.15,bpm:120,len:16,
+ s:[N(0,1),N(0),N(2),N(0),N(1,0,1),N(2),N(3,1),N(2),R(),N(2),N(4,0,1),N(3),N(2,1),N(1,0,1),N(0),N(7)],
+ d:'Karar Segâh is a koma-flat B, so this preset sets Tune to −15¢. Güçlü Neva (degree 3). Calm and inward: the line circles Segâh → Çargâh → Neva and settles back down.'},
+{g:'Turkish makam',n:'Hüzzam',sys:'tr',mk:'Hüzzam',tn:11,to:1,tune:-.15,bpm:120,len:16,
+ s:[N(0,1),N(0),N(2),N(3,0,1),N(4,1),N(3),N(2),N(0),N(7,1),N(4,0,1),N(3),N(2,1),N(0),N(2,0,1),N(1),N(0)],
+ d:'Karar Segâh (B, Tune −15¢), güçlü Neva (degree 3). Hicaz on Neva puts an augmented second between degrees 4 and 5, which makes it darker and more dramatic than Segâh.'},
+{g:'Arabic iqa‘ (rhythm)',n:'Bayati — maqsum rhythm',sys:'ar',mk:'Bayati',tn:2,to:2,tune:0,bpm:122,len:16,
+ s:[N(0,1),N(0),N(1,1),N(0),N(7),N(1,0,1),N(2,1),N(3),N(3,1),N(2),N(4,0,1),N(3),N(2,1,1),N(1),N(2),N(1,0,1)],
+ d:'Tonic D, ghammaz (dominant) G, degree 4. E half-flat (degree 2, 150¢) is the heart of Bayati. The accents follow the maqsum rhythm, dum–tek–·–tek–dum–·–tek–· (steps 1, 3, 7, 9, 13).'},
+{g:'Arabic maqam',n:'Hijaz',sys:'ar',mk:'Hijaz',tn:2,to:2,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(2,0,1),N(1),N(0),N(7,1),N(0),N(2),N(3,1,1),N(4),N(3),N(2),N(1,1,1),N(2),N(1),N(0)],
+ d:'Tonic D, ghammaz G (degree 4). D–E♭–F♯ is the augmented second between degrees 2 and 3. This is quarter-tone tuning, so it differs slightly from Turkish Hicaz: switch between the two presets to hear it.'},
+{g:'Arabic maqam',n:'Rast',sys:'ar',mk:'Rast',tn:0,to:2,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(7),N(0),N(2,1,1),N(1),N(2),N(4),N(4,1),N(6,0,1),N(7),N(4),N(3,1,1),N(2),N(1,0,1),N(0)],
+ d:'Tonic C, ghammaz G (degree 5). E half-flat and B half-flat (degrees 3 and 7) are neutral intervals, neither major nor minor; that is the whole flavour.'},
+{g:'Arabic maqam',n:'Saba',sys:'ar',mk:'Saba',tn:2,to:2,tune:0,bpm:116,len:16,
+ s:[N(0,1),N(1,0,1),N(2),N(2),N(3,1,1),N(2),N(1),N(0),N(0,1),N(7),N(2,0,1),N(3),N(4,1),N(3,0,1),N(2),N(1)],
+ d:'Tonic D, ghammaz F (degree 3). A half-flat second plus G♭ as a diminished fourth make this the most sorrowful maqam. The line lingers on F and presses on G♭.'},
+{g:'Arabic maqam',n:'Sikah',sys:'ar',mk:'Sikah',tn:4,to:2,tune:-.5,bpm:120,len:16,
+ s:[N(0,1),N(0),N(1),N(2,1),N(0),N(7),N(2,0,1),N(3),N(2,1),N(1,0,1),N(0),N(0),N(4,1,1),N(3),N(2),N(1)],
+ d:'Tonic E half-flat (this preset sets Tune to −50¢), ghammaz G (degree 3). The tonic sits between E♭ and E, and the first step up is only three quarter tones.'},
+{g:'Arabic maqam',n:'Huzam',sys:'ar',mk:'Huzam',tn:4,to:2,tune:-.5,bpm:120,len:16,
+ s:[N(0,1),N(7),N(0),N(2,1,1),N(3),N(4),N(3,0,1),N(2),R(),N(2),N(4,1,1),N(5),N(4),N(3,0,1),N(2),N(1)],
+ d:'Tonic E half-flat (Tune −50¢), ghammaz G (degree 3). Hijaz on G (G–A♭–B) puts an augmented second between degrees 4 and 5.'},
+{g:'Arabic maqam',n:'Nahawand',sys:'ar',mk:'Nahawand',tn:0,to:2,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(2),N(0),N(4,1),N(2),N(5,0,1),N(4),N(0,1),N(7),N(6,1,1),N(7),N(3),N(2,0,1),N(1),N(1,0,1)],
+ d:'Tonic C, ghammaz G (degree 5). A harmonic-minor shape where B natural leads back to C. The easiest way in from Western minor.'},
+{g:'Turkish makam',n:'Suzinak',sys:'tr',mk:'Suzinak',tn:7,to:1,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(2),N(4),N(5,0,1),N(6),N(7,1),N(6),N(5,1,1),N(4),N(3),N(4),N(3,0,1),N(2),N(1,0,1),N(0)],
+ d:'Karar G (Rast), güçlü Neva (degree 5). Rast below, Hicaz above: the bottom half sounds like Rast and the top half (degrees 5→6→7) has the Hicaz augmented second. The line climbs into the Hicaz, then comes home through Rast’s cadence Çargâh → Segâh → Dügâh → Rast.'},
+{g:'Turkish makam',n:'Nikriz',sys:'tr',mk:'Nikriz',tn:7,to:1,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(1),N(2,0,1),N(3),N(4,1),N(3),N(2),N(1),N(0,1),N(4),N(5,0,1),N(4),N(3,1,1),N(2),N(1,0,1),N(0)],
+ d:'Karar G, güçlü Neva (degree 5). The Nikriz pentachord puts the augmented second between degrees 3 and 4 (4 + 13 komas), a very Balkan/Roman sound. Listen for the line bending around that gap before it settles on Neva.'},
+{g:'Turkish makam',n:'Uzzal',sys:'tr',mk:'Uzzal',tn:9,to:1,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(1,0,1),N(2),N(3),N(4,1),N(5,0,1),N(4),N(7,1),N(6),N(5,0,1),N(4),N(3,1),N(2,0,1),N(1),N(0)],
+ d:'Karar A, güçlü Hüseyni (degree 5). Hicaz family: the Hicaz pentachord sits below, with Uşşak on Hüseyni above (Eviç as degree 6). Compared with plain Hicaz, the centre of gravity moves up from Neva to Hüseyni.'},
+{g:'Turkish makam',n:'Zirgüleli Hicaz',sys:'tr',mk:'Zirgüleli Hicaz',tn:9,to:1,tune:0,bpm:128,len:16,
+ s:[N(0,1),N(1,0,1),N(2),N(3,1),N(4),N(5,0,1),N(6),N(7,1),N(6,0,1),N(5),N(4),N(3,1),N(2,0,1),N(1),N(0),N(7)],
+ d:'Karar A, güçlü Neva (degree 4). Hicaz on the karar and again higher up, so there are two augmented seconds (degrees 2→3 and 6→7). It has the same step pattern as Hicazkâr but rests on Dügâh instead of Rast, which changes the whole colour.'},
+{g:'Turkish makam',n:'Mahur',sys:'tr',mk:'Mahur',tn:7,to:1,tune:0,bpm:126,len:16,
+ s:[N(7,1),N(7),N(6),N(7),N(5,0,1),N(4),N(4,1),N(3),N(2,1,1),N(1),N(0),N(4),N(3,0,1),N(2),N(1,0,1),N(0)],
+ d:'Karar G, güçlü Neva (degree 5). The Turkish major: whole steps are 9 komas (about 204¢), so the third and sixth sit slightly higher than piano major. Descending seyir, so it starts on the high octave (Gerdaniye) and walks down.'},
+{g:'Turkish makam',n:'Muhayyer (Hüseyni family)',sys:'tr',mk:'Hüseyni',tn:9,to:1,tune:0,bpm:122,len:16,
+ s:[N(7,1),N(7),N(5),N(7),N(6,0,1),N(5),N(4,1),N(5),N(4,0,1),N(3),N(2,1),N(1),N(0,1),N(7),N(1,0,1),N(0)],
+ d:'Muhayyer uses Hüseyni’s notes but opens on the high Dügâh (Muhayyer) and works its way down. Compare it with the Hüseyni preset: same scale, different seyir, different character.'},
+{g:'Turkish makam',n:'Bayâti (Uşşak family)',sys:'tr',mk:'Uşşak',tn:9,to:1,tune:0,bpm:122,len:16,
+ s:[N(3,1),N(3),N(4),N(5,0,1),N(4),N(3),N(3,1),N(2),N(1,0,1),N(2),N(3),N(0,1),N(1,0,1),N(2),N(1),N(0)],
+ d:'Turkish Bayâti shares Uşşak’s notes; the difference is the seyir. It opens around güçlü Neva (degree 4) and Acem instead of starting low, then descends to the karar through the koma-flat second.'},
+{g:'Turkish usul (rhythm)',n:'Hicaz — çiftetelli 3+3+2',sys:'tr',mk:'Hicaz',tn:9,to:1,tune:0,bpm:112,len:16,
+ s:[N(0,1),N(0),N(7),N(2,1,1),N(1),N(0),N(3,1),N(2),N(0,1),N(0),N(7),N(4,1,1),N(3),N(2),N(1,1,1),N(0)],
+ d:'The çiftetelli groove: each half bar is grouped 3+3+2 (accents on steps 1, 4, 7, 9, 12, 15), the belly-dance feel of Turkish and Greek-Anatolian music. Hicaz is its natural home.'},
+{g:'Turkish usul (rhythm)',n:'Karcığar — curcuna 10/8',sys:'tr',mk:'Karcığar',tn:9,to:1,tune:0,bpm:138,len:10,
+ s:[N(0,1),N(0),N(3),N(4,1,1),N(5),N(4,1),N(3),N(2,1,1),N(1),N(0)],
+ d:'Curcuna: a 10-beat cycle grouped 3+2+2+3. Pattern length is 10, with accents opening each group (steps 1, 4, 6, 8). Karcığar’s upper Hicaz falls on the strong beats.'},
+{g:'Turkish usul (rhythm)',n:'Kürdî — Türk aksağı 5/8',sys:'tr',mk:'Kürdî',tn:9,to:1,tune:0,bpm:140,len:10,
+ s:[N(0,1),N(0),N(1,1,1),N(0),N(7),N(0,1),N(3),N(2,1,1),N(1),N(0)],
+ d:'Türk aksağı: a limping 5-beat cycle grouped 2+3, played twice here (length 10, accents on steps 1, 3, 6, 8). The narrow Kürdî second lands on the short group.'},
+{g:'Turkish usul (rhythm)',n:'Saba — devr-i hindî 7/8',sys:'tr',mk:'Saba',tn:9,to:1,tune:0,bpm:132,len:14,
+ s:[N(0,1),N(1),N(2),N(2,1,1),N(3),N(2,1),N(1),N(0,1),N(0),N(7),N(3,1,1),N(2),N(1,1,1),N(0)],
+ d:'Devr-i hindî: a 7-beat cycle grouped 3+2+2, played twice (length 14). Saba’s unresolved diminished fourth sits on the second group of each cycle.'},
+{g:'Turkish usul (rhythm)',n:'Hüseyni — Laz horon 7/16',sys:'tr',mk:'Hüseyni',tn:9,to:1,tune:0,bpm:150,len:14,
+ s:[N(4,1),N(3),N(2,1),N(1),N(0,1),N(1),N(2),N(4,1),N(3),N(4,1),N(5),N(4,1),N(3),N(1)],
+ d:'The Black Sea horon: a fast 7/16 grouped 2+2+3, played twice (length 14), like a kemençe dance line. Accents fall on steps 1, 3, 5, 8, 10, 12. Keep the tempo high.'},
+{g:'Turkish usul (rhythm)',n:'Uşşak — zeybek 9/8',sys:'tr',mk:'Uşşak',tn:9,to:1,tune:0,bpm:84,len:9,
+ s:[N(0,1),N(0),N(3,1,1),N(2),N(1,1),N(2),N(4,1),N(3,0,1),N(1)],
+ d:'Zeybek: the slow, heavy Aegean 9-beat cycle (2+2+2+3). Same grouping as aksak, but half the speed and much heavier. Try more Decay and a little Drive.'},
+{g:'Arabic maqam',n:'Nawa Athar',sys:'ar',mk:'Nawa Athar',tn:0,to:2,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(1),N(2,0,1),N(3),N(4,1),N(5,0,1),N(6),N(7,1),R(),N(7),N(6,0,1),N(5),N(4,1),N(3,0,1),N(2),N(1)],
+ d:'Tonic C, ghammaz G (degree 5). C–D–E♭–F♯–G–A♭–B: two augmented seconds (degrees 3→4 and 6→7). A dramatic, double-harmonic colour.'},
+{g:'Arabic maqam',n:'Nikriz',sys:'ar',mk:'Nikriz',tn:0,to:2,tune:0,bpm:126,len:16,
+ s:[N(0,1),N(0),N(1),N(2,1,1),N(3),N(4),N(4,1),N(3),N(0,1),N(1),N(2),N(3,1,1),N(4),N(5),N(4,1,1),N(3)],
+ d:'Tonic C, ghammaz G (degree 5). Jins Nikriz (C–D–E♭–F♯–G) with its augmented second between degrees 3 and 4. Compare it with the Turkish Nikriz preset to hear 24-TET against 53-TET.'},
+{g:'Arabic maqam',n:'Suznak',sys:'ar',mk:'Suznak',tn:0,to:2,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(2,1),N(1),N(0),N(4),N(5,1,1),N(6),N(7,1),N(6,0,1),N(5),N(4),N(3,1,1),N(2),N(1,0,1),N(0)],
+ d:'Tonic C, ghammaz G (degree 5). Rast below (with its E half-flat) and Hijaz above (G–A♭–B): neutral third underneath, augmented second on top.'},
+{g:'Arabic maqam',n:'Hijazkar',sys:'ar',mk:'Hijazkar',tn:0,to:2,tune:0,bpm:128,len:16,
+ s:[N(0,1),N(7),N(1,0,1),N(2),N(3,1),N(2),N(1),N(0),N(4,1),N(5,0,1),N(6),N(7,1),N(6),N(5,0,1),N(4),N(1,1,1)],
+ d:'Tonic C, ghammaz G (degree 5). Hijaz on C and again on G (C–D♭–E–F–G–A♭–B), so degree 7 pulls hard into the octave. The last step slides home.'},
+{g:'Arabic maqam',n:'Jiharkah',sys:'ar',mk:'Jiharkah',tn:5,to:2,tune:0,bpm:124,len:16,
+ s:[N(0,1),N(0),N(2),N(4,1),N(0),N(6,0,1),N(7),N(4,1),N(5),N(6,1,1),N(5),N(4),N(3,0,1),N(2),N(1,0,1),N(0)],
+ d:'Tonic F, ghammaz C (degree 5). It sounds like a major scale until the 7th: E half-flat, a quarter tone low, gives it a bittersweet edge right below the octave.'},
+{g:'Arabic maqam',n:'Husseini',sys:'ar',mk:'Husseini',tn:2,to:2,tune:0,bpm:122,len:16,
+ s:[N(4,1),N(4),N(5,0,1),N(4),N(3),N(2),N(1,1,1),N(2),N(3),N(4,1),N(5),N(6,0,1),N(5),N(4),N(1,0,1),N(0)],
+ d:'Tonic D, ghammaz A (degree 5). Bayati below, with a second Bayati on A above, so both E and B are half-flat. It opens high around A and descends.'},
+{g:'Arabic maqam',n:'Saba Zamzam',sys:'ar',mk:'Saba Zamzam',tn:2,to:2,tune:0,bpm:116,len:16,
+ s:[N(0,1),N(1,0,1),N(2),N(2),N(3,1,1),N(2),N(1),N(0),N(0,1),N(7),N(2,0,1),N(3),N(4,1),N(3,0,1),N(2),N(1)],
+ d:'Saba with a plain E♭ instead of E half-flat. The line matches the Arabic Saba preset on purpose: switch between them to hear exactly what one quarter tone does.'},
+{g:'Arabic iqa‘ (rhythm)',n:'Rast — saidi',sys:'ar',mk:'Rast',tn:0,to:2,tune:0,bpm:118,len:16,
+ s:[N(0,1),N(4),N(4,1),N(2),N(1),N(2),N(0,1),N(7),N(0,1),N(2),N(3),N(4),N(6,1,1),N(4),N(2,0,1),N(1)],
+ d:'Saidi, the Upper-Egyptian stick-dance rhythm: dum–tek–·–dum–dum–·–tek–·. The dums (steps 1, 7, 9) are low tonic accents and the teks (steps 3, 13) jump up the scale.'},
+{g:'Arabic iqa‘ (rhythm)',n:'Bayati — baladi',sys:'ar',mk:'Bayati',tn:2,to:2,tune:0,bpm:116,len:16,
+ s:[N(0,1),N(0),N(0,1),N(1),N(2),N(1),N(3,1),N(2),N(0,1),N(1),N(2),N(1),N(4,1,1),N(3),N(2,0,1),N(1)],
+ d:'Baladi: dum–dum–·–tek–dum–·–tek–·, the heavier cousin of maqsum with a double dum to open. The tonic hits on steps 1, 3 and 9, and the tek accents climb to G and A.'},
+{g:'Arabic iqa‘ (rhythm)',n:'Hijaz — malfuf',sys:'ar',mk:'Hijaz',tn:2,to:2,tune:0,bpm:132,len:16,
+ s:[N(0,1),N(0),N(1),N(2,1,1),N(1),N(0),N(3,1),N(2),N(0,1),N(1),N(2),N(4,1,1),N(3),N(2),N(1,1,1),N(0)],
+ d:'Malfuf: a fast, rolling 2/4 grouped 3+3+2 (accents on steps 1, 4, 7, 9, 12, 15). It’s used for entrances and transitions, and pushes a Hijaz line forward.'},
+{g:'Arabic iqa‘ (rhythm)',n:'Hijaz — dawr hindi 7/8',sys:'ar',mk:'Hijaz',tn:2,to:2,tune:0,bpm:128,len:14,
+ s:[N(0,1),N(1),N(2),N(3,1,1),N(2),N(1,1),N(0),N(0,1),N(7),N(2),N(3,1,1),N(4),N(3,1),N(1,0,1)],
+ d:'Dawr hindi: a 7-beat cycle grouped 3+2+2, played twice (length 14). Compare it with the Turkish devr-i hindî preset: same idea, different tradition.'},
+];
+PRE.forEach(p=>{p.ts=p.ts||TSMAP[p.n]||'4/4';});
+const pad=s=>{s=s.map(x=>({...x}));while(s.length<64)s.push(R());return s.slice(0,64);};
+const DEF=()=>({len:16,ts:'4/4',s:pad(PRE[0].s)});
+const blank=()=>({len:16,ts:'4/4',s:pad([])});
+let S={p:{...PDEF},sys:'tr',mk:'Hicaz',custom:'0 150 300 500 700 850 1000',tn:9,to:1,pats:[DEF(),...Array.from({length:7},blank)],cur:0};
+try{const j=PLUG?null:JSON.parse(localStorage.getItem('asit53'));if(j&&j.pats&&j.pats.length===8)S=Object.assign(S,j,{p:Object.assign({...PDEF},j.p)});}catch(e){}
+S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});let page=0,follow=true;
+let svT;let plugSyncT;const plugSync=()=>{clearTimeout(plugSyncT);plugSyncT=setTimeout(()=>{try{bridge({type:'state',S,eng:st()})}catch(e){}},25)};
+const save=()=>{if(PLUG){plugSync();return}clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem('asit53',JSON.stringify(S))}catch(e){}},300)};
+const cur=()=>S.pats[S.cur];
+const lcd=(a,b)=>{const x=document.getElementById('lcd1'),y=document.getElementById('lcd2');if(x)x.textContent=String(a).toUpperCase();if(y)y.textContent=String(b).toUpperCase();};
+function cents(){if(S.sys==='cu'){let a=(S.custom.match(/-?\d+(\.\d+)?/g)||[]).map(Number).filter(x=>x>=0&&x<1200);a=[...new Set([0,...a])].sort((x,y)=>x-y);return a.length?a:[0];}
+ const sy=SYS[S.sys],st=sy.s[S.mk]||Object.values(sy.s)[0];const c=[0];let t=0;for(let i=0;i<st.length-1;i++){t+=st[i];c.push(Math.round(t*sy.u*100)/100);}return c;}
+const tonic=()=>12*(+S.to+1)+(+S.tn);
+const st=()=>JSON.parse(JSON.stringify({params:S.p,pat:cur().s,len:cur().len,g:grp(cur()),scale:cents(),tonic:tonic()}));
+/* audio */
+let ac=null,node=null,eng=null;
+const send=m=>{if(PLUG){if(m.t==='p'){bridge({type:'p',k:m.k,v:m.v});if(m.k==='bpm')plugSync()}else if(m.t==='play'||m.t==='stop')bridge({type:m.t});else if(m.t==='on'||m.t==='off')bridge({type:m.t,d:m.d,a:m.a?1:0});else plugSync();return}if(node)node.port.postMessage(m);else if(eng)eng.msg(JSON.parse(JSON.stringify(m)));};
+async function audio(){if(PLUG)return;
+ if(ac){if(ac.state!=='running')await ac.resume();return;}
+ ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+ try{
+  const src=Engine.toString()+"\nclass P extends AudioWorkletProcessor{constructor(o){super();this.e=new Engine(sampleRate,o.processorOptions.state);this.e.onStep=i=>this.port.postMessage(i);this.port.onmessage=e=>this.e.msg(e.data);}process(i,o){const c=o[0];this.e.process(c[0],c[1]||c[0],c[0].length);return true;}}\nregisterProcessor('asit53',P);";
+  const url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));
+  await ac.audioWorklet.addModule(url);
+  node=new AudioWorkletNode(ac,'asit53',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],processorOptions:{state:st()}});
+  node.port.onmessage=e=>onStep(e.data);node.connect(ac.destination);
+ }catch(err){
+  node=null;eng=new Engine(ac.sampleRate,st());eng.onStep=i=>requestAnimationFrame(()=>onStep(i));
+  const sp=ac.createScriptProcessor(1024,0,2);sp.onaudioprocess=e=>{const b=e.outputBuffer;eng.process(b.getChannelData(0),b.getChannelData(1),b.length);};sp.connect(ac.destination);
+ }
+ try{await ac.resume();}catch(e){}
+}
+const pushPat=()=>send({t:'pat',s:cur().s,len:cur().len,g:grp(cur())});
+const pushScale=()=>{send({t:'scale',c:cents()});send({t:'tonic',v:tonic()});};
+/* knobs */
+const TICKS=Array.from({length:11},(_,i)=>{const a=(-135+i*27)*Math.PI/180,r1=31,r2=i===5?25.5:27.6;return `<line class="${i===5?'top':''}" x1="${(32+r1*Math.sin(a)).toFixed(1)}" y1="${(32-r1*Math.cos(a)).toFixed(1)}" x2="${(32+r2*Math.sin(a)).toFixed(1)}" y2="${(32-r2*Math.cos(a)).toFixed(1)}"/>`}).join('');
+const KCOL={cutoff:'o',reso:'o',tape:'y',wow:'y',crackle:'y',lofi:'y',age:'y'};
+const LX=-.55,LY=.5;
+function shade(b,k){return `rgb(${b.map(c=>Math.min(255,Math.round(c*k))).join(',')})`;}
+function cyl(r,H,N,base,z0,knurl){let s='';const w=(2*Math.PI*r/N*1.35).toFixed(2);for(let i=0;i<N;i++){const a=i*360/N,rd=a*Math.PI/180,d=Math.max(0,-Math.sin(rd)*LX+Math.cos(rd)*LY),k=(.6+1.55*d)*(knurl&&i%2?.62:1);
+ s+=`<i class="st" style="width:${w}px;height:${H}px;margin-left:${-w/2}px;transform:translateZ(${z0+H}px) rotate(${a}deg) translateY(${r}px) rotateX(-90deg);background:${shade(base,k)}"></i>`;}return s;}
+const KNOB3D=cyl(26,7,36,[44,45,49],0,1)+'<i class="sk"></i>'+cyl(18,10,24,[30,31,34],7,0);
+function kHTML(k){return `<div class="kn" tabindex="0" data-k="${k}" role="slider" aria-label="${SPEC[k].l}"><div class="kr"><svg class="tk" viewBox="0 0 64 64">${TICKS}</svg><div class="kk">${KNOB3D}<div class="capz"><div class="rot"></div><i class="disc"></i></div><i class="hl"></i></div></div><b></b><span>${SPEC[k].l}</span></div>`;}
+const pol=a=>[25+21*Math.sin(a),25-21*Math.cos(a)];
+const arc=(a0,a1)=>{const[x0,y0]=pol(a0),[x1,y1]=pol(a1);return `M${x0.toFixed(2)} ${y0.toFixed(2)}A21 21 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;};
+const A0=-2.36,A1=2.36;
+function drawK(k){const el=document.querySelector(`.kn[data-k="${k}"]`);if(!el)return;const sp=SPEC[k],v=S.p[k],t=(v-sp.mn)/(sp.mx-sp.mn),a=A0+t*(A1-A0);
+ el.querySelector('.rot').style.transform=`rotate(${a*180/Math.PI}deg)`;el.querySelector('b').textContent=sp.f(v);el.setAttribute('aria-valuetext',sp.f(v));}
+function setP(k,v){const sp=SPEC[k];if(sp){v=Math.max(sp.mn,Math.min(sp.mx,v));if(sp.st)v=Math.round(v/sp.st)*sp.st;}S.p[k]=v;drawK(k);send({t:'p',k,v});save();if(sp)lcd(sp.l,sp.f(v));else if(k==='wave')lcd('Waveform',v?'Square':'Saw');}
+for(const g in KN)$('#'+g).innerHTML=KN[g].map(a=>kHTML(a[0])).join('');
+Object.keys(SPEC).forEach(drawK);
+let drag=null;
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.kn');if(!el)return;const k=el.dataset.k;drag={k,y:e.clientY,v:S.p[k]};el.setPointerCapture(e.pointerId);e.preventDefault();});
+document.addEventListener('pointermove',e=>{if(!drag)return;const sp=SPEC[drag.k];setP(drag.k,drag.v+(drag.y-e.clientY)/(e.shiftKey?900:170)*(sp.mx-sp.mn));});
+document.addEventListener('pointerup',()=>{drag=null;});
+document.addEventListener('dblclick',e=>{const el=e.target.closest('.kn');if(el)setP(el.dataset.k,PDEF[el.dataset.k]);});
+document.addEventListener('wheel',e=>{const el=e.target.closest('.kn');if(!el)return;e.preventDefault();const sp=SPEC[el.dataset.k];setP(el.dataset.k,S.p[el.dataset.k]-Math.sign(e.deltaY)*(sp.st||(sp.mx-sp.mn)*.02));},{passive:false});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.kn');if(!el||!/Arrow(Up|Down)/.test(e.key))return;e.preventDefault();e.stopPropagation();const sp=SPEC[el.dataset.k];setP(el.dataset.k,S.p[el.dataset.k]+(e.key==='ArrowUp'?1:-1)*(sp.st||(sp.mx-sp.mn)*.02));},true);
+function drawWave(){$$('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===(S.p.wave>.5?1:0)));}
+$$('[data-w]').forEach(b=>b.onclick=()=>{setP('wave',+b.dataset.w);drawWave();});
+const DTN=['Overdrive','Tube','Diode','Fuzz','Fold'];$('#dtypes').innerHTML=DTN.map((n,i)=>`<button class="led" data-dt="${i}">${n}</button>`).join('');
+function drawDT(){$$('[data-dt]').forEach(b=>b.classList.toggle('on',+b.dataset.dt===(S.p.dtype|0)));}
+$('#dtypes').onclick=e=>{const b=e.target.closest('[data-dt]');if(!b)return;S.p.dtype=+b.dataset.dt;send({t:'p',k:'dtype',v:S.p.dtype});save();drawDT();lcd('Drive',DTN[S.p.dtype]);};drawDT();
+function drawFX(){$$('[data-fx]').forEach(b=>b.classList.toggle('on',+b.dataset.fx===(S.p.fxt|0)));}
+$$('[data-fx]').forEach(b=>b.onclick=()=>{S.p.fxt=+b.dataset.fx;send({t:'p',k:'fxt',v:S.p.fxt});save();drawFX();lcd('Mod FX',['Off','Phaser','Flanger'][S.p.fxt]);});
+$$('[data-fxp]').forEach(b=>b.onclick=()=>{const m=b.dataset.fxp==='m'?{fxt:1,fxr:.3,fxd:.78,fxf:.6,fxm:.85}:{fxt:2,fxr:.2,fxd:.85,fxf:.78,fxm:.8};
+ for(const k in m){if(k==='fxt'){S.p.fxt=m.fxt;send({t:'p',k:'fxt',v:m.fxt});}else setP(k,m[k]);}save();drawFX();lcd('Mod FX',b.textContent);});
+drawFX();
+function drawSC(){const b=$('#scon');b.classList.toggle('on',S.p.scon>.5);b.setAttribute('aria-pressed',S.p.scon>.5);}
+$('#scon').onclick=()=>{S.p.scon=S.p.scon>.5?0:1;send({t:'p',k:'scon',v:S.p.scon});save();drawSC();lcd('Sidechain',S.p.scon?'4/4 on':'off');};drawSC();
+let qc=0,scT;
+$('#era').innerHTML=ERA.map((e,i)=>`<button data-e="${i}">${e[0]}</button>`).join('');
+$('#era').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const p=ERA[+b.dataset.e][1];for(const k in p)setP(k,p[k]);};
+/* transport */
+const bpm=$('#bpm');bpm.value=S.p.bpm;bpm.onchange=()=>{const v=Math.max(60,Math.min(200,+bpm.value||128));bpm.value=v;S.p.bpm=v;send({t:'p',k:'bpm',v});save();lcd('Tempo',v+' BPM');};
+const trn=$('#trn');trn.value=S.p.transpose;trn.onchange=()=>{S.p.transpose=+trn.value;send({t:'p',k:'transpose',v:+trn.value});save();};
+let playing=false;
+async function toggle(){await audio();playing=!playing;const b=$('#play');b.classList.toggle('on',playing);b.setAttribute('aria-pressed',playing);b.textContent=playing?'Stop':'Play';lcd(playing?'Play':'Stop',`${S.mk} ${S.p.bpm}`);send({t:playing?'play':'stop'});}
+$('#play').onclick=toggle;
+/* grid */
+function effDeg(p,s){const n=Math.max(1,p.len);for(let k=0;k<n;k++){const x=p.s[(s-k+n)%n];if(x.m==='n')return x.d;if(x.m==='r')return -1;}return -1;}
+function stepCls(p,s,first){const g=grp(p),bl=barLen(p),pos=s%bl;if(first)return '';if(pos===0)return ' bb';let a=0;for(const x of g){if(a===pos)return ' gb';a+=x;}return '';}
+function renderPages(){const p=cur(),n=Math.ceil(p.len/16);if(page>=n)page=n-1;if(page<0)page=0;$('#pages').innerHTML=Array.from({length:4},(_,i)=>`<button data-pg="${i}" class="led ${i===page?'on':''}"${i>=n?' disabled':''}>${i*16+1}–${i*16+16}</button>`).join('');}
+function renderGrid(){const c=cents(),L=c.length,maxD=2*L,p=cur(),gi=(GUC[S.sys]||{})[S.mk]??-1;let h='';renderPages();const s0=page*16;
+ const cols=Array.from({length:16},(_,k)=>s0+k),sc=cols.map((s,k)=>stepCls(p,s,k===0));
+ for(let d=maxD;d>=0;d--){const o=Math.floor(d/L),i=d-o*L;
+  h+=`<div class="rl${i===0?' tonic':''}${i===gi?' guc':''}"${i===gi?' title="güçlü / ghammaz (dominant)"':''}>${i+1}${i===gi?'<b>◆</b>':''}${o?'<small>'+'′'.repeat(o)+'</small>':''}<em>${Math.round(c[i]+1200*o)}¢</em></div>`;
+  cols.forEach((s,k)=>{const x=p.s[s];let cl='c'+sc[k];if(s>=p.len)cl+=' x';if(i===0)cl+=' tr';else if(i===gi)cl+=' gc';let t='';
+   if(x.m==='n'&&x.d===d){cl+=' on';if(x.a)cl+=' ac';if(x.s)cl+=' sl';if(x.o)t=x.o>0?'↑':'↓';}else if(x.m==='t'&&effDeg(p,s)===d)cl+=' tie';
+   h+=`<div class="${cl}" data-s="${s}" data-d="${d}">${t}</div>`;});}
+ for(const[r,lab]of[['o','Octave'],['a','Accent'],['s','Slide'],['t','Tie']]){h+=`<div class="rl">${lab}</div>`;
+  cols.forEach((s,k)=>{const x=p.s[s];let cl='c cr'+sc[k],t='';
+   if(r==='o'){t=x.o>0?'+1':x.o<0?'−1':'·';if(x.o)cl+=' y';}else if(r==='a'){if(x.a)cl+=' ya';t=x.a?'ACC':'·';}else if(r==='s'){if(x.s)cl+=' y';t=x.s?'SLD':'·';}else{if(x.m==='t')cl+=' y';t=x.m==='t'?'TIE':'·';}
+   if(s>=p.len)cl+=' x';h+=`<div class="${cl}" data-s="${s}" data-r="${r}">${t}</div>`;});}
+ h+='<div class="rl"></div>';cols.forEach((s,k)=>{h+=`<div class="c num${sc[k]}" data-s="${s}">${s+1}</div>`;});
+ $('#grid').innerHTML=h;}
+let prev=null;
+function audition(d,o){if((!ac&&!PLUG)||playing)return;send({t:'on',d:d+o*cents().length,a:0});clearTimeout(prev);prev=setTimeout(()=>send({t:'off',d:d+o*cents().length}),180);}
+$('#grid').addEventListener('click',e=>{const el=e.target.closest('[data-s]');if(!el||el.classList.contains('num'))return;const s=+el.dataset.s,x=cur().s[s];
+ if(el.dataset.d!=null){const d=+el.dataset.d;if(x.m==='n'&&x.d===d)x.m='r';else{x.m='n';x.d=d;audition(d,x.o);}}
+ else{const r=el.dataset.r;if(r==='o')x.o=x.o===0?1:x.o===1?-1:0;else if(r==='a')x.a^=1;else if(r==='s')x.s^=1;else x.m=x.m==='t'?'r':'t';}
+ renderGrid();pushPat();save();});
+function onStep(i){if(i<0)qc=0;else{const gsA=[];grp(cur()).forEach(x=>{gsA.push(1);for(let k=1;k<x;k++)gsA.push(0);});if(gsA[qc%gsA.length]&&S.p.scon>.5){const l=$('#scled');l.classList.add('on');clearTimeout(scT);scT=setTimeout(()=>l.classList.remove('on'),90);}qc++;}if(i>=0){const x=cur().s[i];if(x&&x.m==='n'&&x.a){const sm=$('#smile');sm.classList.remove('bump');void sm.getBoundingClientRect();sm.classList.add('bump');}}if(i>=0&&follow&&playing&&Math.floor(i/16)!==page){page=Math.floor(i/16);renderGrid();}$$('#pages .pl').forEach(e=>e.classList.remove('pl'));if(i>=0){const pb=document.querySelector(`#pages [data-pg="${Math.floor(i/16)}"]`);if(pb)pb.classList.add('pl');}$$('#grid .ph').forEach(e=>e.classList.remove('ph'));if(i>=0)$$(`#grid [data-s="${i}"]`).forEach(e=>e.classList.add('ph'));}
+function renderSlots(){$('#slots').innerHTML='ABCDEFGH'.split('').map((l,i)=>`<button data-p="${i}" class="led ${i===S.cur?'on':''}">${l}</button>`).join('');}
+$('#slots').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;S.cur=+b.dataset.p;page=0;renderSlots();tsSel.value=cur().ts;renderGrid();lenSel.value=cur().len;pushPat();save();};
+const lenSel=$('#len');lenSel.innerHTML=Array.from({length:64},(_,i)=>`<option>${i+1}</option>`).join('');lenSel.value=cur().len;
+lenSel.onchange=()=>{cur().len=+lenSel.value;renderGrid();pushPat();save();lcd('Length',cur().len+' steps');};
+const tsSel=$('#ts');tsSel.innerHTML=TS.map(([g,a])=>`<optgroup label="${g}">`+a.map(([k])=>`<option value="${k}">${k}</option>`).join('')+'</optgroup>').join('');tsSel.value=cur().ts;
+tsSel.onchange=()=>{const p=cur();p.ts=tsSel.value;const bl=barLen(p);let n=Math.max(1,Math.round(p.len/bl));while(n>1&&n*bl>64)n--;p.len=Math.min(64,n*bl);lenSel.value=p.len;renderGrid();pushPat();save();lcd('Meter',`${p.ts.split(' ')[0]} · ${p.len} steps`);};
+$('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=+b.dataset.pg;renderGrid();});
+$('#follow').onclick=()=>{follow=!follow;$('#follow').classList.toggle('on',follow);};
+$('#rand').onclick=()=>{const L=cents().length,pool=[0,0,0,0,L,L,1,2,2,3,3,4,L-1,L+1,L+2],p=cur(),gsA=[];grp(p).forEach(x=>{gsA.push(1);for(let k=1;k<x;k++)gsA.push(0);});
+ p.s=p.s.map((_,s)=>{if(s>=p.len)return R();const r=Math.random(),gb=gsA[s%gsA.length];if(s===0)return N(0,1,0,0);if(!gb&&r<.1&&p.s[s-1]&&p.s[s-1].m!=='r')return T();if(!gb&&r<.25)return R();
+  const q=Math.random();return N(gb&&Math.random()<.45?0:pool[Math.floor(Math.random()*pool.length)],Math.random()<(gb?.55:.15),Math.random()<.22,q<.1?1:q<.16?-1:0);});
+ for(let s=1;s<p.len;s++)if(p.s[s].m==='t'&&p.s[s-1].m==='r')p.s[s]=R();renderGrid();pushPat();save();};
+const rot=dir=>{const p=cur(),a=p.s.slice(0,p.len);if(dir>0)a.unshift(a.pop());else a.push(a.shift());p.s.splice(0,p.len,...a);renderGrid();pushPat();save();};
+$('#shl').onclick=()=>rot(-1);$('#shr').onclick=()=>rot(1);
+let clip=null;$('#copy').onclick=()=>{clip=JSON.parse(JSON.stringify(cur()));};
+$('#paste').onclick=()=>{if(!clip)return;S.pats[S.cur]=JSON.parse(JSON.stringify(clip));lenSel.value=cur().len;tsSel.value=cur().ts;renderGrid();pushPat();save();};
+$('#clr').onclick=()=>{const p=cur();S.pats[S.cur]=Object.assign(blank(),{len:p.len,ts:p.ts});renderGrid();pushPat();save();};
+/* tuning */
+const sysSel=$('#sys'),mkSel=$('#mk'),tnSel=$('#tn'),toSel=$('#to'),cIn=$('#cents');
+sysSel.innerHTML=Object.entries(SYS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+tnSel.innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+function renderTuning(){sysSel.value=S.sys;const sy=SYS[S.sys];mkSel.innerHTML=Object.keys(sy.s).map(k=>`<option>${k}</option>`).join('');if(!(S.mk in sy.s))S.mk=Object.keys(sy.s)[0];mkSel.value=S.mk;
+ tnSel.value=S.tn;toSel.value=S.to;const c=cents();cIn.value=c.map(x=>+x.toFixed(1)).join(' ');
+ const st=sy.s[S.mk];$('#steps').textContent=st?`Steps: ${st.join(' · ')} ${sy.unit}  (${st.reduce((a,b)=>a+b,0)} per octave)`:`${c.length} degrees per octave`;renderKeys();}
+function retune(){lcd(S.mk,`karar ${NOTES[S.tn]}${S.to}`);const L=cents().length;S.pats.forEach(p=>p.s.forEach(x=>{if(x.d>2*L)x.d=2*L;}));renderTuning();renderGrid();pushScale();pushPat();save();}
+sysSel.onchange=()=>{S.sys=sysSel.value;S.mk=Object.keys(SYS[S.sys].s)[0];if(S.sys==='cu')S.custom=cIn.value;retune();};
+mkSel.onchange=()=>{S.mk=mkSel.value;retune();};
+tnSel.onchange=()=>{S.tn=+tnSel.value;retune();};toSel.onchange=()=>{S.to=+toSel.value;retune();};
+cIn.onchange=()=>{S.sys='cu';S.mk='Custom';S.custom=cIn.value;retune();};
+/* live play */
+let kbo=0;const KEYS="asdfghjkl;'";const down=new Map();
+function renderKeys(){const L=cents().length;let h='';for(let d=0;d<=2*L;d++){const i=d%L;h+=`<button data-k="${d}" class="${i===0?'t0':''}">${i+1}${d>=L?'′':''}</button>`;}$('#keys').innerHTML=h;$('#kbo').textContent=`keyboard octave ${kbo>=0?'+':''}${kbo}`;}
+async function on(d,a){await audio();send({t:'on',d,a:a?1:0});}
+const off=d=>send({t:'off',d});
+$('#keys').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;b.setPointerCapture(e.pointerId);b.classList.add('dn');on(+b.dataset.k,e.shiftKey);});
+['pointerup','pointercancel'].forEach(ev=>$('#keys').addEventListener(ev,e=>{const b=e.target.closest('[data-k]');if(!b)return;b.classList.remove('dn');off(+b.dataset.k);}));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.metaKey||e.ctrlKey)return;
+ if(e.code==='Space'){if(PLUG)return;e.preventDefault();toggle();return;}const k=e.key.toLowerCase();
+ if(k==='z'||k==='x'){kbo=Math.max(-2,Math.min(2,kbo+(k==='z'?-1:1)));renderKeys();return;}
+ const i=KEYS.indexOf(k);if(i<0||e.repeat||down.has(k))return;const d=i+kbo*cents().length;down.set(k,d);on(d,e.shiftKey);});
+document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(down.has(k)){off(down.get(k));down.delete(k);}});
+$('#midi').onclick=async()=>{const b=$('#midi');try{const m=await navigator.requestMIDIAccess();await audio();let n=0;
+ m.inputs.forEach(inp=>{n++;inp.onmidimessage=ev=>{const[s,d1,d2]=ev.data,c=s&0xf0;if(c===0x90&&d2>0)send({t:'on',d:d1-48,a:d2>100?1:0});else if(c===0x80||(c===0x90&&d2===0))send({t:'off',d:d1-48});};});
+ b.classList.add('on');b.textContent=n?`MIDI ${n}`:'No MIDI';lcd('MIDI',n?n+' input(s)':'no inputs');}catch(err){b.textContent='MIDI blocked here';}};
+/* export */
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function wav24(L,R,sr){const n=L.length,buf=new ArrayBuffer(44+n*6),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<4;i++)v.setUint8(o+i,s.charCodeAt(i));};
+ w(0,'RIFF');v.setUint32(4,36+n*6,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*6,true);v.setUint16(32,6,true);v.setUint16(34,24,true);w(36,'data');v.setUint32(40,n*6,true);
+ const u=new Uint8Array(buf);let o=44;for(let i=0;i<n;i++)for(const ch of[L,R]){const s=Math.round(Math.max(-1,Math.min(1,ch[i]))*8388607);u[o++]=s&255;u[o++]=(s>>8)&255;u[o++]=(s>>16)&255;}return u;}
+function zip(name,data){const nm=new TextEncoder().encode(name),crc=crc32(data),len=data.length,lh=30+nm.length,cd=46+nm.length,out=new Uint8Array(lh+len+cd+22),v=new DataView(out.buffer);
+ v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,len,true);v.setUint32(22,len,true);v.setUint16(26,nm.length,true);out.set(nm,30);out.set(data,lh);
+ const c=lh+len;v.setUint32(c,0x02014b50,true);v.setUint16(c+4,20,true);v.setUint16(c+6,20,true);v.setUint16(c+14,33,true);v.setUint32(c+16,crc,true);v.setUint32(c+20,len,true);v.setUint32(c+24,len,true);v.setUint16(c+28,nm.length,true);out.set(nm,c+46);
+ const e=c+cd;v.setUint32(e,0x06054b50,true);v.setUint16(e+8,1,true);v.setUint16(e+10,1,true);v.setUint32(e+12,cd,true);v.setUint32(e+16,c,true);return out;}
+$('#exp').onclick=()=>{const stat=$('#stat');if(!DL){stat.textContent='Export isn’t available in this view.';return;}
+ const sr=44100,bars=+$('#bars').value,n=Math.round(sr*60/S.p.bpm/4*barLen(cur())*bars),e=new Engine(sr,st());e.msg({t:'play'});
+ const L=new Float32Array(2*n),R=new Float32Array(2*n);for(let i=0;i<2*n;i+=256){const k=Math.min(256,2*n-i);e.process(L.subarray(i,i+k),R.subarray(i,i+k),k);}
+ const nm=`microdose-${S.mk.replace(/[^\w]+/g,'')||'scale'}-${NOTES[S.tn].replace('♯','s').replace('♭','b')}-${S.p.bpm}bpm-${bars}bar`;
+ DL.save({filename:nm+'.zip',data:new Blob([zip(nm+'.wav',wav24(L.subarray(n),R.subarray(n),sr))])}).then(()=>{stat.textContent='Saved.';}).catch(err=>{stat.textContent=err&&err.code==='declined'?'':'Couldn’t save the file here.';});};
+const preSel=$('#pre'),pdesc=$('#pdesc');let undo=null;
+{const groups=['Turkish makam','Turkish usul (rhythm)','Arabic maqam','Arabic iqa‘ (rhythm)'];preSel.innerHTML='<option value="">Choose a pattern…</option>'+groups.map(g=>`<optgroup label="${g}">`+PRE.map((p,i)=>p.g===g?`<option value="${i}">${p.n}</option>`:'').join('')+'</optgroup>').join('');}
+const showDesc=p=>{pdesc.innerHTML='';const m=document.createElement('span');m.className='pmeta';m.textContent=p?`${p.mk} · karar ${NOTES[p.tn]}${p.tune?` (${Math.round(p.tune*100)}¢)`:''} · ${p.bpm} BPM · ${p.len} steps`:'';const t=document.createElement('span');t.textContent=p?p.d:'Each pattern follows its makam’s seyir (melodic path): it rests on the karar, leans on the güçlü (dominant) and resolves with the makam’s own cadence. Load one, then change it: the grid only offers notes inside the scale, so every edit stays in the makam.';pdesc.append(m,t);};
+preSel.onchange=()=>{if(preSel.value==='')return showDesc(null);const p=PRE[+preSel.value];
+ undo={pat:JSON.parse(JSON.stringify(cur())),sys:S.sys,mk:S.mk,tn:S.tn,to:S.to,tune:S.p.tune,bpm:S.p.bpm,swing:S.p.swing};
+ S.sys=p.sys;S.mk=p.mk;S.tn=p.tn;S.to=p.to;S.pats[S.cur]={len:p.len,ts:p.ts,s:pad(p.s)};page=0;tsSel.value=p.ts;
+ setP('tune',p.tune);setP('swing',0);S.p.bpm=p.bpm;bpm.value=p.bpm;send({t:'p',k:'bpm',v:p.bpm});lenSel.value=p.len;retune();showDesc(p);lcd(p.mk,p.n.split(' — ')[1]||`${p.bpm} BPM`);$('#undo').disabled=false;};
+$('#undo').onclick=()=>{if(!undo)return;S.pats[S.cur]=undo.pat;S.sys=undo.sys;S.mk=undo.mk;S.tn=undo.tn;S.to=undo.to;setP('tune',undo.tune);setP('swing',undo.swing);S.p.bpm=undo.bpm;bpm.value=undo.bpm;send({t:'p',k:'bpm',v:undo.bpm});lenSel.value=cur().len;tsSel.value=cur().ts;retune();undo=null;$('#undo').disabled=true;preSel.value='';showDesc(null);};
+showDesc(null);
+const fit=()=>{const d=document.querySelector('.device');if(!d)return;d.style.marginTop='0px';d.style.marginBottom='0px';if(getComputedStyle(d).transform==='none')return;
+ const r=d.getBoundingClientRect(),pr=d.parentElement.getBoundingClientRect();d.style.marginTop=Math.round(-(r.top-pr.top)+10)+'px';d.style.marginBottom=Math.round(-((pr.top+d.offsetHeight)-r.bottom)+60)+'px';};
+const fitRO_=0;
+const dev=document.querySelector('.device'),wrapEl=document.querySelector('.wrap'),mq=matchMedia('(max-width:760px)');
+const V0=()=>({rx:mq.matches?0:26,rz:0});let V=V0();const clampV=()=>{V.rx=Math.max(0,Math.min(64,V.rx));V.rz=Math.max(-50,Math.min(50,V.rz));};
+const applyV=anim=>{clampV();dev.style.transition=anim?'transform .5s cubic-bezier(.2,.7,.2,1)':'none';const s=1-Math.min(.4,Math.abs(V.rz)/50*.34+Math.max(0,V.rx-26)/38*.1);dev.style.transform=`scale(${s.toFixed(3)}) rotateX(${V.rx}deg) rotateZ(${V.rz}deg)`;if(anim)setTimeout(fit,520);};
+applyV(false);mq.addEventListener('change',()=>{V=V0();applyV(false);fit();});
+let orb=null;const NOORB='button,select,input,.kn,#grid,.manual,.view,#keys';
+wrapEl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest(NOORB))return;orb={x:e.clientX,y:e.clientY,rx:V.rx,rz:V.rz};e.preventDefault();document.body.classList.add('orbiting');});
+addEventListener('pointermove',e=>{if(!orb)return;V.rz=orb.rz+(e.clientX-orb.x)*.22;V.rx=orb.rx+(e.clientY-orb.y)*.2;applyV(false);});
+addEventListener('pointerup',()=>{if(!orb)return;orb=null;document.body.classList.remove('orbiting');fit();});
+wrapEl.addEventListener('dblclick',e=>{if(e.target.closest(NOORB))return;V=V0();applyV(true);});
+document.querySelector('.view').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const a=b.dataset.v;
+ if(a==='l')V.rz-=15;else if(a==='r')V.rz+=15;else if(a==='u')V.rx+=8;else if(a==='d')V.rx-=8;else if(a==='top')V={rx:0,rz:0};else if(a==='angle')V={rx:48,rz:-16};else V=V0();applyV(true);lcd('View',`tilt ${Math.round(V.rx)} spin ${Math.round(V.rz)}`);});
+
+const fitRO=new ResizeObserver(()=>requestAnimationFrame(fit));fitRO.observe(document.querySelector('.wrap'));if(document.fonts)document.fonts.ready.then(fit);
+renderSlots();drawWave();renderTuning();renderGrid();lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);
+if(PLUG){
+  document.documentElement.classList.add('plug');
+  {const ex=$('#exp');if(ex&&ex.parentElement)ex.parentElement.style.display='none';const mi=$('#midi');if(mi)mi.style.display='none';}
+  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI from Live plays the synth: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. With Live playing, the sequencer follows Live’s tempo and position; with Live stopped, Play runs it from its own tempo. Every knob can be automated in Live. Drag knobs up/down (Shift for fine), double-click to reset. Drag the desk to rotate the 3D view.';});
+  const be=window.__JUCE__.backend;
+  const repaintAll=()=>{Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;};
+  be.addEventListener('load',m=>{
+    const st=m&&m.state;
+    if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},st.p||{})});S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});}
+    page=0;renderSlots();renderTuning();tsSel.value=cur().ts;lenSel.value=cur().len;renderGrid();repaintAll();plugSync();
+  });
+  be.addEventListener('auto',a=>{if(!a)return;for(const k in a){S.p[k]=a[k];}repaintAll();});
+  let plugLast=-2,plugHostBpm=null;
+  be.addEventListener('pos',p=>{
+    const run=!!p.run,was=playing;playing=!!(p.play||p.host);
+    if(was!==playing){const b=$('#play');b.classList.toggle('on',playing);b.setAttribute('aria-pressed',playing);b.textContent=playing?'Stop':'Play';}
+    if(!run){if(plugLast!==-1){plugLast=-1;onStep(-1);}}
+    else if(p.s>=0&&p.s!==plugLast){plugLast=p.s;onStep(p.s);}
+    if(p.host){const hb=Math.round(p.bpm);if(hb!==plugHostBpm){plugHostBpm=hb;bpm.value=hb;bpm.disabled=true;lcd('Live tempo',hb+' BPM');}}
+    else if(plugHostBpm!==null){plugHostBpm=null;bpm.value=S.p.bpm;bpm.disabled=false;}
+  });
+  bridge({type:'ready'});
+}
+}
+</script>
+</body></html>

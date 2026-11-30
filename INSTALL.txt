@@ -1,0 +1,29 @@
+MICRODOSE microtonal bass line synthesizer: install on Mac
+==========================================================
+
+1. Unzip MICRODOSE-mac.zip (double-click it). You get a folder called MICRODOSE.
+
+2. Open Terminal (Spotlight: Cmd+Space, type "Terminal"), paste this whole line and press Return:
+
+cd ~/Downloads/MICRODOSE && xattr -dr com.apple.quarantine . && mkdir -p ~/Library/Audio/Plug-Ins/Components ~/Library/Audio/Plug-Ins/VST3 && rm -rf ~/Library/Audio/Plug-Ins/Components/MICRODOSE.component ~/Library/Audio/Plug-Ins/VST3/MICRODOSE.vst3 && cp -R MICRODOSE.component ~/Library/Audio/Plug-Ins/Components/ && cp -R MICRODOSE.vst3 ~/Library/Audio/Plug-Ins/VST3/ && killall -9 AudioComponentRegistrar 2>/dev/null; echo "MICRODOSE installed"
+
+   (If the MICRODOSE folder is not in Downloads, change the first part to where it is.)
+   The xattr part tells macOS the plug-in is allowed to run: it is not signed by Apple's
+   paid developer programme, so without it Ableton would refuse to load it.
+
+3. In Ableton Live: Settings > Plug-Ins > turn on "Use Audio Units v2" and/or
+   "Use VST3 Plug-in System Folders", then click Rescan.
+   MICRODOSE appears under Plug-Ins (Audio Units > EBM Instruments, or VST3 > EBM Instruments).
+
+4. Drag MICRODOSE onto a MIDI track.
+
+Using it in Live
+- Press play in Live and the sequencer runs in sync with Live's tempo, swing and position.
+  With Live stopped, the PLAY key on the panel runs it from its own tempo.
+- MIDI notes play it too, microtonally: C3 = karar (tonic), each key up or down = the next
+  scale degree of the selected makam/maqam. Velocity above 100 = accent. Overlapping notes slide.
+- Every knob and switch can be automated: click "Configure" on the device, touch a knob,
+  then draw automation in Live.
+- Patterns, tuning, meter and settings are saved inside your Live set.
+
+MICRODOSE.app is a standalone version that runs without a DAW.
