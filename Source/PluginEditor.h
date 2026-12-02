@@ -15,6 +15,7 @@ private:
     MicrodoseProcessor& proc;
     std::unique_ptr<juce::WebBrowserComponent> web;
     bool pageReady = false; int sentVersion = -1;
+    bool sizeReady = false, lastSc = false;
     int lastStep = -2, lastBpm = -1; bool lastRun = false, lastHost = false, lastPlay = false;
     void timerCallback() override;
     void sendLoad();

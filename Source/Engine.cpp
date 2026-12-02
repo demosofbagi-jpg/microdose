@@ -62,7 +62,7 @@ double Engine::pitch (int d, int o) const
 {
     const int L = std::max (1, M.nscale);
     const int oo = (int) std::floor ((double) d / L), i = d - oo * L;
-    const double c = M.scale[(size_t) i] + 1200.0 * (oo + o + (int) P.transpose) + P.tune * 100;
+    const double c = M.scale[(size_t) i] + 1200.0 * (oo + o + M.oct) + P.tune * 100 + keyCents;
     return std::log2 (440.0) + ((M.tonic - 69) * 100 + c) / 1200;
 }
 
@@ -79,6 +79,7 @@ void Engine::doStep (int st, long kickIndex, double dur)
     step = ((st % len) + len) % len;
     const long gl = (long) gs.size();
     if (gs[(size_t) (((kickIndex % gl) + gl) % gl)]) scA = true;
+    if (! seqGate) { gateOff(); rel = -1; uiStep.store (step); return; }
     const Step& s = M.pat[(size_t) step];
     const Step& nx = M.pat[(size_t) ((step + 1) % len)];
     if (s.m == 0) { gateOff(); rel = -1; }
@@ -154,7 +155,7 @@ void Engine::process (float* OL, float* OR, int n)
     const double fb = p.dfb * .92, dm = p.dmix, dlA = 1 - std::exp (-TP * 3800 / sr);
     const int dlt = (int) p.dlt; const double dlA2 = 1 - std::exp (-TP * (dlt == 2 ? 3200 : dlt == 3 ? 2300 : 1800) / sr), dhA = std::exp (-TP * (dlt == 4 ? 320 : dlt == 2 ? 110 : 40) / sr), dmI = TP * (dlt == 2 ? .6 : .9) / sr;
     const double lo = p.lofi, loW = std::min (1.0, lo * 8), lrate = std::min (1.0, 44100 * std::pow (2, -lo * 2.9) / sr), q = std::pow (2, 15 - lo * 10);
-    const bool scOn = p.scon > .5; const double scAmt = p.scamt, scAC = 1 - std::exp (-1 / (.0005 * std::pow (100, p.scatk) * sr)), scRC = 1 - std::exp (-1 / (.03 * std::pow (20, p.screl) * sr));
+    const bool scOn = p.scon > .5, scEx = p.scext > .5 && scIn != nullptr; const double scDetR = std::exp (-1 / (.06 * sr)), scAmt = p.scamt, scAC = 1 - std::exp (-1 / (.0005 * std::pow (100, p.scatk) * sr)), scRC = 1 - std::exp (-1 / (.03 * std::pow (20, p.screl) * sr));
     const int mxT = (int) p.fxt; const double mxI = .05 * std::pow (160, p.fxr) / sr, mxSpan = std::pow (2, p.fxd * 5.2), mxM = p.fxm, mxPF = p.fxf * .85, mxFF = p.fxf * .9, mxD = p.fxd;
     const double tp = p.tape, td = 1 + tp * 3.2, tn = 1 / std::pow (td, .65), tW = std::min (1.0, tp * 5), wo = p.wow, wI = TP * .55 / sr, fI = TP * 6.3 / sr;
     const double ag = p.age, agA = 1 - std::exp (-TP * std::min (sr * .45, 20000 * std::pow (2, -ag * 3.1)) / sr), hs = ag * ag * .012, cr = p.crackle, vol = p.vol * p.vol * 1.4;
@@ -273,8 +274,15 @@ void Engine::process (float* OL, float* OR, int n)
                 l = l * (1 - mxM * .5) + yl * mxM * .5; r = r * (1 - mxM * .5) + yr * mxM * .5;
             }
         }
-        if (scA) { sc += (1 - sc) * scAC; if (sc > .985) scA = false; } else sc -= sc * scRC;
-        if (scOn) { const double gg = 1 - scAmt * sc; l *= gg; r *= gg; }
+        if (scEx)
+        {
+            // external kick: peak detector, then the Attack/Release knobs shape the duck. -30 dBFS starts it, -6 dBFS is full depth
+            const double x = std::abs ((double) scIn[i]); scDet = x > scDet ? x : scDet * scDetR;
+            const double tgt = std::clamp ((20 * std::log10 (scDet + 1e-9) + 30) / 24, 0.0, 1.0);
+            sc += (tgt - sc) * (tgt > sc ? scAC : scRC); scA = false;
+        }
+        else if (scA) { sc += (1 - sc) * scAC; if (sc > .985) scA = false; } else sc -= sc * scRC;
+        if (scOn || scEx) { const double gg = 1 - scAmt * sc; l *= gg; r *= gg; }
         if (loW > 0) { lph += lrate; if (lph >= 1) { lph -= 1; lhL = jsround (l * q) / q; lhR = jsround (r * q) / q; } l += (lhL - l) * loW; r += (lhR - r) * loW; }
         if (tW > 0) { l += (std::tanh (l * td) * tn - l) * tW; r += (std::tanh (r * td) * tn - r) * tW; }
         wL[ww] = (float) l; wR[ww] = (float) r; wph += wI; if (wph > TP) wph -= TP; fph += fI; if (fph > TP) fph -= TP;

@@ -20,6 +20,8 @@ struct Params
            drive = 0, tone = .6, dtime = 2, dfb = .35, dmix = 0, tape = 0, wow = 0, crackle = 0, lofi = 0, age = 0,
            bpm = 128, swing = 0, transpose = 0, scon = 0, scamt = .6, scatk = .25, screl = .45,
            fxt = 0, fxr = .3, fxd = .75, fxf = .55, fxm = .8, analog = .6, dtype = 0, dlvl = .5, dwet = 1, dlt = 0, dmode = 1;
+    // host-automatable panel controls the processor resolves itself (the engine does not read these)
+    double midimode = 0, pattern = 0, steps = 16, meter = 0, scale = 3, karar = 9, kararoct = 1, bpmlock = 0, scext = 0;
 };
 
 struct Model                                   // pattern + tuning, set from the UI
@@ -29,6 +31,7 @@ struct Model                                   // pattern + tuning, set from the
     std::array<int, 16> groups { 4, 4, 4, 4 }; int ngroups = 4;
     std::array<double, MAXDEG> scale { 0, 200, 300, 500, 700, 800, 1000 }; int nscale = 7;
     int tonic = 33;
+    int oct = 0;                               // pattern octave of this slot
 };
 
 class Engine
@@ -54,6 +57,12 @@ public:
 
     void process (float* outL, float* outR, int n);
 
+    // MIDI sequence mode: the key transposes the pattern (cents) and gates it
+    double keyCents = 0;
+    bool seqGate = true;
+    // external sidechain (the host's sidechain input, mono), or nullptr; set before each process() call
+    const float* scIn = nullptr;
+
     // UI feedback
     std::atomic<int> uiStep { -1 };
     std::atomic<bool> uiRunning { false };
@@ -73,7 +82,7 @@ private:
     std::vector<float> dL, dR; int dN = 0, dw = 0; double dts = -1, flL = 0, flR = 0;
     float wL[8192] {}, wR[8192] {}; int ww = 0; double wph = 0, fph = 0, drift = 0, dtg = 0;
     double lph = 1, lhL = 0, lhR = 0, a1L = 0, a2L = 0, a1R = 0, a2R = 0, pop = 0, sn = 0; uint32_t seed = 22222;
-    double sc = 0; bool scA = false;
+    double sc = 0, scDet = 0; bool scA = false;
     double f2L = 0, f2R = 0, dhxL = 0, dhyL = 0, dhxR = 0, dhyR = 0, dmPh = 0;
     double drP = 0, drPt = 0, drC = 0, drCt = 0, nDet = 0, nCut = 0, nDec = 1, humPh = 0, trLo = 0, oLP = 0, oLP2 = 0;
     double psL[6] {}, psR[6] {}, pfL = 0, pfR = 0, mlfo = 0; float fgL[2048] {}, fgR[2048] {}; int fgw = 0;

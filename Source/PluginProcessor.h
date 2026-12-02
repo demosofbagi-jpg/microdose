@@ -4,11 +4,11 @@
 #include "Engine.h"
 #include "Params.h"
 
-class MicrodoseProcessor : public juce::AudioProcessor
+class MicrodoseProcessor : public juce::AudioProcessor, private juce::Timer
 {
 public:
     MicrodoseProcessor();
-    ~MicrodoseProcessor() override = default;
+    ~MicrodoseProcessor() override { stopTimer(); }
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -43,22 +43,36 @@ public:
     md::Engine engine;
     std::atomic<bool> internalPlay { false }, hostPlaying { false };
     std::atomic<double> hostBpm { 128.0 };
-    std::atomic<double> editorScale { 0.75 };   // plugin window size, saved with the set
+    std::atomic<double> editorScale { 0.75 };
+    std::atomic<bool> hasSidechain { false };    // a sidechain signal is connected (for the panel)   // plugin window size, saved with the set
 
 private:
-    md::Model model, audioModel; std::atomic<bool> modelDirty { true }; juce::SpinLock modelLock;
-    std::atomic<double> internalBpm { 128.0 };
-    juce::var uiState; juce::String engJson;  // panel state (S) and engine snapshot, saved with the project
+    static BusesProperties makeBuses();
+    // all eight pattern slots, built from the panel state; the audio thread picks one with the Pattern parameter
+    std::array<md::Model, 8> slots {}, audioSlots {}; std::atomic<bool> modelDirty { true }; juce::SpinLock modelLock;
+    int audioSlot = -1;
+    juce::var uiState;                        // panel state (S), saved with the project
+    // MIDI sequence mode (audio thread)
+    int keys[16] {}; int nKeys = 0; bool seqWas = false;
+    // panel controls that are also host parameters: indices into paramDefs, and the last value the processor resolved
+    enum Link { LPattern, LSteps, LMeter, LOct, LScale, LKarar, LKarOct, LBpmLock, LNum };
+    std::array<size_t, LNum> link {}; std::array<float, LNum> lastSeen {};
+    size_t iMidiMode = 0, iPattern = 0;
+    void timerCallback() override;
+    void applyLinked (int l, float v);        // write a parameter value into the panel state S
+    void stateToParams();                     // S -> parameters (after the panel changed something)
+    void paramsToState();                     // parameters -> S (after loading a set)
+    void rebuildModels();
+    juce::var curPat();
     std::vector<std::atomic<float>*> raw;
     std::vector<float> uiKnown;
-    std::vector<float> monoR;
+    std::vector<float> monoR, scMono;
     std::atomic<int> stateVer { 0 };
 
     struct NoteMsg { int d; bool accent; bool on; };
     juce::AbstractFifo noteFifo { 128 }; std::array<NoteMsg, 128> noteBuf {};
     void pushNote (int d, bool a, bool on);
 
-    void parseEngine (const juce::var& eng);
     void setParamFromUi (size_t index, float value);
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MicrodoseProcessor)

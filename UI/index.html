@@ -61,7 +61,9 @@ label.f{display:flex;flex-direction:column;font:700 11.5px "Barlow Condensed",sa
 .bank{position:relative;border-top:2px solid #111;border-left:1px solid rgba(17,17,17,.55);padding:0 10px 6px;margin-top:8px}
 .bank h2{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:8px;align-items:center;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.22em;margin:-10px 0 6px -11px;padding:2px 9px 2px 8px;background:#111;color:#f0c20c}
 .kns{display:flex;flex-wrap:wrap;gap:2px 8px}
-.kn{width:78px;text-align:center;cursor:ns-resize;touch-action:none;user-select:none;padding:4px 0 2px;border-radius:6px}
+.plugonly{display:none!important}html.plug .plugonly{display:inline-flex!important}
+.wrap,.wrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.wrap input,.wrap textarea{-webkit-user-select:text;user-select:text}body.kdrag,body.kdrag *{cursor:ns-resize!important}
+.kn{width:78px;text-align:center;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;padding:4px 0 2px;border-radius:6px}
 .kr{position:relative;width:72px;height:72px;margin:0 auto}
 .kr::before{content:"";position:absolute;left:14px;right:10px;top:20px;bottom:4px;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.42),rgba(0,0,0,0) 68%);filter:blur(2px)}
 .tk{position:absolute;inset:0;width:100%;height:100%}
@@ -428,6 +430,7 @@ html.plug .seq .bar .kns .kn{width:64px}html.plug .seq .bar .kn .kr{transform:sc
 html.plug .seq .bar .sp{min-width:0}
 html.plug #keys button{height:62px}
 html.plug .manual,html.plug .view,html.plug .floor,html.plug .gshadow{display:none!important}
+html:not(.plug) .mmode{display:none}
 </style></head><body>
 <div class="wrap">
 <div class="stage"><div class="device"><div class="floor"></div><div class="gshadow"></div><div class="cheek l"></div><div class="cheek r"></div>
@@ -442,6 +445,7 @@ html.plug .manual,html.plug .view,html.plug .floor,html.plug .gshadow{display:no
   <label class="f">Pattern oct<select id="trn"><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></label>
   <label class="f">Zoom<select id="zoom"></select></label>
   <button id="midi" class="led">MIDI in</button>
+  <label class="f mmode">MIDI keys<select id="mmode"><option value="0">Play note</option><option value="1">Play sequence</option></select></label>
   <button id="themeBtn" aria-expanded="false" aria-controls="thm">Colours</button>
  </div>
 </div>
@@ -451,7 +455,7 @@ html.plug .manual,html.plug .view,html.plug .floor,html.plug .gshadow{display:no
  <div class="bank"><h2><span class="tape">DELAY</span> <span class="sw" id="dlmode"><button class="led" data-dm="0">Straight</button><button class="led" data-dm="1">Dotted</button><button class="led" data-dm="2">Triplet</button></span></h2><div class="kns" id="kdly"></div><div class="era" id="dltypes"></div></div>
  <div class="bank"><h2><span class="tape">VINTAGE</span></h2><div class="kns" id="kvin"></div><div class="era" id="era"></div></div>
  <div class="bank modfx"><h2><span class="tape">MOD FX</span> <span class="sw"><button class="led" data-fx="0">Off</button><button class="led" data-fx="1">Phaser</button><button class="led" data-fx="2">Flanger</button></span></h2><div class="kns" id="kmod"></div><div class="era"><button data-fxp="m">Moroder phase</button><button data-fxp="j">Jet flange</button></div></div>
- <div class="bank scbank"><h2><span class="tape">SIDECHAIN</span> <span class="sw"><button class="led" id="scon" aria-pressed="false">Kick</button></span><i class="scled" id="scled"></i></h2><div class="kns" id="ksc"></div></div>
+ <div class="bank scbank"><h2><span class="tape">SIDECHAIN</span> <span class="sw"><button class="led" id="scon" aria-pressed="false">Kick</button><button class="led plugonly" id="scext" aria-pressed="false" title="Duck under a kick track chosen in Live’s Sidechain section">Input</button></span><i class="scled" id="scled"></i></h2><div class="kns" id="ksc"></div></div>
 </div>
 <div class="bank starter"><h2><span class="tape">STARTER PATTERNS</span></h2>
  <div class="row"><label class="f" style="flex:1 1 300px">Load into current slot<select id="pre"></select></label><button id="undo" disabled>Undo load</button></div>
@@ -635,7 +639,7 @@ const SYS={
  cu:{n:'Custom cents',u:1,unit:'cents',s:{'Custom':null}}};
 const GUC={tr:{'Rast':4,'Uşşak':3,'Hüseyni':4,'Hicaz':3,'Hicazkâr':4,'Karcığar':3,'Saba':2,'Segâh':2,'Hüzzam':2,'Kürdî':3,'Nihâvend':4,'Suzinak':4,'Nikriz':4,'Uzzal':4,'Zirgüleli Hicaz':3,'Mahur':4},ar:{'Rast':4,'Bayati':3,'Hijaz':3,'Saba':2,'Sikah':2,'Huzam':2,'Nahawand':4,'Kurd':3,'Ajam':4,'Husseini':4,'Saba Zamzam':2,'Nawa Athar':4,'Nikriz':4,'Suznak':4,'Hijazkar':4,'Jiharkah':4},we:{'Minor':4,'Phrygian':4,'Phrygian dominant':4}};
 const NOTES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],DIVN=['1/32','1/16','1/8','1/4','1/2','1/1'],DMS=['','.','T'];
-const PDEF={tune:0,cutoff:.35,reso:.7,envmod:.55,decay:.35,accent:.7,wave:0,slide:.35,vol:.8,drive:0,tone:.6,dtime:2,dfb:.35,dmix:0,tape:0,wow:0,crackle:0,lofi:0,age:0,bpm:128,swing:0,transpose:0,scon:0,scamt:.6,scatk:.25,screl:.45,fxt:0,fxr:.3,fxd:.75,fxf:.55,fxm:.8,analog:.6,dtype:0,dlvl:.5,dwet:1,dlt:0,dmode:1};
+const PDEF={scext:0,tune:0,cutoff:.35,reso:.7,envmod:.55,decay:.35,accent:.7,wave:0,slide:.35,vol:.8,drive:0,tone:.6,dtime:2,dfb:.35,dmix:0,tape:0,wow:0,crackle:0,lofi:0,age:0,bpm:128,swing:0,transpose:0,scon:0,scamt:.6,scatk:.25,screl:.45,fxt:0,fxr:.3,fxd:.75,fxf:.55,fxm:.8,analog:.6,dtype:0,dlvl:.5,dwet:1,dlt:0,dmode:1};
 const pct=v=>Math.round(v*100)+'';
 const KN={
  kvoice:[['tune','Tune',-1,1,v=>(v>=0?'+':'')+Math.round(v*100)+'¢'],['cutoff','Cutoff'],['reso','Reso'],['envmod','Env mod'],['decay','Decay',0,1,v=>Math.round(200*Math.pow(12.5,v))+' ms'],['accent','Accent'],['slide','Slide',0,1,v=>Math.round(20*Math.pow(10,v))+' ms'],['vol','Volume'],['analog','Analog']],
@@ -1000,11 +1004,13 @@ function setP(k,v){const sp=SPEC[k];if(sp){v=Math.max(sp.mn,Math.min(sp.mx,v));i
 for(const g in KN)$('#'+g).innerHTML=KN[g].map(a=>kHTML(a[0])).join('');
 Object.keys(SPEC).forEach(drawK);
 let drag=null;
-document.addEventListener('pointerdown',e=>{const el=e.target.closest('.kn');if(!el)return;const k=el.dataset.k;drag={k,y:e.clientY,v:S.p[k]};el.setPointerCapture(e.pointerId);e.preventDefault();});
-document.addEventListener('pointermove',e=>{if(!drag)return;const sp=SPEC[drag.k];setP(drag.k,drag.v+(drag.y-e.clientY)/(e.shiftKey?900:170)*(sp.mx-sp.mn));});
-document.addEventListener('pointerup',()=>{drag=null;});
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.kn');if(!el||e.button>0)return;e.preventDefault();try{getSelection().removeAllRanges()}catch(_){}const k=el.dataset.k;drag={k,y:e.clientY,v:S.p[k],id:e.pointerId,el};try{el.setPointerCapture(e.pointerId)}catch(_){}document.body.classList.add('kdrag');});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!e.buttons){endDrag();return;}e.preventDefault();const sp=SPEC[drag.k],dy=drag.y-e.clientY;drag.y=e.clientY;drag.v=Math.max(sp.mn,Math.min(sp.mx,drag.v+dy/(e.shiftKey?900:200)*(sp.mx-sp.mn)));setP(drag.k,sp.st?Math.round(drag.v/sp.st)*sp.st:drag.v);});
+const endDrag=()=>{if(!drag)return;try{drag.el.releasePointerCapture(drag.id)}catch(_){}drag=null;document.body.classList.remove('kdrag');};
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>document.addEventListener(ev,e=>{if(drag&&e.pointerId===drag.id)endDrag();}));addEventListener('blur',endDrag);
+document.addEventListener('selectstart',e=>{if(drag||e.target.closest&&e.target.closest('.kn,.bank,.top,.banks,#grid,#keys,.seq .bar'))e.preventDefault();});
 document.addEventListener('dblclick',e=>{const el=e.target.closest('.kn');if(el)setP(el.dataset.k,PDEF[el.dataset.k]);});
-document.addEventListener('wheel',e=>{const el=e.target.closest('.kn');if(!el)return;e.preventDefault();const sp=SPEC[el.dataset.k];setP(el.dataset.k,S.p[el.dataset.k]-Math.sign(e.deltaY)*(sp.st||(sp.mx-sp.mn)*.02));},{passive:false});
+let wAcc={};document.addEventListener('wheel',e=>{const el=e.target.closest('.kn');if(!el)return;e.preventDefault();const k=el.dataset.k,sp=SPEC[k];let d=-(e.deltaMode===1?e.deltaY*16:e.deltaY);if(sp.st){wAcc[k]=(wAcc[k]||0)+d;if(Math.abs(wAcc[k])<40)return;d=Math.sign(wAcc[k]);wAcc[k]=0;setP(k,S.p[k]+d*sp.st);return;}setP(k,S.p[k]+d/(e.shiftKey?3000:600)*(sp.mx-sp.mn));},{passive:false});
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.kn');if(!el||!/Arrow(Up|Down)/.test(e.key))return;e.preventDefault();e.stopPropagation();const sp=SPEC[el.dataset.k];setP(el.dataset.k,S.p[el.dataset.k]+(e.key==='ArrowUp'?1:-1)*(sp.st||(sp.mx-sp.mn)*.02));},true);
 function drawWave(){$$('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===(S.p.wave>.5?1:0)));}
 $$('[data-w]').forEach(b=>b.onclick=()=>{setP('wave',+b.dataset.w);drawWave();});
@@ -1021,8 +1027,9 @@ $$('[data-fx]').forEach(b=>b.onclick=()=>{S.p.fxt=+b.dataset.fx;send({t:'p',k:'f
 $$('[data-fxp]').forEach(b=>b.onclick=()=>{const m=b.dataset.fxp==='m'?{fxt:1,fxr:.3,fxd:.78,fxf:.6,fxm:.85}:{fxt:2,fxr:.2,fxd:.85,fxf:.78,fxm:.8};
  for(const k in m){if(k==='fxt'){S.p.fxt=m.fxt;send({t:'p',k:'fxt',v:m.fxt});}else setP(k,m[k]);}save();drawFX();lcd('Mod FX',b.textContent);});
 drawFX();
-function drawSC(){const b=$('#scon');b.classList.toggle('on',S.p.scon>.5);b.setAttribute('aria-pressed',S.p.scon>.5);}
+function drawSC(){const b=$('#scon');b.classList.toggle('on',S.p.scon>.5);b.setAttribute('aria-pressed',S.p.scon>.5);const x=$('#scext');if(x){x.classList.toggle('on',S.p.scext>.5);x.setAttribute('aria-pressed',S.p.scext>.5);}}
 $('#scon').onclick=()=>{S.p.scon=S.p.scon>.5?0:1;send({t:'p',k:'scon',v:S.p.scon});save();drawSC();lcd('Sidechain',S.p.scon?'4/4 on':'off');};drawSC();
+{const x=$('#scext');if(x)x.onclick=()=>{S.p.scext=S.p.scext>.5?0:1;send({t:'p',k:'scext',v:S.p.scext});save();drawSC();lcd('Sidechain input',S.p.scext?(window.__mdSc?'on':'pick a kick in Live'):'off');};}
 let qc=0,scT;
 $('#era').innerHTML=ERA.map((e,i)=>`<button data-e="${i}">${e[0]}</button>`).join('');
 $('#era').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const p=ERA[+b.dataset.e][1];for(const k in p)setP(k,p[k]);};
@@ -1208,9 +1215,10 @@ applyTheme();applyZoom();renderSlots();drawWave();renderTuning();renderGrid();lc
 if(PLUG){
   document.documentElement.classList.add('plug');
   {const ex=$('#exp');if(ex&&ex.parentElement)ex.parentElement.style.display='none';const mi=$('#midi');if(mi)mi.style.display='none';}
-  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI from Live plays the synth: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. With Live playing, the sequencer follows Live’s tempo and position; with Live stopped, Play runs it from its own tempo. Every knob can be automated in Live. Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
+  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI keys sets what a key from Live does. Play note: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. Play sequence: holding a key plays the pattern, C3 = as written, other keys transpose it in semitones (the last key held wins); with Live stopped it starts from step 1 when you press, with Live playing it stays locked to Live’s grid and sounds while a key is held. Every control can be automated in Live, including Pattern A–H, Steps, Meter, Makam/Maqam, Karar, Tempo and MIDI keys. Sidechain: Kick ducks on every beat of the meter; Input ducks under any track you pick in the Sidechain section of the MICRODOSE device in Live (Amount, Attack and Release shape both). Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
   const be=window.__JUCE__.backend;
-  const repaintAll=()=>{Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
+  const mmode=$('#mmode');mmode.onchange=()=>{S.p.midimode=+mmode.value;send({t:'p',k:'midimode',v:+mmode.value});lcd('MIDI keys',+mmode.value?'play sequence':'play note');};
+  const repaintAll=()=>{mmode.value=String(S.p.midimode|0);Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
   be.addEventListener('load',m=>{
     const st=m&&m.state;
     if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},st.p||{})});S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});}
@@ -1219,6 +1227,7 @@ if(PLUG){
   be.addEventListener('auto',a=>{if(!a)return;for(const k in a){S.p[k]=a[k];}repaintAll();});
   let plugLast=-2,plugHostBpm=null;
   be.addEventListener('pos',p=>{
+    window.__mdSc=!!p.sc;
     const run=!!p.run,was=playing;playing=!!(p.play||p.host);
     if(was!==playing){const b=$('#play');b.classList.toggle('on',playing);b.setAttribute('aria-pressed',playing);b.textContent=playing?'Stop':'Play';}
     if(!run){if(plugLast!==-1){plugLast=-1;onStep(-1);}}

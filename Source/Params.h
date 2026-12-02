@@ -2,12 +2,18 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "Engine.h"
+#include "Tables.h"
 
 namespace md
 {
 enum class PKind { Float, Int, Bool, Choice };
 
-struct ParamDef { juce::String id, name; float min, max, def; PKind kind; juce::StringArray choices; double Params::* field; };
+struct ParamDef { juce::String id, name; float min, max, def; PKind kind; juce::StringArray choices; double Params::* field; int ver = 1; };
+
+inline juce::StringArray scaleNames()  { juce::StringArray a; for (const auto& sd : SCALES) a.add (juce::String::fromUTF8 (sd.name)); return a; }
+inline juce::StringArray meterNames()  { juce::StringArray a; for (const auto& m : METERS) a.add (juce::String::fromUTF8 (m.key)); return a; }
+inline juce::StringArray kararNames()  { return { "C", juce::String::fromUTF8 ("C\xe2\x99\xaf"), "D", juce::String::fromUTF8 ("E\xe2\x99\xad"), "E", "F", juce::String::fromUTF8 ("F\xe2\x99\xaf"), "G", juce::String::fromUTF8 ("A\xe2\x99\xad"), "A", juce::String::fromUTF8 ("B\xe2\x99\xad"), "B" }; }
+inline int defaultScaleIndex() { for (int i = 0; i < NSCALES; ++i) if (juce::String (SCALES[i].sys) == "tr" && juce::String::fromUTF8 (SCALES[i].mk) == "Hicaz") return i; return 0; }
 
 inline const std::vector<ParamDef>& paramDefs()
 {
@@ -45,6 +51,19 @@ inline const std::vector<ParamDef>& paramDefs()
         b ("scon", "Sidechain On", false, &Params::scon);       f ("scamt", "Sidechain Amount", 0, 1, .6f, &Params::scamt);
         f ("scatk", "Sidechain Attack", 0, 1, .25f, &Params::scatk); f ("screl", "Sidechain Release", 0, 1, .45f, &Params::screl);
         f ("swing", "Swing", 0, 1, 0, &Params::swing);
+        // sequencer, tuning and MIDI controls (added in v2)
+        const size_t v2 = d.size();
+        c ("midimode", "MIDI Keys", { "Play Note", "Play Sequence" }, 0, &Params::midimode);
+        c ("pattern", "Pattern", { "A", "B", "C", "D", "E", "F", "G", "H" }, 0, &Params::pattern);
+        i ("steps", "Steps", 1, MAXSTEPS, 16, &Params::steps);
+        c ("meter", "Meter", meterNames(), 0, &Params::meter);
+        c ("scale", "Makam / Maqam", scaleNames(), defaultScaleIndex(), &Params::scale);
+        c ("karar", "Karar (Tonic)", kararNames(), 9, &Params::karar);
+        i ("kararoct", "Karar Octave", 1, 3, 1, &Params::kararoct);
+        f ("bpm", "Tempo", 40, 240, 128, &Params::bpm);
+        b ("bpmlock", "BPM Lock", false, &Params::bpmlock);
+        b ("scext", "Sidechain Input", false, &Params::scext);
+        for (size_t k = v2; k < d.size(); ++k) d[k].ver = 2;
         return d;
     }();
     return defs;
@@ -55,10 +74,10 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout()
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     for (const auto& p : paramDefs())
     {
-        const juce::ParameterID pid { p.id, 1 };
+        const juce::ParameterID pid { p.id, p.ver };
         switch (p.kind)
         {
-            case PKind::Float:  layout.add (std::make_unique<juce::AudioParameterFloat> (pid, p.name, juce::NormalisableRange<float> (p.min, p.max, 0.f), p.def)); break;
+            case PKind::Float:  layout.add (std::make_unique<juce::AudioParameterFloat> (pid, p.name, juce::NormalisableRange<float> (p.min, p.max, p.id == "bpm" ? 1.f : 0.f), p.def)); break;
             case PKind::Int:    layout.add (std::make_unique<juce::AudioParameterInt> (pid, p.name, (int) p.min, (int) p.max, (int) p.def)); break;
             case PKind::Bool:   layout.add (std::make_unique<juce::AudioParameterBool> (pid, p.name, p.def > .5f)); break;
             case PKind::Choice: layout.add (std::make_unique<juce::AudioParameterChoice> (pid, p.name, p.choices, (int) p.def)); break;

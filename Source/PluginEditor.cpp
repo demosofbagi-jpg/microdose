@@ -12,6 +12,8 @@ static const char* mimeFor (const juce::String& f)
 
 MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor (p), proc (p)
 {
+    // read the saved window size first: setResizeLimits below resizes the editor and would overwrite it
+    const double savedScale = juce::jlimit (0.42, 1.4, proc.editorScale.load());
     using Opts = juce::WebBrowserComponent::Options;
     web = std::make_unique<juce::WebBrowserComponent> (Opts {}
         .withNativeIntegrationEnabled()
@@ -41,8 +43,9 @@ MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor 
     setResizable (true, true);
     setResizeLimits ((int) (kPanelW * 0.42), (int) (kPanelH * 0.42), (int) (kPanelW * 1.4), (int) (kPanelH * 1.4));
     if (auto* cons = getConstrainer()) cons->setFixedAspectRatio ((double) kPanelW / (double) kPanelH);
-    const double sc = juce::jlimit (0.42, 1.4, proc.editorScale.load());
-    setSize ((int) std::lround (kPanelW * sc), (int) std::lround (kPanelH * sc));
+    setSize ((int) std::lround (kPanelW * savedScale), (int) std::lround (kPanelH * savedScale));
+    proc.editorScale = savedScale;
+    sizeReady = true;
     startTimerHz (30);
 }
 
@@ -51,7 +54,7 @@ MicrodoseEditor::~MicrodoseEditor() { stopTimer(); }
 void MicrodoseEditor::resized()
 {
     if (web) web->setBounds (getLocalBounds());
-    if (getWidth() > 0) proc.editorScale = (double) getWidth() / (double) kPanelW;
+    if (sizeReady && getWidth() > 0) proc.editorScale = juce::jlimit (0.42, 1.4, (double) getWidth() / (double) kPanelW);
 }
 
 std::optional<juce::WebBrowserComponent::Resource> MicrodoseEditor::getResource (const juce::String& url)
@@ -83,16 +86,17 @@ void MicrodoseEditor::timerCallback()
     if (! web || ! pageReady) return;
     if (proc.stateVersion() != sentVersion) sendLoad();
     const int st = proc.engine.uiStep.load(); const bool run = proc.engine.uiRunning.load(), host = proc.hostPlaying.load(), play = proc.internalPlay.load();
-    const int bpmI = (int) std::lround (proc.hostBpm.load() * 10.0);
-    if (st != lastStep || run != lastRun || host != lastHost || play != lastPlay || bpmI != lastBpm)
+    const int bpmI = (int) std::lround (proc.hostBpm.load() * 10.0); const bool scIn = proc.hasSidechain.load();
+    if (st != lastStep || run != lastRun || host != lastHost || play != lastPlay || bpmI != lastBpm || scIn != lastSc)
     {
-    lastStep = st; lastRun = run; lastHost = host; lastPlay = play; lastBpm = bpmI;
+    lastStep = st; lastRun = run; lastHost = host; lastPlay = play; lastBpm = bpmI; lastSc = scIn;
     auto* o = new juce::DynamicObject();
     o->setProperty ("s", st);
     o->setProperty ("run", run);
     o->setProperty ("host", host);
     o->setProperty ("play", play);
     o->setProperty ("bpm", proc.hostBpm.load());
+    o->setProperty ("sc", scIn);
     web->emitEventIfBrowserIsVisible ("pos", juce::var (o));
     }
     const auto changes = proc.collectAutomationChanges();

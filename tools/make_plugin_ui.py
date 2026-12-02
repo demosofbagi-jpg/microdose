@@ -123,14 +123,19 @@ rep("const ZOOMS=[50,75,90,100,110,125,150,175,200]", "const ZOOMS=PLUG?[45,50,6
 rep("zoomSel.onchange=()=>{S.zoom=+zoomSel.value;", "zoomSel.onchange=()=>{if(PLUG){bridge({type:'size',z:+zoomSel.value/100});lcd('Window',zoomSel.value+'%');return;}S.zoom=+zoomSel.value;")
 rep("const fitRO_=0;", "const fitRO_=0;if(PLUG)window.addEventListener('resize',()=>applyZoom());")
 
+# MIDI keys mode (plugin only): play the note, or play the sequence transposed from the key
+rep('<button id="midi" class="led">MIDI in</button>', '<button id="midi" class="led">MIDI in</button>\n  <label class="f mmode">MIDI keys<select id="mmode"><option value="0">Play note</option><option value="1">Play sequence</option></select></label>')
+rep("</style></head>", "html:not(.plug) .mmode{display:none}\n</style></head>")
+
 # plugin mode: load / automation / playhead, then handshake
 rep("lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);\n}\n</script>", r"""lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);
 if(PLUG){
   document.documentElement.classList.add('plug');
   {const ex=$('#exp');if(ex&&ex.parentElement)ex.parentElement.style.display='none';const mi=$('#midi');if(mi)mi.style.display='none';}
-  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI from Live plays the synth: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. With Live playing, the sequencer follows Live’s tempo and position; with Live stopped, Play runs it from its own tempo. Every knob can be automated in Live. Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
+  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI keys sets what a key from Live does. Play note: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. Play sequence: holding a key plays the pattern, C3 = as written, other keys transpose it in semitones (the last key held wins); with Live stopped it starts from step 1 when you press, with Live playing it stays locked to Live’s grid and sounds while a key is held. Every control can be automated in Live, including Pattern A–H, Steps, Meter, Makam/Maqam, Karar, Tempo and MIDI keys. Sidechain: Kick ducks on every beat of the meter; Input ducks under any track you pick in the Sidechain section of the MICRODOSE device in Live (Amount, Attack and Release shape both). Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
   const be=window.__JUCE__.backend;
-  const repaintAll=()=>{Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
+  const mmode=$('#mmode');mmode.onchange=()=>{S.p.midimode=+mmode.value;send({t:'p',k:'midimode',v:+mmode.value});lcd('MIDI keys',+mmode.value?'play sequence':'play note');};
+  const repaintAll=()=>{mmode.value=String(S.p.midimode|0);Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
   be.addEventListener('load',m=>{
     const st=m&&m.state;
     if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},st.p||{})});S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});}
@@ -139,6 +144,7 @@ if(PLUG){
   be.addEventListener('auto',a=>{if(!a)return;for(const k in a){S.p[k]=a[k];}repaintAll();});
   let plugLast=-2,plugHostBpm=null;
   be.addEventListener('pos',p=>{
+    window.__mdSc=!!p.sc;
     const run=!!p.run,was=playing;playing=!!(p.play||p.host);
     if(was!==playing){const b=$('#play');b.classList.toggle('on',playing);b.setAttribute('aria-pressed',playing);b.textContent=playing?'Stop':'Play';}
     if(!run){if(plugLast!==-1){plugLast=-1;onStep(-1);}}
