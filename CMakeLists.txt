@@ -32,7 +32,8 @@ juce_add_binary_data (MicrodoseAssets SOURCES
     UI/fonts/BarlowCondensed-SemiBold.ttf
     UI/fonts/BarlowCondensed-Bold.ttf
     UI/fonts/Michroma-Regular.ttf
-    UI/fonts/ShareTechMono-Regular.ttf)
+    UI/fonts/ShareTechMono-Regular.ttf
+    UI/fonts/PermanentMarker-Regular.ttf)
 
 target_compile_definitions (Microdose PUBLIC
     JUCE_WEB_BROWSER=1

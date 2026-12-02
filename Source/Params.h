@@ -23,13 +23,15 @@ inline const std::vector<ParamDef>& paramDefs()
         f ("decay", "Decay", 0, 1, .35f, &Params::decay);       f ("accent", "Accent", 0, 1, .7f, &Params::accent);
         f ("slide", "Slide Time", 0, 1, .35f, &Params::slide);  f ("vol", "Volume", 0, 1, .8f, &Params::vol);
         f ("analog", "Analog", 0, 1, .6f, &Params::analog);     b ("wave", "Square Wave", false, &Params::wave);
-        i ("transpose", "Octave", -1, 1, 0, &Params::transpose);
+        i ("transpose", "Pattern Octave", -2, 2, 0, &Params::transpose);
         // drive
         c ("dtype", "Drive Type", { "Overdrive", "Tube", "Diode", "Fuzz", "Fold" }, 0, &Params::dtype);
         f ("drive", "Drive", 0, 1, 0, &Params::drive);          f ("tone", "Drive Tone", 0, 1, .6f, &Params::tone);
         f ("dlvl", "Drive Level", 0, 1, .5f, &Params::dlvl);    f ("dwet", "Drive Mix", 0, 1, 1, &Params::dwet);
         // delay
-        c ("dtime", "Delay Time", { "1/16", "1/8", "3/16", "1/4", "3/8", "1/2" }, 2, &Params::dtime);
+        c ("dtime", "Delay Time", { "1/32", "1/16", "1/8", "1/4", "1/2", "1/1" }, 2, &Params::dtime);
+        c ("dmode", "Delay Feel", { "Straight", "Dotted", "Triplet" }, 1, &Params::dmode);
+        c ("dlt", "Delay Type", { "Ping-Pong", "Digital", "Tape", "Analog", "Dub" }, 0, &Params::dlt);
         f ("dfb", "Delay Feedback", 0, 1, .35f, &Params::dfb);  f ("dmix", "Delay Mix", 0, 1, 0, &Params::dmix);
         // vintage
         f ("tape", "Tape", 0, 1, 0, &Params::tape);             f ("wow", "Wow & Flutter", 0, 1, 0, &Params::wow);

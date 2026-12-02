@@ -194,6 +194,7 @@ void MicrodoseProcessor::getStateInformation (juce::MemoryBlock& destData)
     root.setProperty ("ui", uiState.isObject() ? juce::JSON::toString (uiState, true) : juce::String(), nullptr);
     root.setProperty ("eng", engJson, nullptr);
     root.setProperty ("bpm", internalBpm.load(), nullptr);
+    root.setProperty ("scale", editorScale.load(), nullptr);
     if (auto xml = root.createXml()) copyXmlToBinary (*xml, destData);
 }
 
@@ -210,6 +211,7 @@ void MicrodoseProcessor::setStateInformation (const void* data, int sizeInBytes)
     engJson = root["eng"].toString();
     if (engJson.isNotEmpty()) parseEngine (juce::JSON::parse (engJson));
     internalBpm = (double) root.getProperty ("bpm", 128.0);
+    editorScale = juce::jlimit (0.42, 1.4, (double) root.getProperty ("scale", 0.75));
     for (size_t i = 0; i < raw.size(); ++i) uiKnown[i] = raw[i]->load();
     ++stateVer;
 }

@@ -9,7 +9,7 @@ static inline double jsround (double x) { return std::floor (x + 0.5); }   // JS
 void Engine::prepare (double sampleRate)
 {
     sr = sampleRate; fs = sr * 2;
-    dN = (int) std::ceil (sr * 2.6); dL.assign ((size_t) dN, 0.f); dR.assign ((size_t) dN, 0.f); dw = 0; dts = -1;
+    dN = (int) std::ceil (sr * 6.2); dL.assign ((size_t) dN, 0.f); dR.assign ((size_t) dN, 0.f); dw = 0; dts = -1;
     setGroups(); coef (400);
 }
 
@@ -149,9 +149,10 @@ void Engine::process (float* OL, float* OR, int n)
     const double dComp = (dty == 4 ? .45 : .4 / std::max (.08, std::abs (dsh (dty, .6 * dg)))) * dLv;
     const double tA = 1 - std::exp (-TP * std::min (sr * .45, 700 * std::pow (2, p.tone * 4.8)) / sr);
     const double bpm = hostRunning ? (hostBase > 0 ? sr * 60.0 / (hostBase * 4.0) : p.bpm) : p.bpm;
-    const double sb = sr * 60 / bpm / 4; static const int DV[6] = { 1, 2, 3, 4, 6, 8 };
-    const double dT = std::min ((double) dN - 4, DV[std::clamp ((int) p.dtime, 0, 5)] * sb); if (dts < 0) dts = dT;
+    const double sb = sr * 60 / bpm / 4; static const double DV[6] = { .5, 1, 2, 4, 8, 16 }, DM[3] = { 1, 1.5, 2.0 / 3.0 };
+    const double dT = std::min ((double) dN - 4, DV[std::clamp ((int) p.dtime, 0, 5)] * DM[std::clamp ((int) p.dmode, 0, 2)] * sb); if (dts < 0) dts = dT;
     const double fb = p.dfb * .92, dm = p.dmix, dlA = 1 - std::exp (-TP * 3800 / sr);
+    const int dlt = (int) p.dlt; const double dlA2 = 1 - std::exp (-TP * (dlt == 2 ? 3200 : dlt == 3 ? 2300 : 1800) / sr), dhA = std::exp (-TP * (dlt == 4 ? 320 : dlt == 2 ? 110 : 40) / sr), dmI = TP * (dlt == 2 ? .6 : .9) / sr;
     const double lo = p.lofi, loW = std::min (1.0, lo * 8), lrate = std::min (1.0, 44100 * std::pow (2, -lo * 2.9) / sr), q = std::pow (2, 15 - lo * 10);
     const bool scOn = p.scon > .5; const double scAmt = p.scamt, scAC = 1 - std::exp (-1 / (.0005 * std::pow (100, p.scatk) * sr)), scRC = 1 - std::exp (-1 / (.03 * std::pow (20, p.screl) * sr));
     const int mxT = (int) p.fxt; const double mxI = .05 * std::pow (160, p.fxr) / sr, mxSpan = std::pow (2, p.fxd * 5.2), mxM = p.fxm, mxPF = p.fxf * .85, mxFF = p.fxf * .9, mxD = p.fxd;
@@ -226,9 +227,28 @@ void Engine::process (float* OL, float* OR, int n)
         double y = 0; for (int k = 0; k < 11; ++k) y += H[k] * hb[(hbi - 1 - k) & 15];
         const double dc = dcA * (dcy + y - dcx); dcx = y; dcy = dc; y = dc;
         tlp += (y - tlp) * tA; y += (tlp - y) * dW;
-        dts += (dT - dts) * .0004; double rp = dw - dts; if (rp < 0) rp += dN; const int ri = (int) rp; const double fr = rp - ri; const int r2 = (ri + 1) % dN;
-        const double rl = dL[(size_t) ri] + (dL[(size_t) r2] - dL[(size_t) ri]) * fr, rr = dR[(size_t) ri] + (dR[(size_t) r2] - dR[(size_t) ri]) * fr;
-        flL += (rl - flL) * dlA; flR += (rr - flR) * dlA; dL[(size_t) dw] = (float) (y + flR * fb); dR[(size_t) dw] = (float) (flL * fb); dw = (dw + 1) % dN;
+        dts += (dT - dts) * .0004; double dtL = dts, dtR = dts;
+        if (dlt == 2 || dlt == 3)
+        {
+            dmPh += dmI; if (dmPh > TP) dmPh -= TP;
+            const double mo = dlt == 2 ? .0035 * std::sin (dmPh) + .0012 * std::sin (dmPh * 7.3) : .0018 * std::sin (dmPh);
+            dtL = dts * (1 + mo); dtR = dts * (1 + mo * .85) + (dlt == 2 ? sr * .0007 : 0);
+        }
+        double rp = dw - dtL; if (rp < 0) rp += dN; const int ri = (int) rp; const double fr = rp - ri; const int r2 = (ri + 1) % dN;
+        double rq = dw - dtR; if (rq < 0) rq += dN; const int qi = (int) rq; const double fq = rq - qi; const int q2 = (qi + 1) % dN;
+        const double rl = dL[(size_t) ri] + (dL[(size_t) r2] - dL[(size_t) ri]) * fr, rr = dR[(size_t) qi] + (dR[(size_t) q2] - dR[(size_t) qi]) * fq;
+        double wLd, wRd;
+        if (dlt == 0) { flL += (rl - flL) * dlA; flR += (rr - flR) * dlA; wLd = y + flR * fb; wRd = flL * fb; }
+        else if (dlt == 1) { wLd = y + rl * fb; wRd = y + rr * fb; }
+        else
+        {
+            flL += (rl - flL) * dlA2; flR += (rr - flR) * dlA2; f2L += (flL - f2L) * dlA2; f2R += (flR - f2R) * dlA2;
+            const double hl = dhA * (dhyL + f2L - dhxL); dhxL = f2L; dhyL = hl; const double hr = dhA * (dhyR + f2R - dhxR); dhxR = f2R; dhyR = hr;
+            const double fg = dlt == 4 ? std::min (.97, fb * 1.12 + .05) : fb, sl = std::tanh (hl * 1.4) / 1.4, sx = std::tanh (hr * 1.4) / 1.4;
+            if (dlt == 4) { wLd = y + sx * fg; wRd = sl * fg; }
+            else { const double nz = dlt == 3 ? (rnd() * 2 - 1) * .0015 : 0; wLd = y + sl * fg + nz; wRd = y + sx * fg + nz; }
+        }
+        dL[(size_t) dw] = (float) wLd; dR[(size_t) dw] = (float) wRd; dw = (dw + 1) % dN;
         double l = y + dm * rl, r = y + dm * rr;
         if (mxT)
         {

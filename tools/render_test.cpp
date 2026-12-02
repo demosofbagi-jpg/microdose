@@ -16,6 +16,7 @@ int main (int argc, char** argv)
     e.P.bpm = 126;
     if (preset == 1) { e.P.analog = 0; e.P.drive = .6; e.P.dtype = 3; e.P.dmix = .4; e.P.fxt = 1; e.P.scon = 1; e.P.tape = .4; e.P.lofi = .3; e.P.crackle = .3; e.P.age = .3; e.P.wow = .4; e.P.swing = .3; e.P.wave = 1; }
     if (preset == 2) { e.P.analog = 1; e.P.fxt = 2; e.P.drive = .4; e.P.dtype = 4; e.P.reso = 1; }
+    if (preset >= 10) { e.P.dmix = .5; e.P.dfb = .78; e.P.dlt = preset - 10; e.P.analog = .3; }
     e.playInternal();
     const int N = 44100 * 6; float* L = new float[N]; float* R = new float[N];
     for (int i = 0; i < N; i += 128) e.process (L + i, R + i, std::min (128, N - i));

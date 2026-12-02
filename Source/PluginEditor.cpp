@@ -20,19 +20,39 @@ MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor 
         .withEventListener ("md", [this] (juce::var msg)
         {
             if (msg["type"].toString() == "ready") { pageReady = true; sendLoad(); return; }
+            if (msg["type"].toString() == "size")
+            {
+                // resize the plugin window itself (the host follows), after the web callback returns
+                const double z = juce::jlimit (0.42, 1.4, (double) msg["z"]);
+                juce::Component::SafePointer<MicrodoseEditor> self (this);
+                juce::MessageManager::callAsync ([self, z]
+                {
+                    if (self == nullptr) return;
+                    self->setSize ((int) std::lround (kPanelW * z), (int) std::lround (kPanelH * z));
+                    self->proc.editorScale = z;
+                });
+                return;
+            }
             proc.handleUiMessage (msg);
         }));
     addAndMakeVisible (*web);
     web->goToURL (juce::WebBrowserComponent::getResourceProviderRoot());
+    // the panel has a fixed shape: lock the window to it so there is never empty space around it
     setResizable (true, true);
-    setResizeLimits (820, 600, 2600, 2200);
-    setSize (1260, 960);
+    setResizeLimits ((int) (kPanelW * 0.42), (int) (kPanelH * 0.42), (int) (kPanelW * 1.4), (int) (kPanelH * 1.4));
+    if (auto* cons = getConstrainer()) cons->setFixedAspectRatio ((double) kPanelW / (double) kPanelH);
+    const double sc = juce::jlimit (0.42, 1.4, proc.editorScale.load());
+    setSize ((int) std::lround (kPanelW * sc), (int) std::lround (kPanelH * sc));
     startTimerHz (30);
 }
 
 MicrodoseEditor::~MicrodoseEditor() { stopTimer(); }
 
-void MicrodoseEditor::resized() { if (web) web->setBounds (getLocalBounds()); }
+void MicrodoseEditor::resized()
+{
+    if (web) web->setBounds (getLocalBounds());
+    if (getWidth() > 0) proc.editorScale = (double) getWidth() / (double) kPanelW;
+}
 
 std::optional<juce::WebBrowserComponent::Resource> MicrodoseEditor::getResource (const juce::String& url)
 {
@@ -55,19 +75,26 @@ void MicrodoseEditor::sendLoad()
     o->setProperty ("state", proc.stateForUi());
     web->emitEventIfBrowserIsVisible ("load", juce::var (o));
     sentVersion = proc.stateVersion();
+    lastStep = -2;   // re-send the playhead after a (re)load
 }
 
 void MicrodoseEditor::timerCallback()
 {
     if (! web || ! pageReady) return;
     if (proc.stateVersion() != sentVersion) sendLoad();
+    const int st = proc.engine.uiStep.load(); const bool run = proc.engine.uiRunning.load(), host = proc.hostPlaying.load(), play = proc.internalPlay.load();
+    const int bpmI = (int) std::lround (proc.hostBpm.load() * 10.0);
+    if (st != lastStep || run != lastRun || host != lastHost || play != lastPlay || bpmI != lastBpm)
+    {
+    lastStep = st; lastRun = run; lastHost = host; lastPlay = play; lastBpm = bpmI;
     auto* o = new juce::DynamicObject();
-    o->setProperty ("s", proc.engine.uiStep.load());
-    o->setProperty ("run", proc.engine.uiRunning.load());
-    o->setProperty ("host", proc.hostPlaying.load());
-    o->setProperty ("play", proc.internalPlay.load());
+    o->setProperty ("s", st);
+    o->setProperty ("run", run);
+    o->setProperty ("host", host);
+    o->setProperty ("play", play);
     o->setProperty ("bpm", proc.hostBpm.load());
     web->emitEventIfBrowserIsVisible ("pos", juce::var (o));
+    }
     const auto changes = proc.collectAutomationChanges();
     if (! changes.isVoid()) web->emitEventIfBrowserIsVisible ("auto", changes);
 }

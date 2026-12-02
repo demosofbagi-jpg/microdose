@@ -5,6 +5,7 @@
 class MicrodoseEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
+    static constexpr int kPanelW = 1880, kPanelH = 1140;   // must match DW/DH in tools/make_plugin_ui.py
     explicit MicrodoseEditor (MicrodoseProcessor&);
     ~MicrodoseEditor() override;
     void resized() override;
@@ -14,6 +15,7 @@ private:
     MicrodoseProcessor& proc;
     std::unique_ptr<juce::WebBrowserComponent> web;
     bool pageReady = false; int sentVersion = -1;
+    int lastStep = -2, lastBpm = -1; bool lastRun = false, lastHost = false, lastPlay = false;
     void timerCallback() override;
     void sendLoad();
     std::optional<juce::WebBrowserComponent::Resource> getResource (const juce::String& url);

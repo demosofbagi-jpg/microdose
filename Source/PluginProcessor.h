@@ -43,6 +43,7 @@ public:
     md::Engine engine;
     std::atomic<bool> internalPlay { false }, hostPlaying { false };
     std::atomic<double> hostBpm { 128.0 };
+    std::atomic<double> editorScale { 0.75 };   // plugin window size, saved with the set
 
 private:
     md::Model model, audioModel; std::atomic<bool> modelDirty { true }; juce::SpinLock modelLock;

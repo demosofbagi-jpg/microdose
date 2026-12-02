@@ -28,7 +28,8 @@ rep('<link rel="preconnect" href="https://fonts.googleapis.com">',
     '@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype");font-weight:600}'
     '@font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-Bold.ttf") format("truetype");font-weight:700}'
     '@font-face{font-family:"Michroma";src:url("fonts/Michroma-Regular.ttf") format("truetype")}'
-    '@font-face{font-family:"Share Tech Mono";src:url("fonts/ShareTechMono-Regular.ttf") format("truetype")}</style>\n'
+    '@font-face{font-family:"Share Tech Mono";src:url("fonts/ShareTechMono-Regular.ttf") format("truetype")}'
+    '@font-face{font-family:"Permanent Marker";src:url("fonts/PermanentMarker-Regular.ttf") format("truetype")}</style>\n'
     '<link rel="preconnect" href="https://fonts.googleapis.com">')
 
 # bridge
@@ -51,14 +52,85 @@ rep("function audition(d,o){if(!ac||playing)return;", "function audition(d,o){if
 # inside a DAW the Space bar belongs to the host
 rep("if(e.code==='Space'){e.preventDefault();", "if(e.code==='Space'){if(PLUG)return;e.preventDefault();")
 
+# plugin mode draws a flat 2D panel: the 3D scene (perspective, ~900 lit knob segments, blur filters,
+# blended grain) is expensive for WebKit inside a DAW, so the plugin keeps the look but drops the depth
+rep("const KNOB3D=cyl(", "const KNOB3D=PLUG?'<i class=\"sk\"></i>':cyl(")
+rep("</style></head>", r"""
+html.plug .wrap{perspective:none!important;max-width:1240px}
+html.plug .stage,html.plug .stage *{transform-style:flat!important}
+html.plug .stage{padding:0}
+html.plug .device{transform:none!important;margin:0!important;transition:none!important;box-shadow:0 18px 40px rgba(0,0,0,.55);border-radius:8px}
+html.plug .floor,html.plug .gshadow,html.plug .view,html.plug .cheek::before,html.plug .cheek::after{display:none!important}
+html.plug body::before{display:none}
+html.plug .lip{position:relative;top:auto;left:auto;right:auto;transform:none;height:26px;border-radius:0 0 6px 6px}
+html.plug .wrap{cursor:default}
+html.plug button,html.plug #play,html.plug #keys button,html.plug .sw button,html.plug button:active{transform:none}
+html.plug button{box-shadow:0 0 0 1px #000,0 3px 0 #050505,inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.35)}
+html.plug button:active{transform:translateY(2px);box-shadow:0 0 0 1px #000,0 1px 0 #050505}
+html.plug #play{box-shadow:0 0 0 1px #3a0503,0 4px 0 #3d0604,inset 0 1px 0 rgba(255,255,255,.35)}
+html.plug #keys button{box-shadow:0 0 0 1px #000,0 5px 0 #8c8c84,0 6px 0 #000}
+html.plug #keys button.t0{box-shadow:0 0 0 1px #000,0 5px 0 #8a3207,0 6px 0 #000}
+html.plug #keys button.dn{transform:translateY(4px);box-shadow:0 0 0 1px #000,0 1px 0 #8c8c84}
+html.plug button::after{display:none}
+html.plug .kr::before{filter:none;background:radial-gradient(ellipse at 50% 58%,rgba(0,0,0,.45),rgba(0,0,0,0) 66%)}
+html.plug .kk{border-radius:50%;box-shadow:0 4px 6px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.6)}
+html.plug .sk,html.plug .capz,html.plug .disc,html.plug .hl,html.plug .rot{transform:none}
+html.plug .capz{box-shadow:0 3px 4px rgba(0,0,0,.65),0 0 0 1px #000}
+html.plug .kk,html.plug .capz,html.plug .rot{will-change:auto}
+</style></head>""")
+rep("const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);", "const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);if(PLUG)document.documentElement.classList.add('plug');")
+
+# plugin window layout: a fixed DW x DH panel that fills the editor exactly (no desk, no empty space).
+# The editor keeps the window at this aspect ratio and the page scales the panel to the window width.
+DW, DH = 1880, 1140
+rep("</style></head>", r"""
+html.plug,html.plug body{height:100%;margin:0;overflow:hidden;background:#0b0b0a}
+html.plug body::before{display:none}
+html.plug .wrap{max-width:none!important;width:""" + str(DW) + """px;height:""" + str(DH) + """px;padding:0!important;margin:0!important;perspective:none!important;cursor:default}
+html.plug .stage{padding:0!important;height:100%}
+html.plug .device{height:100%;padding:0 24px!important;display:flex;flex-direction:column;border-radius:0;box-shadow:none!important;margin:0!important}
+html.plug .cheek{top:0!important;bottom:0!important;width:24px!important;border-radius:0}
+html.plug .box{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 450px;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:22px;padding:12px 22px 12px!important;border-radius:0}
+html.plug .lip{height:22px!important;flex:none;border-radius:0}
+html.plug .top{grid-column:1/-1;margin-bottom:6px!important}
+html.plug .banks{grid-column:1/-1;grid-template-columns:minmax(0,2.15fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr)!important;gap:14px!important}
+html.plug .banks .bank{grid-column:auto!important;margin-top:8px}
+html.plug .seq{grid-column:1;grid-row:3/5;display:flex;flex-direction:column;min-height:0;margin-top:16px}
+html.plug .seq .bar{flex:none}
+html.plug .seq .scroll{flex:1;min-height:0;display:flex;overflow:hidden}
+html.plug #grid{flex:1;min-width:0;height:100%;grid-auto-rows:minmax(0,1fr);row-gap:3px}
+html.plug #grid .c,html.plug #grid .rl{height:auto!important;margin-top:0!important;margin-bottom:0!important;min-height:0}
+html.plug #grid .c{display:flex;align-items:center;justify-content:center;line-height:1}
+html.plug #grid .num{padding-top:8px}
+html.plug .starter{grid-column:2;grid-row:3;margin-top:16px!important}
+html.plug .lower{grid-column:2;grid-row:4;grid-template-columns:minmax(0,1fr)!important;margin-top:6px!important;gap:6px!important;align-content:start;min-height:0}
+html.plug .lower .bank{margin-top:10px}
+html.plug #keys{grid-template-columns:repeat(auto-fit,minmax(18px,1fr));gap:3px}
+html.plug .seq .bar{flex-wrap:nowrap;gap:7px;align-items:center}
+html.plug .seq .bar label.f{flex:none}
+html.plug #ts{width:124px}html.plug #len{width:60px}
+html.plug .seq .bar .slots,html.plug .seq .bar .pages{flex-wrap:nowrap;gap:4px}
+html.plug .seq .bar button{padding:0 8px;flex:none;font-size:12px}
+html.plug .seq .bar .slots button{min-width:30px;padding:0 4px}
+html.plug .seq .bar .pages button{min-width:0;padding:0 6px;font-size:11px}
+html.plug .seq .bar .kns .kn{width:64px}html.plug .seq .bar .kn .kr{transform:scale(.8);margin:-7px auto}
+html.plug .seq .bar .sp{min-width:0}
+html.plug #keys button{height:62px}
+html.plug .manual,html.plug .view,html.plug .floor,html.plug .gshadow{display:none!important}
+</style></head>""")
+rep("function applyZoom(){", "function applyZoom(){if(PLUG){const z=window.innerWidth/" + str(DW) + ";document.querySelector('.wrap').style.zoom=z;const pc=Math.round(z*100);zoomSel.value=ZOOMS.reduce((a,b)=>Math.abs(b-pc)<Math.abs(a-pc)?b:a);return;}")
+rep("const ZOOMS=[50,75,90,100,110,125,150,175,200]", "const ZOOMS=PLUG?[45,50,60,65,70,75,80,90,100,110,125]:[50,75,90,100,110,125,150,175,200]")
+rep("zoomSel.onchange=()=>{S.zoom=+zoomSel.value;", "zoomSel.onchange=()=>{if(PLUG){bridge({type:'size',z:+zoomSel.value/100});lcd('Window',zoomSel.value+'%');return;}S.zoom=+zoomSel.value;")
+rep("const fitRO_=0;", "const fitRO_=0;if(PLUG)window.addEventListener('resize',()=>applyZoom());")
+
 # plugin mode: load / automation / playhead, then handshake
 rep("lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);\n}\n</script>", r"""lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);
 if(PLUG){
   document.documentElement.classList.add('plug');
   {const ex=$('#exp');if(ex&&ex.parentElement)ex.parentElement.style.display='none';const mi=$('#midi');if(mi)mi.style.display='none';}
-  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI from Live plays the synth: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. With Live playing, the sequencer follows Live’s tempo and position; with Live stopped, Play runs it from its own tempo. Every knob can be automated in Live. Drag knobs up/down (Shift for fine), double-click to reset. Drag the desk to rotate the 3D view.';});
+  document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI from Live plays the synth: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. With Live playing, the sequencer follows Live’s tempo and position; with Live stopped, Play runs it from its own tempo. Every knob can be automated in Live. Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
   const be=window.__JUCE__.backend;
-  const repaintAll=()=>{Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;};
+  const repaintAll=()=>{Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
   be.addEventListener('load',m=>{
     const st=m&&m.state;
     if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},st.p||{})});S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});}
