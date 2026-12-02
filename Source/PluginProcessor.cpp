@@ -38,11 +38,12 @@ bool MicrodoseProcessor::isBusesLayoutSupported (const BusesLayout& layouts) con
 {
     const auto out = layouts.getMainOutputChannelSet();
     if (out != juce::AudioChannelSet::stereo() && out != juce::AudioChannelSet::mono()) return false;
-    if (layouts.inputBuses.size() > 0 && ! layouts.getMainInputChannelSet().isDisabled()) return false;   // no main audio input
-    if (layouts.inputBuses.size() > 1)
+    // Hosts (Live's VST3 and AU hosts included) ask for stereo on every input bus, even inactive ones:
+    // accept disabled, mono or stereo on both inputs. The main input is ignored; only the sidechain is read.
+    for (int b = 0; b < layouts.inputBuses.size(); ++b)
     {
-        const auto sc = layouts.getChannelSet (true, 1);
-        if (! sc.isDisabled() && sc != juce::AudioChannelSet::mono() && sc != juce::AudioChannelSet::stereo()) return false;
+        const auto in = layouts.getChannelSet (true, b);
+        if (! in.isDisabled() && in != juce::AudioChannelSet::mono() && in != juce::AudioChannelSet::stereo()) return false;
     }
     return true;
 }
@@ -135,7 +136,9 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
 
     // render, splitting the block at MIDI events so notes land sample-accurately
     float* L = buffer.getWritePointer (0);
-    float* R = buffer.getNumChannels() > 1 ? buffer.getWritePointer (1) : nullptr;
+    const int outCh = juce::jmin (buffer.getNumChannels(), getTotalNumOutputChannels());
+    if (outCh < 1) { midi.clear(); return; }
+    float* R = outCh > 1 ? buffer.getWritePointer (1) : nullptr;
     if (! R) { if ((int) monoR.size() < n) return; R = monoR.data(); }
     int done = 0;
     for (const auto meta : midi)
@@ -174,8 +177,8 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     }
     if (n > done) { setSc (done); engine.process (L + done, R + done, n - done); }
     engine.scIn = nullptr;
-    if (buffer.getNumChannels() == 1) for (int i = 0; i < n; ++i) L[i] = .5f * (L[i] + R[i]);
-    for (int c = 2; c < buffer.getNumChannels(); ++c) buffer.clear (c, 0, n);
+    if (outCh == 1) for (int i = 0; i < n; ++i) L[i] = .5f * (L[i] + R[i]);
+    for (int c = outCh; c < buffer.getNumChannels(); ++c) buffer.clear (c, 0, n);
     midi.clear();
 }
 
