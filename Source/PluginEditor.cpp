@@ -46,7 +46,7 @@ MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor 
     setSize ((int) std::lround (kPanelW * savedScale), (int) std::lround (kPanelH * savedScale));
     proc.editorScale = savedScale;
     sizeReady = true;
-    startTimerHz (30);
+    startTimerHz (60);
 }
 
 MicrodoseEditor::~MicrodoseEditor() { stopTimer(); }
@@ -85,7 +85,18 @@ void MicrodoseEditor::timerCallback()
 {
     if (! web || ! pageReady) return;
     if (proc.stateVersion() != sentVersion) sendLoad();
-    const int st = proc.engine.uiStep.load(); const bool run = proc.engine.uiRunning.load(), host = proc.hostPlaying.load(), play = proc.internalPlay.load();
+    // show each step when its first sample reaches the output: block wall clock + (offset in block + one block of buffering)
+    {
+        auto& E = proc.engine; const int w = E.evW.load (std::memory_order_acquire); if (w - evR > 64) evR = w - 64;
+        const double now = juce::Time::getMillisecondCounterHiRes(), t0 = proc.blkT0.load(), sr = proc.blkSr.load(); const long long ba = proc.blkAbs.load(); const int bn = proc.blkN.load();
+        while (evR < w)
+        {
+            const long long a = E.evAbs[(size_t) (evR & 63)]; const double heard = t0 + (double) (a - ba + bn) * 1000.0 / sr;
+            if (heard > now + 4) break;
+            shownStep = E.evStep[(size_t) (evR & 63)]; ++evR;
+        }
+    }
+    const int st = shownStep; const bool run = proc.engine.uiRunning.load(), host = proc.hostPlaying.load(), play = proc.internalPlay.load();
     const int bpmI = (int) std::lround (proc.hostBpm.load() * 10.0); const bool scIn = proc.hasSidechain.load();
     if (st != lastStep || run != lastRun || host != lastHost || play != lastPlay || bpmI != lastBpm || scIn != lastSc)
     {
@@ -99,6 +110,16 @@ void MicrodoseEditor::timerCallback()
     o->setProperty ("sc", scIn);
     web->emitEventIfBrowserIsVisible ("pos", juce::var (o));
     }
+    const int nc = proc.uiNoteCount.load();
+    if (nc != lastNoteCount)
+    {
+        lastNoteCount = nc;
+        auto* o = new juce::DynamicObject();
+        o->setProperty ("d", proc.uiNoteDeg.load());
+        o->setProperty ("a", proc.uiNoteAcc.load());
+        web->emitEventIfBrowserIsVisible ("note", juce::var (o));
+    }
+    { auto* o = new juce::DynamicObject(); o->setProperty ("p", (double) proc.engine.uiLfo.load()); o->setProperty ("gr", (double) proc.engine.uiGR.load()); web->emitEventIfBrowserIsVisible ("lfo", juce::var (o)); }
     const auto changes = proc.collectAutomationChanges();
     if (! changes.isVoid()) web->emitEventIfBrowserIsVisible ("auto", changes);
 }

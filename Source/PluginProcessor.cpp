@@ -67,13 +67,14 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
 {
     juce::ScopedNoDenormals noDenormals;
     const int n = buffer.getNumSamples();
+    blkAbs.store (engine.absDone.load()); blkN.store (n); blkSr.store (getSampleRate() > 0 ? getSampleRate() : 44100.0); blkT0.store (juce::Time::getMillisecondCounterHiRes());
 
     // pattern slot: switches on the next block when the Pattern parameter moves, even with the window closed
     bool force = false;
     if (modelDirty.load())
     {
         const juce::SpinLock::ScopedTryLockType lock (modelLock);
-        if (lock.isLocked()) { audioSlots = slots; modelDirty = false; force = true; }
+        if (lock.isLocked()) { audioSlots = slots; engine.setLfo (lfoModel); modelDirty = false; force = true; }
     }
     const int slot = juce::jlimit (0, 7, (int) std::lround (raw[iPattern]->load()));
     if (force || slot != audioSlot) { audioSlot = slot; engine.setModel (audioSlots[(size_t) slot]); }
@@ -155,6 +156,7 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
                 int k = 0; for (int i = 0; i < nKeys; ++i) if (keys[i] != key) keys[k++] = keys[i];
                 const bool first = k == 0; nKeys = k; if (nKeys < 16) keys[nKeys++] = key;
                 engine.keyCents = (key - 48) * 100.0;
+                uiNoteDeg.store (key - 48); uiNoteAcc.store (m.getVelocity() > 100); uiNoteCount.fetch_add (1);
                 if (first && ! hp && ! internalPlay.load()) { engine.stop(); engine.playInternal(); }   // restart from step 1
             }
             else if (m.isNoteOff())
@@ -170,7 +172,8 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
         }
         else
         {
-            if (m.isNoteOn()) engine.noteOn (m.getNoteNumber() - 48, m.getVelocity() > 100);   // C3 = karar, each key = next scale degree
+            if (m.isNoteOn()) { engine.noteOn (m.getNoteNumber() - 48, m.getVelocity() > 100);   // C3 = karar, each key = next scale degree
+                                uiNoteDeg.store (m.getNoteNumber() - 48); uiNoteAcc.store (m.getVelocity() > 100); uiNoteCount.fetch_add (1); }
             else if (m.isNoteOff()) engine.noteOff (m.getNoteNumber() - 48);
             else if (m.isAllNotesOff() || m.isAllSoundOff()) engine.allNotesOff();
         }
@@ -183,6 +186,34 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
 }
 
 //============================================================================== panel state <-> engine models
+// a custom meter as the panel stores it: "N/D" or "N/D (a+b+c)", D = 2, 4, 8 or 16 -> group sizes in 16th steps (same rules as parseTs in the panel:
+// no grouping given -> beats for /2 and /4, 3+3.. when N is a multiple of 6, otherwise aksak 2+2..+3)
+std::vector<int> MicrodoseProcessor::parseMeter (const juce::String& txt)
+{
+    const auto t = txt.removeCharacters (" ");
+    const int slash = t.indexOfChar ('/'); if (slash <= 0) return {};
+    const auto head = t.substring (0, slash), rest = t.substring (slash + 1);
+    const int D = rest.upToFirstOccurrenceOf ("(", false, false).getIntValue();
+    if (D != 2 && D != 4 && D != 8 && D != 16) return {};
+    const int u = 16 / D;
+    std::vector<int> g;
+    auto groupsOf = [] (const juce::String& s) { std::vector<int> v; juce::StringArray a; a.addTokens (s, "+", ""); for (auto& x : a) if (x.trim().isNotEmpty()) v.push_back (x.getIntValue()); return v; };
+    if (head.containsChar ('+')) g = groupsOf (head);
+    else if (rest.containsChar ('(')) g = groupsOf (rest.fromFirstOccurrenceOf ("(", false, false).upToFirstOccurrenceOf (")", false, false));
+    int N = 0; for (int x : g) { if (x < 1) return {}; N += x; }
+    if (g.empty())
+    {
+        N = head.getIntValue(); if (N < 1 || N > 32) return {};
+        if (D <= 4) g.assign ((size_t) N, 1);
+        else if (N % 6 == 0) g.assign ((size_t) (N / 3), 3);
+        else if (N <= 3) g = { N };
+        else { g.assign ((size_t) (N / 2), 2); if (N % 2) g.back() = 3; }
+    }
+    if (N < 1 || N > 32) return {};
+    int total = 0; for (auto& x : g) { x *= u; total += x; }
+    if (total > 64) return {};
+    return g;
+}
 juce::var MicrodoseProcessor::curPat()
 {
     if (auto* pats = uiState["pats"].getArray())
@@ -222,7 +253,7 @@ void MicrodoseProcessor::rebuildModels()
         if (idx < 0) idx = first >= 0 ? first : md::defaultScaleIndex();
         ns = md::SCALES[idx].n; for (int i = 0; i < ns; ++i) sc[(size_t) i] = md::SCALES[idx].c[i];
     }
-    const int tonic = 12 * ((int) uiState["to"] + 1) + (int) uiState["tn"];
+    const int tonic = 12 * ((int) uiState["to"] + 1) + (int) uiState["tn"] + juce::jlimit (-12, 24, (int) uiState["rx"]);   // + main-screen root dial (semitones, -1 / +2 octaves)
 
     std::array<md::Model, 8> out {};
     auto* pats = uiState["pats"].getArray();
@@ -244,10 +275,35 @@ void MicrodoseProcessor::rebuildModels()
         m.len = juce::jlimit (1, md::MAXSTEPS, pv.hasProperty ("len") ? (int) pv["len"] : 16);
         m.oct = juce::jlimit (-2, 2, (int) pv["oct"]);
         const auto ts = pv["ts"].toString();
-        int mi = 0; for (int i = 0; i < md::NMETERS; ++i) if (ts == juce::String::fromUTF8 (md::METERS[i].key)) { mi = i; break; }
-        m.ngroups = md::METERS[mi].n; for (int i = 0; i < m.ngroups; ++i) m.groups[(size_t) i] = md::METERS[mi].g[i];
+        int mi = -1; for (int i = 0; i < md::NMETERS; ++i) if (ts == juce::String::fromUTF8 (md::METERS[i].key)) { mi = i; break; }
+        if (mi >= 0) { m.ngroups = md::METERS[mi].n; for (int i = 0; i < m.ngroups; ++i) m.groups[(size_t) i] = md::METERS[mi].g[i]; }
+        else { std::vector<int> g = parseMeter (ts); if (g.empty()) g = { 4, 4, 4, 4 };
+               m.ngroups = juce::jmin (16, (int) g.size()); for (int i = 0; i < m.ngroups; ++i) m.groups[(size_t) i] = g[(size_t) i]; }
     }
-    { const juce::SpinLock::ScopedLockType lock (modelLock); slots = out; }
+    // LFO: the panel stores the drawn shape as 256 numbers plus the routing
+    md::Lfo lf;
+    const auto lv = uiState["lfo"];
+    if (lv.isObject())
+    {
+        if (auto* tb = lv["tab"].getArray()) for (int i = 0; i < juce::jmin (256, tb->size()); ++i) lf.tab[(size_t) i] = juce::jlimit (0.0, 1.0, (double) (*tb)[i]);
+        lf.sync = (int) lv["sync"] != 0; lf.beats = juce::jmax (1.0 / 64, (double) lv["beats"]); lf.hz = juce::jlimit (.01, 50.0, (double) lv["hz"]);
+        lf.mode = juce::jlimit (0, 2, (int) lv["mode"]); lf.ph0 = juce::jlimit (0.0, 1.0, (double) lv["ph"]); lf.bi = (int) lv["bi"] != 0;
+        const auto& defs = md::paramDefs();
+        if (auto* ds = lv["dst"].getArray())
+            for (const auto& q : *ds)
+            {
+                if (lf.nd >= 8) break;
+                const auto k = q["k"].toString();
+                for (const auto& df : defs)
+                    if (df.id == k && df.kind == md::PKind::Float)
+                    {
+                        lf.f[(size_t) lf.nd] = df.field; lf.d[(size_t) lf.nd] = juce::jlimit (-1.0, 1.0, (double) q["d"]);
+                        lf.mn[(size_t) lf.nd] = df.min; lf.mx[(size_t) lf.nd] = df.max; ++lf.nd; break;
+                    }
+            }
+        lf.on = lf.nd > 0;
+    }
+    { const juce::SpinLock::ScopedLockType lock (modelLock); slots = out; lfoModel = lf; }
     modelDirty = true;
 }
 
@@ -283,7 +339,8 @@ void MicrodoseProcessor::stateToParams()
     std::array<float, LNum> v {};
     v[LPattern] = (float) juce::jlimit (0, 7, (int) uiState["cur"]);
     v[LSteps] = (float) juce::jlimit (1, md::MAXSTEPS, pat.hasProperty ("len") ? (int) pat["len"] : 16);
-    { const auto ts = pat["ts"].toString(); int mi = 0; for (int i = 0; i < md::NMETERS; ++i) if (ts == juce::String::fromUTF8 (md::METERS[i].key)) { mi = i; break; } v[LMeter] = (float) mi; }
+    { const auto ts = pat["ts"].toString(); int mi = -1; for (int i = 0; i < md::NMETERS; ++i) if (ts == juce::String::fromUTF8 (md::METERS[i].key)) { mi = i; break; }
+      v[LMeter] = mi >= 0 ? (float) mi : raw[link[LMeter]]->load(); }   // a custom meter leaves the Meter parameter where it is
     v[LOct] = (float) juce::jlimit (-2, 2, (int) pat["oct"]);
     {
         const auto sys = uiState["sys"].toString(), mk = uiState["mk"].toString(); int si = (int) lastSeen[LScale];

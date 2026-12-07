@@ -43,8 +43,11 @@ public:
     md::Engine engine;
     std::atomic<bool> internalPlay { false }, hostPlaying { false };
     std::atomic<double> hostBpm { 128.0 };
+    std::atomic<double> blkT0 { 0 }, blkSr { 44100 }; std::atomic<long long> blkAbs { 0 }; std::atomic<int> blkN { 0 };   // last block: wall clock, first sample, size
     std::atomic<double> editorScale { 0.75 };
-    std::atomic<bool> hasSidechain { false };    // a sidechain signal is connected (for the panel)   // plugin window size, saved with the set
+    std::atomic<bool> hasSidechain { false };
+    md::Lfo lfoModel;
+    std::atomic<int> uiNoteCount { 0 }, uiNoteDeg { 0 }; std::atomic<bool> uiNoteAcc { false };   // last MIDI note-on, for the waves on screen    // a sidechain signal is connected (for the panel)   // plugin window size, saved with the set
 
 private:
     static BusesProperties makeBuses();
@@ -64,6 +67,7 @@ private:
     void paramsToState();                     // parameters -> S (after loading a set)
     void rebuildModels();
     juce::var curPat();
+    static std::vector<int> parseMeter (const juce::String& txt);
     std::vector<std::atomic<float>*> raw;
     std::vector<float> uiKnown;
     std::vector<float> monoR, scMono;

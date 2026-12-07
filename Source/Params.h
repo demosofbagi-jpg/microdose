@@ -44,7 +44,7 @@ inline const std::vector<ParamDef>& paramDefs()
         f ("crackle", "Crackle", 0, 1, 0, &Params::crackle);    f ("lofi", "Lo-fi", 0, 1, 0, &Params::lofi);
         f ("age", "Age", 0, 1, 0, &Params::age);
         // mod fx
-        c ("fxt", "Mod FX Type", { "Off", "Phaser", "Flanger" }, 0, &Params::fxt);
+        c ("fxt", "Mod FX Type", { "Off", "Phaser", "Flanger", "Chorus" }, 0, &Params::fxt);
         f ("fxr", "Mod Rate", 0, 1, .3f, &Params::fxr);         f ("fxd", "Mod Depth", 0, 1, .75f, &Params::fxd);
         f ("fxf", "Mod Feedback", 0, 1, .55f, &Params::fxf);    f ("fxm", "Mod Mix", 0, 1, .8f, &Params::fxm);
         // sidechain + groove
@@ -64,6 +64,37 @@ inline const std::vector<ParamDef>& paramDefs()
         b ("bpmlock", "BPM Lock", false, &Params::bpmlock);
         b ("scext", "Sidechain Input", false, &Params::scext);
         for (size_t k = v2; k < d.size(); ++k) d[k].ver = 2;
+        // reverb (added in v3)
+        const size_t v3 = d.size();
+        c ("rvt", "Reverb Type", { "Plate", "Spring", "Room", "Chamber", "Hall", "Warehouse", "Nonlin", "Cosmos" }, 0, &Params::rvt);
+        c ("rvc", "Reverb Era", { "1970s", "1980s", "Now" }, 0, &Params::rvc);
+        f ("rvd", "Reverb Decay", 0, 1, .45f, &Params::rvd);    f ("rvm", "Reverb Mix", 0, 1, 0, &Params::rvm);
+        f ("rvpre", "Reverb Pre-delay", 0, 1, .1f, &Params::rvpre); f ("rvsz", "Reverb Size", 0, 1, .5f, &Params::rvsz);
+        f ("rvhp", "Reverb Low Cut", 0, 1, .5f, &Params::rvhp); f ("rvlp", "Reverb High Cut", 0, 1, .62f, &Params::rvlp);
+        f ("rvmod", "Reverb Mod", 0, 1, .5f, &Params::rvmod);   f ("rvdk", "Reverb Duck", 0, 1, .25f, &Params::rvdk);
+        for (size_t k = v3; k < d.size(); ++k) d[k].ver = 3;
+        // section on/off switches (added in v4)
+        const size_t v4 = d.size();
+        b ("dron", "Drive On", true, &Params::dron);     b ("dlon", "Delay On", true, &Params::dlon);
+        b ("rvon", "Reverb On", true, &Params::rvon);    b ("fxon", "Mod FX On", true, &Params::fxon);
+        b ("vnon", "Vintage On", true, &Params::vnon);   b ("scpw", "Sidechain On/Off", true, &Params::scpw);
+        for (size_t k = v4; k < d.size(); ++k) d[k].ver = 4;
+        // EQ + compressor (added in v5)
+        const size_t v5 = d.size();
+        b ("eqon", "EQ On", true, &Params::eqon);
+        c ("eqhp", "EQ Low Cut", { "Off", "20 Hz", "30 Hz", "40 Hz", "60 Hz", "80 Hz" }, 0, &Params::eqhp);
+        c ("eqsf", "EQ Sub Freq", { "20 Hz", "30 Hz", "60 Hz", "100 Hz" }, 2, &Params::eqsf);   f ("eqsg", "EQ Sub Boost", 0, 1, 0, &Params::eqsg);   f ("eqsc", "EQ Sub Atten", 0, 1, 0, &Params::eqsc);
+        c ("eqbf", "EQ Bass Freq", { "100 Hz", "150 Hz", "200 Hz", "250 Hz", "300 Hz", "400 Hz", "500 Hz" }, 3, &Params::eqbf); f ("eqbg", "EQ Bass", 0, 1, .5f, &Params::eqbg);
+        c ("eqmf", "EQ Mid Freq", { "360 Hz", "700 Hz", "1.6 kHz", "3.2 kHz", "4.8 kHz", "7.2 kHz" }, 2, &Params::eqmf); f ("eqmg", "EQ Mid", 0, 1, .5f, &Params::eqmg);
+        c ("eqlp", "EQ High Cut", { "Off", "12 kHz", "8 kHz", "5 kHz" }, 0, &Params::eqlp);
+        b ("cpon", "Comp On", true, &Params::cpon);              f ("cpamt", "Comp Squash", 0, 1, 0, &Params::cpamt);
+        c ("cprat", "Comp Ratio", { "2:1", "4:1", "8:1", "Limit" }, 1, &Params::cprat);
+        c ("cpatk", "Comp Attack", { "Fast", "Medium", "Slow" }, 1, &Params::cpatk);
+        c ("cprel", "Comp Release", { "50 ms", "120 ms", "300 ms", "Auto" }, 3, &Params::cprel);
+        c ("cptyp", "Comp Character", { "Clean", "Opto", "FET" }, 0, &Params::cptyp);
+        b ("cpsc", "Comp Low-end Through", true, &Params::cpsc);
+        f ("cpmix", "Comp Mix", 0, 1, 1, &Params::cpmix);        f ("cpout", "Comp Output", 0, 1, .5f, &Params::cpout);
+        for (size_t k = v5; k < d.size(); ++k) d[k].ver = 5;
         return d;
     }();
     return defs;

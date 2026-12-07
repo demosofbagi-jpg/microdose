@@ -41,12 +41,12 @@ rep("<script>\n{\nconst $=",
 rep("try{const j=JSON.parse(localStorage", "try{const j=PLUG?null:JSON.parse(localStorage")
 rep("const save=()=>{clearTimeout(svT);",
     "let plugSyncT;const plugSync=()=>{clearTimeout(plugSyncT);plugSyncT=setTimeout(()=>{try{bridge({type:'state',S,eng:st()})}catch(e){}},25)};\n"
-    "const save=()=>{if(PLUG){plugSync();return}clearTimeout(svT);")
+    "const save=()=>{if(PLUG){histTick();plugSync();return}clearTimeout(svT);")
 
 # everything that went to the Web Audio engine goes to the plugin
 rep("const send=m=>{",
     "const send=m=>{if(PLUG){if(m.t==='p'){bridge({type:'p',k:m.k,v:m.v});if(m.k==='bpm')plugSync()}"
-    "else if(m.t==='play'||m.t==='stop')bridge({type:m.t});else if(m.t==='on'||m.t==='off')bridge({type:m.t,d:m.d,a:m.a?1:0});else plugSync();return}")
+    "else if(m.t==='play'||m.t==='stop')bridge({type:m.t});else if(m.t==='on'||m.t==='off'){bridge({type:m.t,d:m.d,a:m.a?1:0});if(m.t==='on'&&window.__liqNote)window.__liqNote(m.d,m.a);}else plugSync();return}")
 rep("async function audio(){", "async function audio(){if(PLUG)return;")
 rep("function audition(d,o){if(!ac||playing)return;", "function audition(d,o){if((!ac&&!PLUG)||playing)return;")
 # inside a DAW the Space bar belongs to the host
@@ -54,7 +54,7 @@ rep("if(e.code==='Space'){e.preventDefault();", "if(e.code==='Space'){if(PLUG)re
 
 # plugin mode draws a flat 2D panel: the 3D scene (perspective, ~900 lit knob segments, blur filters,
 # blended grain) is expensive for WebKit inside a DAW, so the plugin keeps the look but drops the depth
-rep("const KNOB3D=cyl(", "const KNOB3D=PLUG?'<i class=\"sk\"></i>':cyl(")
+rep("const KNOB3D=cyl(", "const KNOB3D=true?'<i class=\"sk\"></i>':cyl(")
 rep("</style></head>", r"""
 html.plug .wrap{perspective:none!important;max-width:1240px}
 html.plug .stage,html.plug .stage *{transform-style:flat!important}
@@ -78,7 +78,7 @@ html.plug .sk,html.plug .capz,html.plug .disc,html.plug .hl,html.plug .rot{trans
 html.plug .capz{box-shadow:0 3px 4px rgba(0,0,0,.65),0 0 0 1px #000}
 html.plug .kk,html.plug .capz,html.plug .rot{will-change:auto}
 </style></head>""")
-rep("const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);", "const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);if(PLUG)document.documentElement.classList.add('plug');")
+rep("const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);", "const PLUG=!!(window.__JUCE__&&window.__JUCE__.backend);document.documentElement.classList.add('plug');if(PLUG){document.documentElement.classList.add('host');for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(_){continue}for(const x of rs)if(x.media&&/max-width/.test(x.media.mediaText))x.media.mediaText='not all';}}")
 
 # plugin window layout: a fixed DW x DH panel that fills the editor exactly (no desk, no empty space).
 # The editor keeps the window at this aspect ratio and the page scales the panel to the window width.
@@ -109,7 +109,7 @@ html.plug #keys{grid-template-columns:repeat(auto-fit,minmax(18px,1fr));gap:3px}
 html.plug .seq .bar{flex-wrap:nowrap;gap:7px;align-items:center}
 html.plug .seq .bar label.f{flex:none}
 html.plug #ts{width:124px}html.plug #len{width:60px}
-html.plug .seq .bar .slots,html.plug .seq .bar .pages{flex-wrap:nowrap;gap:4px}
+html.plug .seq .bar .slots,html.plug .seq .bar .pages{flex-wrap:nowrap;gap:4px;flex:none}
 html.plug .seq .bar button{padding:0 8px;flex:none;font-size:12px}
 html.plug .seq .bar .slots button{min-width:30px;padding:0 4px}
 html.plug .seq .bar .pages button{min-width:0;padding:0 6px;font-size:11px}
@@ -118,14 +118,14 @@ html.plug .seq .bar .sp{min-width:0}
 html.plug #keys button{height:62px}
 html.plug .manual,html.plug .view,html.plug .floor,html.plug .gshadow{display:none!important}
 </style></head>""")
-rep("function applyZoom(){", "function applyZoom(){if(PLUG){const z=window.innerWidth/" + str(DW) + ";document.querySelector('.wrap').style.zoom=z;const pc=Math.round(z*100);zoomSel.value=ZOOMS.reduce((a,b)=>Math.abs(b-pc)<Math.abs(a-pc)?b:a);return;}")
+rep("function applyZoom(){", "function applyZoom(){if(!PLUG){const zz=ZOOMS.includes(+S.zoom)?+S.zoom:100;S.zoom=zz;zoomSel.value=zz;const fz=Math.min(window.innerWidth/" + str(DW) + ",window.innerHeight/" + str(DH) + ")*zz/100,wr=document.querySelector('.wrap');wr.style.zoom=fz;wr.style.setProperty('width',(window.innerWidth/fz)+'px','important');wr.style.setProperty('height',(window.innerHeight/fz)+'px','important');window.__duneL&&window.__duneL();return;}if(PLUG){const z=Math.min(window.innerWidth/" + str(DW) + ",window.innerHeight/" + str(DH) + "),pw=document.querySelector('.wrap');pw.style.zoom=z;pw.style.setProperty('height'," + str(DH) + "+'px','important');const pc=Math.round(z*100);zoomSel.value=ZOOMS.reduce((a,b)=>Math.abs(b-pc)<Math.abs(a-pc)?b:a);return;}")
 rep("const ZOOMS=[50,75,90,100,110,125,150,175,200]", "const ZOOMS=PLUG?[45,50,60,65,70,75,80,90,100,110,125]:[50,75,90,100,110,125,150,175,200]")
 rep("zoomSel.onchange=()=>{S.zoom=+zoomSel.value;", "zoomSel.onchange=()=>{if(PLUG){bridge({type:'size',z:+zoomSel.value/100});lcd('Window',zoomSel.value+'%');return;}S.zoom=+zoomSel.value;")
-rep("const fitRO_=0;", "const fitRO_=0;if(PLUG)window.addEventListener('resize',()=>applyZoom());")
+rep("const fitRO_=0;", "const fitRO_=0;window.addEventListener('resize',()=>applyZoom());")
 
 # MIDI keys mode (plugin only): play the note, or play the sequence transposed from the key
 rep('<button id="midi" class="led">MIDI in</button>', '<button id="midi" class="led">MIDI in</button>\n  <label class="f mmode">MIDI keys<select id="mmode"><option value="0">Play note</option><option value="1">Play sequence</option></select></label>')
-rep("</style></head>", "html:not(.plug) .mmode{display:none}\n</style></head>")
+rep("</style></head>", "html:not(.host) .mmode{display:none}\nhtml.plug:not(.host){height:auto;overflow:auto}html.plug:not(.host) body{height:auto;overflow:visible}\n</style></head>")
 
 # plugin mode: load / automation / playhead, then handshake
 rep("lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);\n}\n</script>", r"""lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);
@@ -135,14 +135,16 @@ if(PLUG){
   document.querySelectorAll('.manual .hint').forEach((h,i)=>{if(i===1)h.textContent='MIDI keys sets what a key from Live does. Play note: C3 = karar, each key up or down = the next scale degree, velocity above 100 = accent, overlapping notes slide. Play sequence: holding a key plays the pattern, C3 = as written, other keys transpose it in semitones (the last key held wins); with Live stopped it starts from step 1 when you press, with Live playing it stays locked to Live’s grid and sounds while a key is held. Every control can be automated in Live, including Pattern A–H, Steps, Meter, Makam/Maqam, Karar, Tempo and MIDI keys. Sidechain: Kick ducks on every beat of the meter; Input ducks under any track you pick in the Sidechain section of the MICRODOSE device in Live (Amount, Attack and Release shape both). Drag knobs up/down (Shift for fine), double-click to reset. Zoom scales the whole panel (50–200%). Colours recolours the whole panel; your theme is saved with the Live set.';});
   const be=window.__JUCE__.backend;
   const mmode=$('#mmode');mmode.onchange=()=>{S.p.midimode=+mmode.value;send({t:'p',k:'midimode',v:+mmode.value});lcd('MIDI keys',+mmode.value?'play sequence':'play note');};
-  const repaintAll=()=>{mmode.value=String(S.p.midimode|0);Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
+  const repaintAll=()=>{mmode.value=String(S.p.midimode|0);Object.keys(SPEC).forEach(drawK);drawWave();try{drawDT();drawDL();drawDM();drawFX();drawSC()}catch(e){}try{drawRV();drawPwr()}catch(e){}trn.value=S.p.transpose;bpm.value=S.p.bpm;try{drawLock()}catch(e){}try{applyZoom();applyTheme()}catch(e){}};
   be.addEventListener('load',m=>{
     const st=m&&m.state;
-    if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},st.p||{})});S.pats.forEach(p=>{p.s=pad(p.s);if(!TSG[p.ts])p.ts='4/4';});}
-    page=0;renderSlots();renderTuning();tsSel.value=cur().ts;lenSel.value=cur().len;renderGrid();repaintAll();plugSync();
+    if(st&&Array.isArray(st.pats)&&st.pats.length===8){S=Object.assign(S,st,{p:Object.assign({...PDEF},eqMig(st.p||{}))});S.pats.forEach(p=>{p.s=pad(p.s);p.ts=ensureTs(p.ts)||'4/4';});}
+    page=0;renderSlots();renderTuning();renderTs();lenSel.value=cur().len;syncSnd();renderGrid();repaintAll();try{window.__rootHome&&window.__rootHome()}catch(e){}plugSync();histReset();
   });
   be.addEventListener('auto',a=>{if(!a)return;for(const k in a){S.p[k]=a[k];}repaintAll();});
   let plugLast=-2,plugHostBpm=null;
+  be.addEventListener('note',n=>{if(n&&window.__liqNote)window.__liqNote(n.d|0,!!n.a);});
+  be.addEventListener('lfo',n=>{if(n&&window.__lfoPh)window.__lfoPh(+n.p||0,0);if(n&&window.__cpGR)window.__cpGR(+n.gr||0);});
   be.addEventListener('pos',p=>{
     window.__mdSc=!!p.sc;
     const run=!!p.run,was=playing;playing=!!(p.play||p.host);
@@ -159,3 +161,15 @@ if(PLUG){
 
 open(dst, "w", encoding="utf-8").write(s)
 print(f"wrote {dst} ({len(s)//1024} KB)")
+
+# browser build of the same flat panel: one self-contained file, fonts inlined (the plugin serves them from BinaryData)
+import base64, os, re
+web2d = os.path.join(os.path.dirname(os.path.abspath(dst)), "..", "web", "microdose-2d.html")
+fdir = os.path.join(os.path.dirname(os.path.abspath(dst)), "fonts")
+def _inline(m):
+    fn = m.group(1); b = base64.b64encode(open(os.path.join(fdir, fn), "rb").read()).decode()
+    return 'url("data:font/ttf;base64,' + b + '")'
+w = re.sub(r'url\("fonts/([^"]+\.ttf)"\)', _inline, s)
+w = w.replace("<title>", "<title>", 1)
+open(web2d, "w", encoding="utf-8").write(w)
+print(f"wrote {os.path.normpath(web2d)} ({len(w)//1024} KB)")
