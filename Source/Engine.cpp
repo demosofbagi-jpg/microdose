@@ -73,13 +73,17 @@ void Engine::coef (double fc)
     m1 = 1 + G1 * G2; m2 = 1 + G2 * G3; m3 = 1 + G3 * G4; e1 = G2; e2 = G3; e3 = G4;
 }
 
-double Engine::pitch (int d, int o) const
+// pitch of scale degree d from tonic T (MIDI number). The sequencer uses the root (M.tonic + pattern octave) unless a MIDI key
+// holds the karar (sequence mode); MIDI-played notes always use their own fixed karar, so the root dial never moves them
+double Engine::pitchFrom (int d, int o, int T, int oct) const
 {
     const int L = std::max (1, M.nscale);
     const int oo = (int) std::floor ((double) d / L), i = d - oo * L;
-    const double c = M.scale[(size_t) i] + 1200.0 * (oo + o + M.oct) + P.tune * 100 + keyCents;
-    return std::log2 (440.0) + ((M.tonic - 69) * 100 + c) / 1200;
+    const double c = M.scale[(size_t) i] + 1200.0 * (oo + o + oct) + P.tune * 100;
+    return std::log2 (440.0) + ((T - 69) * 100 + c) / 1200;
 }
+double Engine::pitch (int d, int o) const { return keyTonic >= 0 ? pitchFrom (d, o, keyTonic, 0) : pitchFrom (d, o, M.tonic, M.oct); }
+double Engine::notePitch (int d) const { return noteTonic >= 0 ? pitchFrom (d, 0, noteTonic, 0) : pitch (d, 0); }
 
 void Engine::trig (double t, bool a)
 {
@@ -122,7 +126,7 @@ void Engine::stop()
     playing = false; gateOff(); rel = -1; uiStep.store (-1); runI = 0; pushStep (-1);
 }
 
-void Engine::setHost (bool hostPlaying, double ppq, double hostBpm)
+void Engine::setHost (bool hostPlaying, double ppq, double hostBpm, bool looping, double loopStartPpq, double loopEndPpq)
 {
     if (! hostPlaying)
     {
@@ -133,18 +137,23 @@ void Engine::setHost (bool hostPlaying, double ppq, double hostBpm)
     hostInc = std::max (20.0, hostBpm) / 60.0 * 4.0 / sr;             // 16ths per sample
     hostBase = sr * 60.0 / std::max (20.0, hostBpm) / 4.0;            // samples per 16th
     const double pos = ppq * 4.0;
+    // the host's loop (in 16ths): the engine wraps itself at the loop end, so step 1 lands on the exact sample instead of being cut by a late jump
+    hostLoop = looping && loopEndPpq - loopStartPpq > 1.0 / 64; loopA = loopStartPpq * 4.0; loopB = loopEndPpq * 4.0;
     if (! hostRunning || std::abs (pos - hostExpected) > .25)         // started, looped or relocated
     {
-        nextK = (long) std::ceil (pos - 1e-6);
+        // landed inside the first quarter of a step: play that step now rather than skipping to the next one
+        const double fl = std::floor (pos + 1e-6);
+        nextK = pos - fl < .25 ? (long) fl : (long) std::ceil (pos - 1e-6);
         if (hostRunning) { gateOff(); rel = -1; }
         lfoPh = lfo.ph0; lfoEnd = false;
     }
     hostRunning = true; hostPos = pos;
 }
 
-void Engine::noteOn (int d, bool a)
+void Engine::noteOn (int d, bool a, int fixedTonic)
 {
-    const double t = pitch (d, 0);
+    noteTonic = fixedTonic;
+    const double t = notePitch (d);
     if (nheld > 0 && gate) slideTo (t, a); else trig (t, a);
     int k = 0; for (int i = 0; i < nheld; ++i) if (held[i] != d) held[k++] = held[i];
     nheld = k; if (nheld < 16) held[nheld++] = d;
@@ -155,7 +164,7 @@ void Engine::noteOff (int d)
 {
     int k = 0; for (int i = 0; i < nheld; ++i) if (held[i] != d) held[k++] = held[i];
     nheld = k;
-    if (nheld == 0) gateOff(); else slideTo (pitch (held[nheld - 1], 0), acc);
+    if (nheld == 0) gateOff(); else slideTo (notePitch (held[nheld - 1]), acc);
 }
 
 void Engine::allNotesOff() { nheld = 0; gateOff(); }
@@ -353,7 +362,14 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
         runI = i;
         if (hostRunning)
         {
-            const double pos = hostPos + i * hostInc;
+            double pos = hostPos + i * hostInc;
+            if (hostLoop && pos >= loopB - 1e-9 && hostPos < loopB - 1e-9)    // loop end reached inside this block: jump back to the loop start
+            {
+                hostPos -= loopB - loopA; pos -= loopB - loopA;
+                gateOff(); rel = -1;
+                { const double fl = std::floor (pos + 1e-6); nextK = pos - fl < .25 ? (long) fl : (long) std::ceil (pos - 1e-6); }
+                lfoPh = lfo.ph0; lfoEnd = false;
+            }
             for (int guard = 0; guard < 4; ++guard)
             {
                 const double due = (double) nextK + ((nextK & 1) ? sw : 0.0);

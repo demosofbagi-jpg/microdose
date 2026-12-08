@@ -84,13 +84,15 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     for (size_t i = 0; i < defs.size(); ++i) engine.P.*(defs[i].field) = (double) raw[i]->load();
 
     // transport: Live's clock when it is playing, the panel's Play button (or a held key in sequence mode) otherwise
-    bool hp = false; double ppq = 0, bpm = engine.P.bpm;
+    bool hp = false, looping = false; double ppq = 0, bpm = engine.P.bpm, lA = 0, lB = 0;
     if (auto* ph = getPlayHead())
         if (auto pos = ph->getPosition())
         {
             hp = pos->getIsPlaying();
             if (auto b = pos->getBpm()) bpm = *b;
             if (auto q = pos->getPpqPosition()) ppq = *q;
+            looping = pos->getIsLooping();
+            if (auto lp = pos->getLoopPoints()) { lA = lp->ppqStart; lB = lp->ppqEnd; } else looping = false;
         }
     hostPlaying = hp; hostBpm = bpm;
     if (hp) internalPlay = false;
@@ -98,13 +100,13 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     const bool seq = raw[iMidiMode]->load() > .5f;
     if (seq != seqWas)                                   // mode switched: drop held keys, back to the written pitch
     {
-        seqWas = seq; nKeys = 0; engine.keyCents = 0; engine.allNotesOff();
+        seqWas = seq; nKeys = 0; engine.keyTonic = -1; engine.allNotesOff();
         if (! hp && ! internalPlay.load() && engine.isPlaying()) engine.stop();
     }
     auto updateGate = [&] { engine.seqGate = ! seq || nKeys > 0 || (internalPlay.load() && ! hp); };
     updateGate();
 
-    engine.setHost (hp, ppq, bpm);
+    engine.setHost (hp, ppq, bpm, looping, lA, lB);
     if (! hp)
     {
         const bool want = internalPlay.load() || (seq && nKeys > 0);
@@ -149,13 +151,13 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
         const auto m = meta.getMessage();
         if (seq)
         {
-            // sequence mode: a key plays the pattern, transposed from C3 (C3 = as written); the last held key wins
+            // sequence mode: a key plays the pattern with that key as its karar (C3 key = karar C2), whatever the root dial says; the last held key wins
             if (m.isNoteOn())
             {
                 const int key = m.getNoteNumber();
                 int k = 0; for (int i = 0; i < nKeys; ++i) if (keys[i] != key) keys[k++] = keys[i];
                 const bool first = k == 0; nKeys = k; if (nKeys < 16) keys[nKeys++] = key;
-                engine.keyCents = (key - 48) * 100.0;
+                engine.keyTonic = juce::jlimit (0, 127, key - 12);
                 uiNoteDeg.store (key - 48); uiNoteAcc.store (m.getVelocity() > 100); uiNoteCount.fetch_add (1);
                 if (first && ! hp && ! internalPlay.load()) { engine.stop(); engine.playInternal(); }   // restart from step 1
             }
@@ -164,15 +166,15 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
                 const int key = m.getNoteNumber();
                 int k = 0; for (int i = 0; i < nKeys; ++i) if (keys[i] != key) keys[k++] = keys[i];
                 nKeys = k;
-                if (nKeys > 0) engine.keyCents = (keys[nKeys - 1] - 48) * 100.0;
-                else { engine.keyCents = 0; if (! hp && ! internalPlay.load()) engine.stop(); else engine.allNotesOff(); }
+                if (nKeys > 0) engine.keyTonic = juce::jlimit (0, 127, keys[nKeys - 1] - 12);
+                else { engine.keyTonic = -1; if (! hp && ! internalPlay.load()) engine.stop(); else engine.allNotesOff(); }
             }
-            else if (m.isAllNotesOff() || m.isAllSoundOff()) { nKeys = 0; engine.keyCents = 0; engine.allNotesOff(); if (! hp && ! internalPlay.load()) engine.stop(); }
+            else if (m.isAllNotesOff() || m.isAllSoundOff()) { nKeys = 0; engine.keyTonic = -1; engine.allNotesOff(); if (! hp && ! internalPlay.load()) engine.stop(); }
             updateGate();
         }
         else
         {
-            if (m.isNoteOn()) { engine.noteOn (m.getNoteNumber() - 48, m.getVelocity() > 100);   // C3 = karar, each key = next scale degree
+            if (m.isNoteOn()) { engine.noteOn (m.getNoteNumber() - 48, m.getVelocity() > 100, 36);   // C3 = karar on C2, each key = next scale degree; the root dial does not move MIDI notes
                                 uiNoteDeg.store (m.getNoteNumber() - 48); uiNoteAcc.store (m.getVelocity() > 100); uiNoteCount.fetch_add (1); }
             else if (m.isNoteOff()) engine.noteOff (m.getNoteNumber() - 48);
             else if (m.isAllNotesOff() || m.isAllSoundOff()) engine.allNotesOff();

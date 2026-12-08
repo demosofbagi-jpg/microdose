@@ -1234,6 +1234,23 @@ html body #main #dSetBody .dtop .tr .trbtns label.f button.csel{color:rgb(236,23
 html #main #dSetBody .snav.strip{display:flex!important;justify-content:space-between;align-items:stretch}
 html #main #dSetBody .snav.strip button:not(.dx){flex:0 0 auto!important;min-width:34px;padding:12px 3px 10px!important}
 html #main #dSetBody .snav.strip .sec-sidechain b{font-size:8.5px!important;letter-spacing:.02em!important}
+/* knob rings: SVG strokes (see ringSync); the old masked pseudo-element rings are switched off */
+html body #main .drawer .kr::before,html body #main .drawer .kr::after{display:none!important}
+html body #main .drawer .kr .mr{display:none!important}
+#main .drawer .kr>svg.kring{position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;pointer-events:none;fill:none}
+.kring .trk{stroke:rgba(var(--lit-rgb),.13);stroke-width:1.5}
+.kring .val{stroke:var(--lit);stroke-width:1.5;opacity:.85;transition:opacity .2s}
+.kring .env{stroke:rgba(var(--lit-rgb),.45);stroke-width:1.5}
+.kring .rng{stroke:var(--hot);stroke-width:2;display:none}
+#main .drawer .kn.lfom .kring .rng{display:inline}
+#main .drawer .kn:hover .kring .trk{stroke:rgba(var(--lit-rgb),.28)}
+#main .drawer .kn:hover .kring .val,#main .drawer .kn.kact .kring .val{opacity:1}
+body.lfodrag #main .drawer .kn[data-k]:not([data-k=bpm]) .kring .trk{stroke:rgba(var(--hot-rgb),.35)}
+/* Sidechain Kick / Input: the same chip, side by side on one line (the plug-in-only rule had made Input a flex box that sat higher) */
+html.host #main .drawer #scext.plugonly{display:block!important}
+/* LFO shapes: always one row; fitOne shrinks it if the drawer is narrow */
+#dLfoBody .lfoShapes{flex-wrap:nowrap!important;justify-content:space-between;gap:2px 2px}
+#dLfoBody .lfoShapes button{white-space:nowrap;flex:0 0 auto}
 </style></head><body>
 <div class="wrap">
 <div id="main" aria-label="MICRODOSE main screen">
@@ -1333,6 +1350,19 @@ html #main #dSetBody .snav.strip .sec-sidechain b{font-size:8.5px!important;lett
  <div class="own"><small>10</small><span>Your own</span><div class="mine" id="thmCols"></div></div>
  <button class="reset" id="thmReset">Reset</button>
 </aside>
+<script>
+/* Older WebKit (the Mac plug-in's web view on many systems) reports getBoundingClientRect() inside a CSS-zoomed element without the zoom:
+   x and y divided by it, width and height unscaled. The panel scales with zoom, so pointer maths (LFO editor, sliders, menus) would miss.
+   Detect that once and correct the rects, so every caller gets real screen coordinates. Engines that already do it right are untouched. */
+(function(){try{const o=document.createElement('div'),c=document.createElement('div');o.style.cssText='position:absolute;left:0;top:0;zoom:2;visibility:hidden;pointer-events:none';
+ c.style.cssText='width:100px;height:10px';o.appendChild(c);(document.body||document.documentElement).appendChild(o);const w=c.getBoundingClientRect().width;o.remove();
+ if(!(w>0)||Math.abs(w-200)<1)return;                                   // standard zoom: nothing to do
+ const zOf=el=>{let z=1;for(let n=el;n&&n.nodeType===1;n=n.parentElement){const v=parseFloat(getComputedStyle(n).zoom);if(v>0&&v!==1)z*=v;}return z;};
+ const fix=(r,z)=>z===1?r:new DOMRect(r.left*z,r.top*z,r.width*z,r.height*z);
+ const eg=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){return fix(eg.call(this),zOf(this));};
+ const rg=Range.prototype.getBoundingClientRect;Range.prototype.getBoundingClientRect=function(){const n=this.commonAncestorContainer,el=n&&n.nodeType===1?n:n&&n.parentElement;return fix(rg.call(this),el?zOf(el):1);};
+ document.documentElement.classList.add('legacyzoom');}catch(_){}})();
+</script>
 <script>
 /*ENGINE*/
 class Verb{
@@ -1482,7 +1512,9 @@ coef(fc){const g=Math.tan(Math.PI*Math.min(fc*1.51,this.fs*.42)/this.fs);const G
 this.gam=G4*G3*G2*G1;this.S1=G4*G3*G2;this.S2=G4*G3;this.S3=G4;this.al=g/(1+g);this.g=g;
 this.b1=1/(1+g-g*G2);this.b2=1/(1+g-.5*g*G3);this.b3=1/(1+g-.5*g*G4);this.b4=1/(1+g);
 this.m1=1+G1*G2;this.m2=1+G2*G3;this.m3=1+G3*G4;this.e1=G2;this.e2=G3;this.e3=G4;}
-pitch(d,o){const L=this.scale.length||1,oo=Math.floor(d/L),i=d-oo*L;const c=this.scale[i]+1200*(oo+o+(this.P.transpose|0))+this.P.tune*100;return Math.log2(440)+((this.tonic-69)*100+c)/1200;}
+pitch(d,o){return this.pitchF(d,o,this.tonic,this.P.transpose|0);}
+// MIDI-played notes use a fixed karar (C3 key = C2) so the root dial never moves them; the sequencer and panel keys use the root
+pitchF(d,o,T,oct){const L=this.scale.length||1,oo=Math.floor(d/L),i=d-oo*L;const c=this.scale[i]+1200*(oo+o+oct)+this.P.tune*100;return Math.log2(440)+((T-69)*100+c)/1200;}
 trig(t,a){if(this.lfo&&this.lfo.mode!==1){this.lfoPh=this.lfo.ph0||0;this.lfoEnd=false;}const an=this.P.analog||0;this.nDet=(this.rnd()-.5)*3.2*an;this.nCut=(this.rnd()-.5)*.12*an;this.nDec=1+(this.rnd()-.5)*.12*an;this.lf=t;this.lt=t;this.glide=false;this.meg=1;this.acc=a;this.vs=1;this.gate=true;}
 slideTo(t,a){this.lt=t;this.glide=true;this.acc=a;}
 gateOff(){this.gate=false;this.hold=false;if(this.vs===1||this.vs===2)this.vs=3;}
@@ -1495,8 +1527,8 @@ if(this.onStep)this.onStep(this.step);}
 msg(d){switch(d.t){case'p':this.P[d.k]=d.v;break;case'pat':this.pat=d.s;this.len=d.len;if(d.g)this.setG(d.g);break;case'scale':this.scale=d.c;break;case'tonic':this.tonic=d.v;break;
 case'play':this.playing=true;this.step=-1;this.cnt=0;this.abs=0;if(this.lfo){this.lfoPh=this.lfo.ph0||0;this.lfoEnd=false;}break;case'lfo':this.lfo=d.cfg;break;
 case'stop':this.playing=false;this.gateOff();this.rel=-1;if(this.onStep)this.onStep(-1);break;
-case'on':{const t=this.pitch(d.d,0);if(this.held.length&&this.gate)this.slideTo(t,!!d.a);else this.trig(t,!!d.a);this.held=this.held.filter(x=>x!==d.d);this.held.push(d.d);this.rel=-1;this.hold=false;break;}
-case'off':{this.held=this.held.filter(x=>x!==d.d);if(!this.held.length)this.gateOff();else this.slideTo(this.pitch(this.held[this.held.length-1],0),this.acc);break;}}}
+case'on':{this.nT=d.fx?36:-1;const t=this.nT>=0?this.pitchF(d.d,0,36,0):this.pitch(d.d,0);if(this.held.length&&this.gate)this.slideTo(t,!!d.a);else this.trig(t,!!d.a);this.held=this.held.filter(x=>x!==d.d);this.held.push(d.d);this.rel=-1;this.hold=false;break;}
+case'off':{this.held=this.held.filter(x=>x!==d.d);if(!this.held.length)this.gateOff();else{const h=this.held[this.held.length-1];this.slideTo(this.nT>=0?this.pitchF(h,0,36,0):this.pitch(h,0),this.acc);}break;}}}
 process(OL,OR,n){const P=this.P,SK=Engine.SK;if(!this.Ps)this.Ps=Object.assign({},P);const Ps=this.Ps,a=1-Math.exp(-32/(.015*this.sr));
 const T=this.Pt;for(let o=0;o<n;o+=32){for(const k in P)T[k]=P[k];const L=this.lfo;if(L&&L.on&&L.dst&&L.dst.length){const v=this.lfoVal();for(const q of L.dst){if(typeof T[q.k]!=='number')continue;const rg=q.mx-q.mn;if(!(rg>0))continue;const x=Math.min(1,Math.max(0,(T[q.k]-q.mn)/rg)),m=q.d*v,y=m>=0?x+m*(1-x):x+m*x;T[q.k]=q.mn+Math.min(1,Math.max(0,y))*rg;}const m=Math.min(n,o+32)-o,rate=L.sync?Math.max(20,P.bpm||128)/60/L.beats:L.hz;this.lfoPh+=rate*m/this.sr;if(L.mode===2){if(this.lfoPh>=1){this.lfoPh=1;this.lfoEnd=true;}}else this.lfoPh-=Math.floor(this.lfoPh);}for(const k in P){const v=T[k];if(SK.has(k)&&typeof v==='number'&&typeof Ps[k]==='number'){const d=v-Ps[k];Ps[k]=Math.abs(d)<1e-5?v:Ps[k]+d*a;}else Ps[k]=v;}this.run(OL,OR,o,Math.min(n,o+32));}}
 lfoVal(){const L=this.lfo,tb=L.tab;let v;if(this.lfoPh>=1)v=tb[255];else{const x=this.lfoPh*256,i=Math.floor(x),f=x-i;const a=tb[i&255],b=tb[(i+1)&255];v=a+(b-a)*f;}return L.bi?v*2-1:v;}
@@ -2700,7 +2732,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.t
  const i=KEYS.indexOf(k);if(i<0||e.repeat||down.has(k))return;const d=i+kbo*cents().length;down.set(k,d);on(d,e.shiftKey);});
 document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(down.has(k)){off(down.get(k));down.delete(k);}});
 $('#midi').onclick=async()=>{const b=$('#midi');try{const m=await navigator.requestMIDIAccess();await audio();let n=0;
- m.inputs.forEach(inp=>{n++;inp.onmidimessage=ev=>{const[s,d1,d2]=ev.data,c=s&0xf0;if(c===0x90&&d2>0)send({t:'on',d:d1-48,a:d2>100?1:0});else if(c===0x80||(c===0x90&&d2===0))send({t:'off',d:d1-48});};});
+ m.inputs.forEach(inp=>{n++;inp.onmidimessage=ev=>{const[s,d1,d2]=ev.data,c=s&0xf0;if(c===0x90&&d2>0)send({t:'on',d:d1-48,a:d2>100?1:0,fx:1});else if(c===0x80||(c===0x90&&d2===0))send({t:'off',d:d1-48,fx:1});};});
  b.classList.add('on');b.textContent=n?`MIDI ${n}`:'No MIDI';lcd('MIDI',n?n+' input(s)':'no inputs');}catch(err){b.textContent='No MIDI';b.title='MIDI is blocked in this browser view';lcd('MIDI','blocked here');}};
 /* export */
 let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});
@@ -2905,10 +2937,12 @@ setTimeout(()=>{
   if(head){const hz=dr.offsetHeight>820?'1.45':dr.offsetHeight>600?'1.2':'1';if(head.style.zoom!==hz)head.style.zoom=hz;}
   const cs=getComputedStyle(body),cw=body.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),avH=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
   const c=w.cloneNode(true);c.classList.add('zmeasure');c.removeAttribute('style');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform:none;';body.appendChild(c);
-  const compact=document.getElementById('main').classList.contains('seqopen');const banks=eachSection&&!compact?[...c.querySelectorAll('.sec-on,.sec-off')]:[];
+  const compact=document.getElementById('main').classList.contains('seqopen')&&!!w.querySelector('.sec-on');   /* sized to the open section only when one is open; with none open, to the tallest as usual */const banks=eachSection&&!compact?[...c.querySelectorAll('.sec-on,.sec-off')]:[];
   const tall=z=>{c.style.width=(cw/z)+'px';if(!banks.length)return c.offsetHeight*z;let m=0;for(const b of banks){banks.forEach(x=>{x.classList.toggle('sec-on',x===b);x.classList.toggle('sec-off',x!==b);});m=Math.max(m,c.offsetHeight*z);}return m;};
   let lo=ZMIN,hi=ZMAX;if(tall(hi)<=avH)lo=hi;else for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(tall(mid)<=avH)lo=mid;else hi=mid;}
-  const fits=tall(lo)<=avH+1;c.remove();w.style.setProperty('--z',lo.toFixed(3));if(dr.classList.contains('zfit')!==fits)dr.classList.toggle('zfit',fits);try{window.__secPlace&&window.__secPlace()}catch(e){}};
+  const fits=tall(lo)<=avH+1;c.remove();w.style.setProperty('--z',lo.toFixed(3));
+  for(const nav of w.querySelectorAll(':scope>.snav,.lfoShapes')){nav.style.zoom='';const bs=[...nav.querySelectorAll(':scope>button')];const need=bs.reduce((a,x)=>a+x.scrollWidth,0)+6*Math.max(0,bs.length-1),av=nav.clientWidth;if(av&&need>av)nav.style.zoom=(av/need).toFixed(3);}   /* the icon strip never overflows: it shrinks to fit */
+  if(dr.classList.contains('zfit')!==fits)dr.classList.toggle('zfit',fits);try{window.__secPlace&&window.__secPlace()}catch(e){}};
  const setDr=document.getElementById('dSet'),lfoDr=document.getElementById('dLfo');
  const fitSet=()=>{try{fitOne(setDr,true)}catch(e){}},fitLfo=()=>{try{fitOne(lfoDr,false)}catch(e){}},fitAll=()=>{fitSet();fitLfo();};
  let ft=0;const later=f=>{clearTimeout(ft);ft=setTimeout(f,60);};
@@ -3258,7 +3292,11 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
  let ed=null;
  cv.addEventListener('pointermove',e=>{if(ed)return;const[mx,my]=loc(e),h=hit(mx,my);if(JSON.stringify(h)!==JSON.stringify(hov)){hov=h;draw();}cv.style.cursor=h?(h.t==='p'?'grab':'ns-resize'):'crosshair';});
  cv.addEventListener('pointerleave',()=>{if(!ed&&hov){hov=null;draw();}});
- cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;const[mx,my]=loc(e),h=hit(mx,my);if(!h)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const pts=L().pts;ed={h,my0:my,c0:h.t==='c'?(pts[h.i].c||0):0};hov=h;});
+ let addT=0,addI=-1;
+ cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;const[mx,my]=loc(e);let h=hit(mx,my);const pts=L().pts;
+  if(!h){let x=IX(mx),y=Math.min(1,Math.max(0,IY(my)));if(!(x>0&&x<1))return;if(SNv()!==e.altKey){const gx=GXv(),gy=GYv();x=Math.round(x*gx)/gx;y=Math.round(y*gy)/gy;}   // click on empty space: add a point there and drag it
+   let j=pts.findIndex(p=>p.x>x);if(j<1)j=pts.length-1;pts.splice(j,0,P_(x,y));h={t:'p',i:j};addT=performance.now();addI=j;draw();push();}
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}ed={h,my0:my,c0:h.t==='c'?(pts[h.i].c||0):0};hov=h;});
  cv.addEventListener('pointermove',e=>{if(!ed)return;const[mx,my]=loc(e),pts=L().pts,h=ed.h;
   if(h.t==='p'){const p=pts[h.i],last=pts.length-1;let x=IX(mx),y=Math.min(1,Math.max(0,IY(my)));if(SNv()!==e.altKey){const gx=GXv(),gy=GYv();x=Math.round(x*gx)/gx;y=Math.round(y*gy)/gy;}
    if(h.i===0)x=0;else if(h.i===last)x=1;else x=Math.min(pts[h.i+1].x,Math.max(pts[h.i-1].x,x));p.x=x;p.y=y;}
@@ -3267,7 +3305,7 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
  bank.addEventListener('click',e=>{const b=e.target.closest('.lfoGrid button');if(!b)return;e.stopPropagation();if('gsnap' in b.dataset){const l=L();l.snap=SNv()?0:1;window.__lfoGridUI();draw();push();return;}const l=L(),isX='gx' in b.dataset,A=isX?GXL:GYL,cur=isX?GXv():GYv(),d=+(isX?b.dataset.gx:b.dataset.gy);const n=A[Math.max(0,Math.min(A.length-1,A.indexOf(cur)+d))];if(n===cur)return;l[isX?'gx':'gy']=n;window.__lfoGridUI();draw();push();});
  const edEnd=()=>{if(ed){ed=null;push();}};cv.addEventListener('pointerup',edEnd);cv.addEventListener('pointercancel',edEnd);
  cv.addEventListener('dblclick',e=>{const[mx,my]=loc(e),h=hit(mx,my),pts=L().pts;
-  if(h&&h.t==='p'){if(h.i>0&&h.i<pts.length-1)pts.splice(h.i,1);}
+  if(h&&h.t==='p'){if(h.i===addI&&performance.now()-addT<600){addI=-1;hov=null;draw();return;}if(h.i>0&&h.i<pts.length-1)pts.splice(h.i,1);}   // a point the first click just added stays
   else if(h&&h.t==='c')pts[h.i].c=0;
   else{let x=IX(mx),y=Math.min(1,Math.max(0,IY(my)));if(x<=0||x>=1)return;if(SNv()!==e.altKey){const gx=GXv(),gy=GYv();x=Math.round(x*gx)/gx;y=Math.round(y*gy)/gy;}let j=pts.findIndex(p=>p.x>x);if(j<1)j=pts.length-1;pts.splice(j,0,P_(x,y));}
   hov=null;draw();push();});
@@ -3410,6 +3448,19 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
   const L=mr.left+(dL&&dL.classList.contains('open')?dL.offsetWidth*k:0),R=mr.right-(dR&&dR.classList.contains('open')?dR.offsetWidth*k:0);
   let tr=Math.min(nr,R-gap);if(tr-r.width<L+gap)tr=Math.max(tr,L+gap+r.width);tx=(tr-nr)/k;mb.style.transform=tx?`translateX(${tx.toFixed(1)}px)`:'';};
  const mo=new MutationObserver(place);[dL,dR].forEach(d=>d&&mo.observe(d,{attributes:true,attributeFilter:['class']}));addEventListener('resize',()=>requestAnimationFrame(place));place();}
+/* knob rings: each drawer knob carries an SVG ring (track, value, cutoff's envelope sweep, LFO range), kept in step with the knob's CSS values */
+{const NS='http://www.w3.org/2000/svg',R1=32.75,R2=40.5,C1=2*Math.PI*R1,C2=2*Math.PI*R2;
+ const mk=kr=>{const w=kr.offsetWidth;if(!w)return null;const s=document.createElementNS(NS,'svg'),W=w+10,c=W/2;s.setAttribute('class','kring');s.setAttribute('viewBox',`0 0 ${W} ${W}`);
+  const ci=(cls,r,da)=>{const e=document.createElementNS(NS,'circle');e.setAttribute('class',cls);e.setAttribute('cx',c);e.setAttribute('cy',c);e.setAttribute('r',r);e.setAttribute('transform',`rotate(135 ${c} ${c})`);if(da)e.setAttribute('stroke-dasharray',da);s.appendChild(e);return e;};
+  ci('trk',R1,`${(C1*.75).toFixed(2)} ${C1.toFixed(2)}`);s._e=ci('env',R1,'0 '+C1);s._v=ci('val',R1,'0 '+C1);s._r=ci('rng',R2,'0 '+C2);kr.insertBefore(s,kr.firstChild);return s;};
+ const num=(el,k)=>{const v=parseFloat(el.style.getPropertyValue(k));return isFinite(v)?v:null;};
+ const setDa=(e,da)=>{if(e._da!==da){e._da=da;e.setAttribute('stroke-dasharray',da);}};
+ const sync=()=>{requestAnimationFrame(sync);const open=document.querySelectorAll('#main .drawer.open .kr');if(!open.length)return;const ds=document.getElementById('dSet'),env=ds?num(ds,'--env')||0:0,em=ds?num(ds,'--em')||0:0;
+  open.forEach(kr=>{if(!kr.offsetWidth)return;let s=kr.querySelector(':scope>svg.kring');if(!s){s=mk(kr);if(!s)return;}const kn=kr.closest('.kn');if(!kn)return;
+   const t=Math.max(0,Math.min(1,num(kn,'--t')||0));setDa(s._v,`${(C1*.75*t).toFixed(2)} ${C1.toFixed(2)}`);
+   if(kn.dataset.k==='cutoff'){const e=Math.max(t,Math.min(1,t+em*env*(1-t)));setDa(s._e,`0 ${(C1*.75*t).toFixed(2)} ${(C1*.75*(e-t)).toFixed(2)} ${C1.toFixed(2)}`);}
+   if(kn.classList.contains('lfom')){const la=num(kn,'--la')||0,lb=num(kn,'--lb')||0;setDa(s._r,`0 ${(C2*la/360).toFixed(2)} ${(C2*Math.max(0,lb-la)/360).toFixed(2)} ${C2.toFixed(2)}`);}});};
+ requestAnimationFrame(sync);}
 setTimeout(histReset,0);applyTheme();applyZoom();renderSlots();drawWave();renderTuning();renderGrid();lcd('MD-53',`${S.mk} ${NOTES[S.tn]}`);
 }
 </script>

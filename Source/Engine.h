@@ -87,10 +87,10 @@ public:
     void stop();
     bool isPlaying() const { return playing || hostRunning; }
     // host sync: call once per block before process(). playing=false hands control back to the internal clock.
-    void setHost (bool hostPlaying, double ppqAtBlockStart, double hostBpm);
+    void setHost (bool hostPlaying, double ppqAtBlockStart, double hostBpm, bool looping = false, double loopStartPpq = 0, double loopEndPpq = 0);
 
     // live notes (scale degrees, like the panel keys; MIDI note 48 = degree 0)
-    void noteOn (int degree, bool accent);
+    void noteOn (int degree, bool accent, int fixedTonic = -1);
     void noteOff (int degree);
     void allNotesOff();
 
@@ -98,7 +98,9 @@ public:
     void setLfo (const Lfo& l) { lfo = l; }
 
     // MIDI sequence mode: the key transposes the pattern (cents) and gates it
-    double keyCents = 0;
+    double keyCents = 0;   // unused (kept for state compatibility)
+    int keyTonic = -1;     // sequence mode: karar set by the held MIDI key (MIDI number), -1 = the root
+    int noteTonic = -1;    // karar of the notes being played: fixed for MIDI, -1 = the root (panel keys)
     bool seqGate = true;
     // external sidechain (the host's sidechain input, mono), or nullptr; set before each process() call
     const float* scIn = nullptr;
@@ -118,7 +120,7 @@ private:
     std::vector<bool> gs;                                   // beat-start flags across one bar
     // sequencer
     bool playing = false; double cnt = 0; int step = -1; long rel = -1; bool hold = false; long absStep = 0;
-    bool hostRunning = false; double hostPos = 0, hostInc = 0, hostExpected = -1e9; long nextK = 0; double hostBase = 0;
+    bool hostRunning = false; double hostPos = 0, hostInc = 0, hostExpected = -1e9; long nextK = 0; double hostBase = 0; bool hostLoop = false; double loopA = 0, loopB = 0;
     // voice
     double ph = 0, lf = 6.78, lt = 6.78; bool glide = false, gate = false; double meg = 0, veg = 0; int vs = 0; bool acc = false; double ac = 0;
     int held[16] {}; int nheld = 0;
@@ -148,7 +150,7 @@ private:
     double rnd() { uint32_t x = seed; x ^= x << 13; x ^= x >> 17; x ^= x << 5; seed = x; return seed / 4294967296.0; }
     static double blep (double t, double dt);
     void coef (double fc);
-    double pitch (int d, int o) const;
+    double pitch (int d, int o) const; double pitchFrom (int d, int o, int T, int oct) const; double notePitch (int d) const;
     void trig (double t, bool a);
     void slideTo (double t, bool a) { lt = t; glide = true; acc = a; }
     void gateOff() { gate = false; hold = false; if (vs == 1 || vs == 2) vs = 3; }

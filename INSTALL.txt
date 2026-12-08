@@ -20,8 +20,11 @@ cd ~/Downloads/MICRODOSE && xattr -dr com.apple.quarantine . && mkdir -p ~/Libra
 Using it in Live
 - Press play in Live and the sequencer runs in sync with Live's tempo, swing and position.
   With Live stopped, the PLAY key on the panel runs it from its own tempo.
-- MIDI notes play it too, microtonally: C3 = karar (tonic), each key up or down = the next
-  scale degree of the selected makam/maqam. Velocity above 100 = accent. Overlapping notes slide.
+- MIDI notes play it too, microtonally. Settings > MIDI keys:
+  Play note: C3 = karar on C, each key up or down = the next scale degree of the selected makam/maqam.
+  Play sequence: the held key runs the pattern with that key as its karar (C3 = karar on C).
+  MIDI ignores the Root dial: Root only sets the pitch when the pattern plays without MIDI.
+  Velocity above 100 = accent. Overlapping notes slide.
 - Every knob and switch can be automated: click "Configure" on the device, touch a knob,
   then draw automation in Live.
 - Patterns, tuning, meter and settings are saved inside your Live set.
