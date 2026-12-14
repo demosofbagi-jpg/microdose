@@ -95,6 +95,10 @@ inline const std::vector<ParamDef>& paramDefs()
         b ("cpsc", "Comp Low-end Through", true, &Params::cpsc);
         f ("cpmix", "Comp Mix", 0, 1, 1, &Params::cpmix);        f ("cpout", "Comp Output", 0, 1, .5f, &Params::cpout);
         for (size_t k = v5; k < d.size(); ++k) d[k].ver = 5;
+        // half / double time (added in v6)
+        const size_t v6 = d.size();
+        c ("tmul", "Time", { "Half", "Normal", "Double" }, 1, &Params::tmul);
+        for (size_t k = v6; k < d.size(); ++k) d[k].ver = 6;
         return d;
     }();
     return defs;

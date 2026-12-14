@@ -119,7 +119,12 @@ void MicrodoseEditor::timerCallback()
         o->setProperty ("a", proc.uiNoteAcc.load());
         web->emitEventIfBrowserIsVisible ("note", juce::var (o));
     }
-    { auto* o = new juce::DynamicObject(); o->setProperty ("p", (double) proc.engine.uiLfo.load()); o->setProperty ("gr", (double) proc.engine.uiGR.load()); web->emitEventIfBrowserIsVisible ("lfo", juce::var (o)); }
+    // LFO dot and compressor meter: only when they move (an idle panel sends nothing, each event is a call into the web view)
+    {
+        const float lp = proc.engine.uiLfo.load(), gr = proc.engine.uiGR.load();
+        if (std::abs (lp - lastLfoP) > 1.0e-4f || std::abs (gr - lastGR) > .01f)
+        { lastLfoP = lp; lastGR = gr; auto* o = new juce::DynamicObject(); o->setProperty ("p", (double) lp); o->setProperty ("gr", (double) gr); web->emitEventIfBrowserIsVisible ("lfo", juce::var (o)); }
+    }
     const auto changes = proc.collectAutomationChanges();
     if (! changes.isVoid()) web->emitEventIfBrowserIsVisible ("auto", changes);
 }

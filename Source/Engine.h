@@ -26,6 +26,7 @@ struct Params
            cpon = 1, cpamt = 0, cprat = 1, cpatk = 1, cprel = 3, cptyp = 0, cpsc = 1, cpmix = 1, cpout = .5;         // compressor (after the EQ)
     // host-automatable panel controls the processor resolves itself (the engine does not read these)
     double midimode = 0, pattern = 0, steps = 16, meter = 0, scale = 3, karar = 9, kararoct = 1, bpmlock = 0, scext = 0;
+    double tmul = 1;   // Time: 0 half, 1 normal, 2 double (the whole engine runs at tempo x 0.5 / 1 / 2)
 };
 
 

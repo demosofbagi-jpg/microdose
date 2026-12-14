@@ -1,6 +1,10 @@
 #include "Engine.h"
 #include <algorithm>
 
+// values written into the float delay/reverb lines: anything below 1e-25 is stored as 0, so decaying tails never turn into
+// denormals (which cost 5-8x CPU on Intel/AMD when the host does not flush them); same rule in the JS engine
+static inline float fz (double v) noexcept { return (v > 1.0e-25 || v < -1.0e-25) ? (float) v : 0.0f; }
+
 namespace md
 {
 static constexpr double TP = 6.283185307179586;
@@ -134,11 +138,13 @@ void Engine::setHost (bool hostPlaying, double ppq, double hostBpm, bool looping
         return;
     }
     if (playing) playing = false;                                     // the host clock wins
-    hostInc = std::max (20.0, hostBpm) / 60.0 * 4.0 / sr;             // 16ths per sample
-    hostBase = sr * 60.0 / std::max (20.0, hostBpm) / 4.0;            // samples per 16th
-    const double pos = ppq * 4.0;
+    // Time: half time = a step lasts an 8th, double time = a 32nd; position, step length and loop points all scale with it
+    const double TM = P.tmul < .5 ? .5 : P.tmul > 1.5 ? 2.0 : 1.0;
+    hostInc = std::max (20.0, hostBpm) * TM / 60.0 * 4.0 / sr;        // steps per sample
+    hostBase = sr * 60.0 / (std::max (20.0, hostBpm) * TM) / 4.0;     // samples per step
+    const double pos = ppq * 4.0 * TM;
     // the host's loop (in 16ths): the engine wraps itself at the loop end, so step 1 lands on the exact sample instead of being cut by a late jump
-    hostLoop = looping && loopEndPpq - loopStartPpq > 1.0 / 64; loopA = loopStartPpq * 4.0; loopB = loopEndPpq * 4.0;
+    hostLoop = looping && loopEndPpq - loopStartPpq > 1.0 / 64; loopA = loopStartPpq * 4.0 * TM; loopB = loopEndPpq * 4.0 * TM;
     if (! hostRunning || std::abs (pos - hostExpected) > .25)         // started, looped or relocated
     {
         // landed inside the first quarter of a step: play that step now rather than skipping to the next one
@@ -194,7 +200,7 @@ void Engine::process (float* OL, float* OR, int n)
                 T.*f = mn + std::min (1.0, std::max (0.0, y)) * rg;
             }
             const int m = std::min (n, o + 32) - o;
-            const double bpm = hostRunning ? hostInc * sr * 60.0 / 4.0 : std::max (20.0, P.bpm);
+            const double bpm = hostRunning ? hostInc * sr * 60.0 / 4.0 : std::max (20.0, P.bpm) * (P.tmul < .5 ? .5 : P.tmul > 1.5 ? 2.0 : 1.0);
             const double rate = lfo.sync ? std::max (20.0, bpm) / 60.0 / lfo.beats : lfo.hz;
             lfoPh += rate * m / sr;
             if (lfo.mode == 2) { if (lfoPh >= 1) { lfoPh = 1; lfoEnd = true; } } else lfoPh -= std::floor (lfoPh);
@@ -310,7 +316,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
     // circuit constants: 1N914 (Is 2.52 nA, n 1.752, Vt 25.85 mV); overdrive clipper 4.7k + 47 nF (720 Hz), Rf 10k + 1M drive; 12AX7 grid swing; Buchla 259 gain
     const double VT1 = 1.752 * .02585, iV1 = 1 / VT1, iV2 = 1 / (2 * VT1), IS = 2.52e-9, cHP = 1 - std::exp (-TP * 720 / fs), iRf = 1 / (10000 + 1e6 * dr * dr), gD = 1 + 150 * dr * dr, gT = 2 + 40 * dr * dr, gF = 2 + 18 * dr;
     const double tA = 1 - std::exp (-TP * std::min (sr * .45, 700 * std::pow (2, p.tone * 4.8)) / sr), deA = 1 - std::exp (-1 / (.002 * fs)), deR = 1 - std::exp (-1 / (.08 * fs));
-    const double bpm = hostRunning ? (hostBase > 0 ? sr * 60.0 / (hostBase * 4.0) : p.bpm) : p.bpm;
+    const double TMr = p.tmul < .5 ? .5 : p.tmul > 1.5 ? 2.0 : 1.0, bpm = hostRunning ? (hostBase > 0 ? sr * 60.0 / (hostBase * 4.0) : p.bpm * TMr) : p.bpm * TMr;   // effective tempo (Time setting included)
     const double sb = sr * 60 / bpm / 4; static const double DV[6] = { .5, 1, 2, 4, 8, 16 }, DM[3] = { 1, 1.5, 2.0 / 3.0 };
     const double dT = std::min ((double) dN - 4, DV[std::clamp ((int) p.dtime, 0, 5)] * DM[std::clamp ((int) p.dmode, 0, 2)] * sb); if (dts < 0) dts = dT;
     const double fb = p.dfb * .92, dm = p.dmix * p.dlon, dlA = 1 - std::exp (-TP * 3800 / sr);
@@ -542,7 +548,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
                 const double nz = (rnd() * 2 - 1) * .0012; bbPh += bbCk; if (bbPh >= 1) { bbPh -= 1; bhL = aa[3] + nz; bhR = aa[7] + nz; } wLd = bhL; wRd = bhR;
             }
         }
-        dL[(size_t) dw] = (float) wLd; dR[(size_t) dw] = (float) wRd; dw = (dw + 1) % dN;
+        dL[(size_t) dw] = fz (wLd); dR[(size_t) dw] = fz (wRd); dw = (dw + 1) % dN;
         double l = y + dm * eLx, r = y + dm * eRx;
         if (mxT)
         {
@@ -567,7 +573,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
                 double yl = fgL[iL] + (fgL[(iL + 1) & 4095] - fgL[iL]) * fL, yr = fgR[iR] + (fgR[(iR + 1) & 4095] - fgR[iR]) * fR;
                 if (ch) { chL += (yl - chL) * chA; chR += (yr - chR) * chA; yl = chL; yr = chR; }
                 const double ff = ch ? mxFF * .3 : mxFF;
-                fgL[fgw] = (float) std::tanh (l + yl * ff); fgR[fgw] = (float) std::tanh (r + yr * ff); fgw = (fgw + 1) & 4095;
+                fgL[fgw] = fz (std::tanh (l + yl * ff)); fgR[fgw] = fz (std::tanh (r + yr * ff)); fgw = (fgw + 1) & 4095;
                 l = l * (1 - mxM * .5) + yl * mxM * .5; r = r * (1 - mxM * .5) + yr * mxM * .5;
             }
         }
@@ -585,7 +591,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
         if (scOn || scEx || scG < .99999) { l *= scG; r *= scG; }
         if (loW > 0) { lph += lrate; if (lph >= 1) { lph -= 1; lhL = jsround (l * q) / q; lhR = jsround (r * q) / q; } l += (lhL - l) * loW; r += (lhR - r) * loW; }
         if (tW > 0) { l += (std::tanh (l * td) * tn - l) * tW; r += (std::tanh (r * td) * tn - r) * tW; }
-        wL[ww] = (float) l; wR[ww] = (float) r; wph += wI; if (wph > TP) wph -= TP; fph += fI; if (fph > TP) fph -= TP;
+        wL[ww] = fz (l); wR[ww] = fz (r); wph += wI; if (wph > TP) wph -= TP; fph += fI; if (fph > TP) fph -= TP;
         if (rnd() < .0004) dtg = rnd() * 2 - 1; drift += (dtg - drift) * .00006;
         const double dl = sr * (.0075 + wo * (.0032 * std::sin (wph) + .00035 * std::sin (fph) + .0015 * drift)); double wp = ww - dl; if (wp < 0) wp += 8192;
         const int wi = (int) wp; const double wf = wp - wi; const int w2 = (wi + 1) & 8191;
@@ -685,7 +691,7 @@ void Verb::proc (double l, double r)
 {
     const double TP = 6.283185307179586, x = (l + r) * .5, ax = std::abs (x);
     de += (ax - de) * (ax > de ? dkA : dkR);
-    pb[(size_t) pw] = (float) x; if (pc < 0) pc = pre; pc += (pre - pc) * .0005;
+    pb[(size_t) pw] = fz (x); if (pc < 0) pc = pre; pc += (pre - pc) * .0005;
     double rp = pw - pc; if (rp < 0) rp += PN; if (rp >= PN) rp -= PN; const int i0 = (int) rp; const double pf = rp - i0; int ia = i0 + 1; if (ia >= PN) ia = 0;
     double d = pb[(size_t) i0] + (pb[(size_t) ia] - pb[(size_t) i0]) * pf;
     pw = pw + 1; if (pw >= PN) pw = 0;
@@ -702,7 +708,7 @@ void Verb::proc (double l, double r)
         if (k == 2) dA2 = d;
         if (ac[k] < 0) ac[k] = at[k]; ac[k] += (at[k] - ac[k]) * .0005; auto& b = ab[k];
         double p = aw - ac[k]; if (p < 0) p += AN; if (p >= AN) p -= AN; const int j0 = (int) p; const double jf = p - j0; int j1 = j0 + 1; if (j1 >= AN) j1 = 0;
-        const double v = b[(size_t) j0] + (b[(size_t) j1] - b[(size_t) j0]) * jf; const double y = v - dif * d; b[(size_t) aw] = (float) (d + dif * y); d = y;
+        const double v = b[(size_t) j0] + (b[(size_t) j1] - b[(size_t) j0]) * jf; const double y = v - dif * d; b[(size_t) aw] = fz (d + dif * y); d = y;
     }
     aw = aw + 1; if (aw >= AN) aw = 0;
     for (int i = 0; i < 8; ++i)
@@ -719,7 +725,7 @@ void Verb::proc (double l, double r)
     const double b0 = a0 + a2, b1 = a1 + a3, b2 = a0 - a2, b3 = a1 - a3, b4 = a4 + a6, b5 = a5 + a7, b6 = a4 - a6, b7 = a5 - a7, h8 = .35355339059327373;
     M[0] = (b0 + b4) * h8; M[1] = (b1 + b5) * h8; M[2] = (b2 + b6) * h8; M[3] = (b3 + b7) * h8; M[4] = (b0 - b4) * h8; M[5] = (b1 - b5) * h8; M[6] = (b2 - b6) * h8; M[7] = (b3 - b7) * h8;
     const double inj = d * .5;
-    for (int i = 0; i < 8; ++i) { double w = M[i] + ((i & 1) ? -inj : inj); if (sat) w = std::tanh (w * 1.3) / 1.3; if (q > 0) w = std::floor (w * q + .5) / q; ln[i][(size_t) lw] = (float) w; }
+    for (int i = 0; i < 8; ++i) { double w = M[i] + ((i & 1) ? -inj : inj); if (sat) w = std::tanh (w * 1.3) / 1.3; if (q > 0) w = std::floor (w * q + .5) / q; ln[i][(size_t) lw] = fz (w); }
     lw = lw + 1; if (lw >= N) lw = 0;
     double outL = (s[0] - s[2] + s[4] - s[6]) * .42 + (s[1] + s[7]) * .14, outR = (s[1] - s[3] + s[5] - s[7]) * .42 + (s[2] + s[4]) * .14;
     if (t == 1)
@@ -732,7 +738,7 @@ void Verb::proc (double l, double r)
             double v = b[(size_t) j0] + (b[(size_t) j1] - b[(size_t) j0]) * jf;
             const double ak = j == 2 ? .55 : .6; for (int k = 0; k < 32; ++k) { const int ix = ((j * 32 + k) * sK + sp) * 2; const double y = ak * v + sap[ix] - ak * sap[ix + 1]; sap[ix] = v; sap[ix + 1] = y; v = y; }   // stretched allpass (K = fs / 2 x 4.3 kHz)
             slp[j] += (v - slp[j]) * sA; v = slp[j]; const double h = sH * (shy[j] + v - shx[j]); shx[j] = v; shy[j] = h;
-            b[(size_t) sw] = (float) (dIn * .6 + h * gS[j]); if (j == 0) sp0 = h; else if (j == 1) sp1 = h; else sp2 = h;
+            b[(size_t) sw] = fz (dIn * .6 + h * gS[j]); if (j == 0) sp0 = h; else if (j == 1) sp1 = h; else sp2 = h;
         }
         sw = sw + 1; if (sw >= SN) sw = 0; sp = sp + 1; if (sp >= sK) sp = 0; outL = (sp0 + .5 * sp2) * 1.2 + outL * .3; outR = (sp1 - .5 * sp2) * 1.2 + outR * .3;
     }

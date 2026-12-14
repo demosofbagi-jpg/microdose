@@ -25,6 +25,9 @@ Using it in Live
   Play sequence: the held key runs the pattern with that key as its karar (C3 = karar on C).
   MIDI ignores the Root dial: Root only sets the pitch when the pattern plays without MIDI.
   Velocity above 100 = accent. Overlapping notes slide.
+- Settings > Time: Half plays everything at half speed (a step = an 8th: 170 BPM feels like 85),
+  Double at twice the speed (a step = a 32nd). Synced LFO, delay and the sidechain pump follow it.
+  It is automatable in Live (parameter "Time").
 - Every knob and switch can be automated: click "Configure" on the device, touch a knob,
   then draw automation in Live.
 - Patterns, tuning, meter and settings are saved inside your Live set.

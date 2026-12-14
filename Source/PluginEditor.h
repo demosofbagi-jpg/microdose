@@ -16,7 +16,7 @@ private:
     std::unique_ptr<juce::WebBrowserComponent> web;
     bool pageReady = false; int sentVersion = -1;
     bool sizeReady = false, lastSc = false;
-    int lastNoteCount = 0;
+    int lastNoteCount = 0; float lastLfoP = -1.0f, lastGR = -1.0f;
     int evR = 0, shownStep = -1;
     int lastStep = -2, lastBpm = -1; bool lastRun = false, lastHost = false, lastPlay = false;
     void timerCallback() override;
