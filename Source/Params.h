@@ -99,6 +99,10 @@ inline const std::vector<ParamDef>& paramDefs()
         const size_t v6 = d.size();
         c ("tmul", "Time", { "Half", "Normal", "Double" }, 1, &Params::tmul);
         for (size_t k = v6; k < d.size(); ++k) d[k].ver = 6;
+        // analog character (added in v7)
+        const size_t v7 = d.size();
+        c ("avr", "Analog Character", { "Original", "Analog 1", "Analog 2" }, 0, &Params::avr);
+        for (size_t k = v7; k < d.size(); ++k) d[k].ver = 7;
         return d;
     }();
     return defs;

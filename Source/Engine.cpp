@@ -7,6 +7,8 @@ static inline float fz (double v) noexcept { return (v > 1.0e-25 || v < -1.0e-25
 
 namespace md
 {
+static inline double outClip (double x) { const double a = std::abs (x); return a <= .7 ? x : std::copysign (.7 + .3 * std::tanh ((a - .7) / .3), x); }
+
 static constexpr double TP = 6.283185307179586;
 static inline double jsround (double x) { return std::floor (x + 0.5); }   // JS Math.round
 
@@ -92,8 +94,9 @@ double Engine::notePitch (int d) const { return noteTonic >= 0 ? pitchFrom (d, 0
 void Engine::trig (double t, bool a)
 {
     if (lfo.mode != 1) { lfoPh = lfo.ph0; lfoEnd = false; }
-    const double an = P.analog;
-    nDet = (rnd() - .5) * 3.2 * an; nCut = (rnd() - .5) * .12 * an; nDec = 1 + (rnd() - .5) * .12 * an;
+    const double an = ((int) P.avr == 2) ? 1.0 : P.analog;
+    // per-note pitch scatter: a real TB-303 moves a median 1.7 cents from one note to the next (measured at Analog 0.6)
+    nDet = (rnd() - .5) * 11.2 * an * (((int) P.avr) > 0 ? .25 : 1.0); nCut = (rnd() - .5) * .12 * an; nDec = 1 + (rnd() - .5) * .12 * an;
     lf = t; lt = t; glide = false; meg = 1; acc = a; vs = 1; gate = true;
 }
 
@@ -287,13 +290,22 @@ void Engine::bq (double* c, int o, int t, double f, double g, double Q, double s
 void Engine::run (float* OL, float* OR, int i0, int i1)
 {
     const Params& p = Ps;
-    const double AN = p.analog;
+    const int AV = (int) p.avr;
+    const double AN = AV == 2 ? 1.0 : p.analog;
+    // analog character, measured on recordings of an unmodified TB-303 (1 = a typical unit, 2 = a rough one):
+    // gate-CV bleed (a low thump as the gate opens and closes), hiss and a faint 50 Hz hum, all riding the VCA
+    const double thA = AV == 2 ? .75 : AV == 1 ? .4 : 0, hsA = AV == 2 ? .013 : AV == 1 ? .0032 : 0, ahA = AV == 2 ? .0035 : AV == 1 ? .0016 : 0;
+    const double thH = std::exp (-TP * 80 / fs), thL = 1 - std::exp (-TP * 150 / fs), hsL = 1 - std::exp (-TP * 12000 / fs), ahI = TP * 50 / fs;
+    // Analog 1/2 only: VCA leakage, slightly asymmetric saturation in each filter stage, slow correlated pitch/cutoff drift
+    const double lkA = AV == 2 ? .006 : AV == 1 ? .003 : 0, stK = AV == 2 ? 2.2 : AV == 1 ? 1.4 : 0, stB = .12, stBo = stK > 0 ? std::tanh (stK * stB) : 0, drA = AV == 2 ? 5 : 3;
     // ---- TB-303 measurements (Devil Fish manual, Open303 hardware fits, x0xb0x analysis) ----
     // MEG: decay pot is an A-taper, tau 68 ms .. 1.07 s; accented notes always use the short 68 ms MEG
     const double decT = .068 + 1.002 * (std::pow (81.0, p.decay) - 1) / 80;
     const double megN = std::exp (-1 / (decT * fs * nDec)), megA = std::exp (-1 / (.068 * fs));
-    // VEG: ~3 ms attack, fixed long decay (tau 1.23 s, gone after ~3-4 s), 8 ms linear release at gate off
-    const double attC = 1 - std::exp (-1 / (.001 * fs)), pAC = 1 - std::exp (-1 / (.003 * fs)), vcC = 1 - std::exp (-1 / (.0006 * fs)), scGC = 1 - std::exp (-1 / (.0008 * sr)), vegD = std::exp (-1 / (1.23 * fs)), relS = 1 / (.008 * fs), gC = 1 - std::exp (-1 / (.002 * fs));
+    // VEG: ~3 ms attack, fixed long decay (tau 9 s: fitted to recordings of an unmodified TB-303 -- held notes keep their level
+    // once the accent has faded, < 0.2 dB/s; 1.23 s lost 2-3 dB too much by 300 ms), 8 ms linear release at gate off
+    // square: duty ~47% above ~105 Hz (2nd harmonic -21 dB, measured on 235 square notes), narrowing below as before
+    const double attC = 1 - std::exp (-1 / (.001 * fs)), pAC = 1 - std::exp (-1 / (.003 * fs)), vcC = 1 - std::exp (-1 / (.0006 * fs)), scGC = 1 - std::exp (-1 / (.0008 * sr)), vegD = std::exp (-1 / (9.0 * fs)), relS = 1 / (.008 * fs), gC = 1 - std::exp (-1 / (.002 * fs));
     // slide: RC glide, 22 ms time constant (100k into 0.22 uF) at the default knob position
     const double glC = 1 - std::exp (-1 / (.022 * std::pow (2, (p.slide - .35) * 6) * fs));
     // accent sweep capacitor (C13): charges through a diode, tau 47 ms + 50 ms x resonance; discharges with tau 140 ms
@@ -307,7 +319,8 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
     const double K = 17.0 * rS, mk = 2.1 * (1 + K * .19), accA = p.accent; const bool saw = p.wave < .5;
     // highpass inside the resonance loop (~120 Hz): the 303 loses resonance and bass at low cutoffs
     const double gh = std::tan (M_PI * 120 / fs), fbA = gh / (1 + gh), fbG = 1 - fbA;
-    const double hpA = std::exp (-TP * 44.5 / fs), sqA = std::exp (-TP * 25 / fs), dcA = std::exp (-TP * 24 / sr);
+    // voice output coupling: 1st-order high-pass at 130 Hz, fitted to two real TB-303s (low notes lose their fundamental)
+    const double vhA = std::exp (-TP * 130 / fs), hpA = std::exp (-TP * 44.5 / fs), sqA = std::exp (-TP * 25 / fs), dcA = std::exp (-TP * 24 / sr);
     const double dr = p.drive * p.dron; const int dty = (int) p.dtype; const double dg = 1 + 45 * dr * dr, dW = dr > .001 ? p.dwet : 0, dLv = std::pow (2, (p.dlvl - .5) * 2);
     const double dComp = (dty == 3 ? .4 / std::max (.08, std::abs (dsh (3, .6 * dg))) : 1) * dLv;
     static const double DCAL[5][3] = { { -1.38, -15.37, 10.39 }, { -3.81, -24.09, 14.9 }, { -2.18, -15.15, 10.96 }, { 10.16, -33.2, 23.89 }, { 10.22, 3.35, -7.35 } };   // level matching
@@ -360,7 +373,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
     const double ag = p.age * vn, agA = 1 - std::exp (-TP * std::min (sr * .45, 20000 * std::pow (2, -ag * 3.1)) / sr), hs = ag * ag * .012, cr = p.crackle * vn, vol = p.vol * p.vol * 1.4,
         crRI = TP * .55 / sr, crPK = 1 - std::exp (-TP * 3500 / sr), crHK = 1 - std::exp (-TP * 250 / sr);
     static const double H[11] = { .0118, 0, -.0587, 0, .2969, .5, .2969, 0, -.0587, 0, .0118 };
-    const double drS = 1 - std::exp (-1 / (1.6 * sr)), humI = TP * 50 / sr, trA = 1 - std::exp (-TP * 120 / sr), oA = 1 - std::exp (-TP * (22000 - AN * 6500) / sr), vb = .09 * AN, vbo = std::tanh (vb);
+    const double drS = 1 - std::exp (-1 / (1.6 * sr)), humI = TP * 50 / sr, trA = 1 - std::exp (-TP * 120 / sr), oA = 1 - std::exp (-TP * (22000 - AN * 6500) / sr), vb = .09 * AN, vbo = std::tanh (vb), drS2 = 1 - std::exp (-1 / (2.5 * sr));
     const double sw = p.swing * .5;
 
     for (int i = i0; i < i1; ++i)
@@ -399,9 +412,18 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
         }
         if (AN > 0)
         {
-            if (rnd() < .00006) drPt = (rnd() * 2 - 1) * 4.5 * AN;
-            if (rnd() < .00005) drCt = (rnd() * 2 - 1) * .07 * AN;
-            drP += (drPt - drP) * drS; drC += (drCt - drC) * drS;
+            if (AV > 0)
+            {
+                if (rnd() < .000012) drPt = (rnd() * 2 - 1) * drA;
+                if (rnd() < .00001) drCt = (rnd() * 2 - 1) * .05 * AN;
+                drP += (drPt - drP) * drS2; drC += (drCt - drC) * drS2;
+            }
+            else
+            {
+                if (rnd() < .00006) drPt = (rnd() * 2 - 1) * 4.5 * AN;
+                if (rnd() < .00005) drCt = (rnd() * 2 - 1) * .07 * AN;
+                drP += (drPt - drP) * drS; drC += (drCt - drC) * drS;
+            }
         }
         const double pOff = AN > 0 ? (drP + nDet + (rnd() - .5) * .25 * AN) / 1200 : 0, cOff = AN > 0 ? drC + nCut : 0;
         if (rel > 0) { if (--rel <= 0) { rel = -1; gateOff(); } }
@@ -414,7 +436,7 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
             {
                 // 303 square, fitted to a real TB-303 recording: the shaper's offset makes the duty and the saw leak depend on pitch
                 // (duty ~47 % at 68 Hz, 50 % from ~105 Hz), and above ~85 Hz one edge softens. Then AC-coupled (it sags).
-                const double lp = lf + pOff, lo = std::max (0.0, 6.714245 - lp), du = .5 - .05 * lo - .012 * lo * lo, lk = std::min (.6, .25 + .45 * lo);
+                const double lp = lf + pOff, lo = std::max (0.0, 6.714245 - lp), du = .5 - .031 * std::max (0.0, 1 - 2 * lo) - .05 * lo - .012 * lo * lo, lk = std::min (.6, .25 + .45 * lo);
                 const double te = std::clamp ((lp - 6.409391) / .304855, 0.0, 1.0), er = 400 * std::pow (.0375, te);
                 double s = pp < du ? 1 : -1; s += blep (pp, dt); double p2 = pp + 1 - du; if (p2 >= 1) p2 -= 1; s -= blep (p2, dt);
                 if (s > sqL) sqL = s; else sqL += (s - sqL) * std::min (1.0, TP * er * dt);
@@ -432,9 +454,9 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
             const double fb4 = b4 * z4, fb3 = b3 * (z3 + fb4 * g), fb2 = b2 * (z2 + fb3 * g), fb1 = b1 * (z1 + fb2 * g);
             const double sig = S1 * fb1 + S2 * fb2 + S3 * fb3 + fb4;
             const double u = std::tanh ((x * .3 - K * fbG * (sig - fbs)) / (1 + K * fbG * gam));   // light drive: a real 303 keeps its resonance peak sharp
-            double xi = u * m1 + fb2 + e1 * fb1, v = (xi - z1) * al; const double y1 = v + z1; z1 = v + y1;
-            xi = y1 * m2 + fb3 + e2 * fb2; v = (.5 * xi - z2) * al; const double y2 = v + z2; z2 = v + y2;
-            xi = y2 * m3 + fb4 + e3 * fb3; v = (.5 * xi - z3) * al; const double y3 = v + z3; z3 = v + y3;
+            double xi = u * m1 + fb2 + e1 * fb1; if (stK > 0) xi = (std::tanh (stK * (xi + stB)) - stBo) / stK; double v = (xi - z1) * al; const double y1 = v + z1; z1 = v + y1;
+            xi = y1 * m2 + fb3 + e2 * fb2; if (stK > 0) xi = (std::tanh (stK * (xi + stB)) - stBo) / stK; v = (.5 * xi - z2) * al; const double y2 = v + z2; z2 = v + y2;
+            xi = y2 * m3 + fb4 + e3 * fb3; if (stK > 0) xi = (std::tanh (stK * (xi + stB)) - stBo) / stK; v = (.5 * xi - z3) * al; const double y3 = v + z3; z3 = v + y3;
             v = (.5 * y3 - z4) * al; const double y4 = v + z4; z4 = v + y4;
             { const double v2 = (y4 - fbs) * fbA, lp = v2 + fbs; fbs = lp + v2; }
             // VCA: VEG plus the MEG while the gate is on (normal notes get a little punch, accents +7.8 dB that decays with the MEG)
@@ -443,8 +465,16 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
             pA += ((.45 + (acc ? 3.7 * accA : 0)) - pA) * pAC;
             const double punch = gS * pA * meg;
             vc1 += (veg + punch - vc1) * vcC; vc2 += (vc1 - vc2) * vcC;
-            double y = y4 * mk * vc2 * .55 / 1.55 * 4.2;
-            if (AN > 0) y += ((std::tanh (1.4 * y + vb) - vbo) / 1.4 - y) * AN;
+            double y = y4 * mk * (vc2 + lkA) * .55 / 1.55 * 4.2;
+            { const double h = vhA * (vhy + y - vhx); vhx = y; vhy = h; y = h; }
+            if (AV > 0)
+            {
+                const double g = gS, hp = thH * (th1 + g - th0); th0 = g; th1 = hp; th2 += (hp - th2) * thL; th3 += (th2 - th3) * thL;
+                const double n = rnd() * 2 - 1; hs1 += (n - hs1) * hsL; ahPh += ahI; if (ahPh > TP) ahPh -= TP;
+                const double ve = vc2 < 1.2 ? vc2 : 1.2;
+                y += th3 * thA + (hs1 * hsA + (std::sin (ahPh) + .3 * std::sin (3 * ahPh)) * ahA) * ve;
+            }
+            if (AN > 0) y += ((std::tanh (.56 * y + vb) - vbo) / .56 - y) * AN;   // VCA warmth with headroom: a real 303 passes accents (+6..+10 dB) without squashing them
             if (dW > 0)
             {
                 double s;
@@ -615,11 +645,14 @@ void Engine::run (float* OL, float* OR, int i0, int i1)
         if (AN > 0)
         {
             humPh += humI; if (humPh > TP) humPh -= TP;
-            const double hm = (std::sin (humPh) + .5 * std::sin (2 * humPh) + .25 * std::sin (3 * humPh)) * .00028 * AN + (rnd() * 2 - 1) * .00012 * AN;
+            // mains hum and circuit hiss, fitted to a real TB-303's idle output (1996 sampling-CD recording): an almost pure 50 Hz line with faint odd harmonics
+            // (-78 dB re note peak at Analog 0.6), a brown (-6 dB/octave) noise floor below 1 kHz and a flat hiss floor above 3 kHz (-126 dB/Hz re note peak); no oscillator bleed
+            const double wn = rnd() * 2 - 1; pk0 = .999 * pk0 + wn;
+            const double hm = (std::sin (humPh) + .08 * std::sin (3 * humPh) + .05 * std::sin (5 * humPh)) * .000131 * AN + (pk0 * .00002 + wn * .00009) * AN;
             const double m = (l + r) * .5; trLo += (m - trLo) * trA; const double ls = (std::tanh (trLo * 1.25) / 1.25 - trLo) * AN; l += ls + hm; r += ls + hm;
             oLP += (l - oLP) * oA; oLP2 += (r - oLP2) * oA; l = oLP; r = oLP2;
         }
-        OL[i] = (float) std::tanh (l * vol); OR[i] = (float) std::tanh (r * vol);
+        OL[i] = (float) outClip (l * vol * .5); OR[i] = (float) outClip (r * vol * .5);   // clean up to 0.7, soft above: accent peaks keep their punch
     }
 }
 

@@ -125,6 +125,11 @@ void MicrodoseEditor::timerCallback()
         if (std::abs (lp - lastLfoP) > 1.0e-4f || std::abs (gr - lastGR) > .01f)
         { lastLfoP = lp; lastGR = gr; auto* o = new juce::DynamicObject(); o->setProperty ("p", (double) lp); o->setProperty ("gr", (double) gr); web->emitEventIfBrowserIsVisible ("lfo", juce::var (o)); }
     }
+    // output level meter: peaks since the last tick; silence is sent once, then nothing until sound returns
+    {
+        const float l = proc.uiPkL.exchange (0.0f), r = proc.uiPkR.exchange (0.0f); const bool idle = l < 1.0e-5f && r < 1.0e-5f;
+        if (! (idle && meterIdle)) { meterIdle = idle; auto* o = new juce::DynamicObject(); o->setProperty ("l", (double) l); o->setProperty ("r", (double) r); web->emitEventIfBrowserIsVisible ("meter", juce::var (o)); }
+    }
     const auto changes = proc.collectAutomationChanges();
     if (! changes.isVoid()) web->emitEventIfBrowserIsVisible ("auto", changes);
 }

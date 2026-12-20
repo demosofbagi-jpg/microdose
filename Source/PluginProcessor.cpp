@@ -183,6 +183,12 @@ void MicrodoseProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     if (n > done) { setSc (done); engine.process (L + done, R + done, n - done); }
     engine.scIn = nullptr;
     if (outCh == 1) for (int i = 0; i < n; ++i) L[i] = .5f * (L[i] + R[i]);
+    {   // output peaks for the panel's level meter: the largest since the panel last read them
+        float pl = 0, pr = 0; const float* rr = outCh > 1 ? R : L;
+        for (int i = 0; i < n; ++i) { pl = std::max (pl, std::abs (L[i])); pr = std::max (pr, std::abs (rr[i])); }
+        float o = uiPkL.load(); while (pl > o && ! uiPkL.compare_exchange_weak (o, pl)) {}
+        o = uiPkR.load(); while (pr > o && ! uiPkR.compare_exchange_weak (o, pr)) {}
+    }
     for (int c = outCh; c < buffer.getNumChannels(); ++c) buffer.clear (c, 0, n);
     midi.clear();
 }
@@ -289,9 +295,10 @@ void MicrodoseProcessor::rebuildModels()
     {
         if (auto* tb = lv["tab"].getArray()) for (int i = 0; i < juce::jmin (256, tb->size()); ++i) lf.tab[(size_t) i] = juce::jlimit (0.0, 1.0, (double) (*tb)[i]);
         lf.sync = (int) lv["sync"] != 0; lf.beats = juce::jmax (1.0 / 64, (double) lv["beats"]); lf.hz = juce::jlimit (.01, 50.0, (double) lv["hz"]);
-        lf.mode = juce::jlimit (0, 2, (int) lv["mode"]); lf.ph0 = juce::jlimit (0.0, 1.0, (double) lv["ph"]); lf.bi = (int) lv["bi"] != 0;
+        lf.mode = juce::jlimit (0, 2, lv.hasProperty ("mode") ? (int) lv["mode"] : 1); lf.ph0 = juce::jlimit (0.0, 1.0, (double) lv["ph"]); lf.bi = (int) lv["bi"] != 0;
         const auto& defs = md::paramDefs();
-        if (auto* ds = lv["dst"].getArray())
+        const bool lfoOn = ! lv.hasProperty ("pw") || (int) lv["pw"] != 0;   // the panel's LFO On/Off switch
+        if (auto* ds = lfoOn ? lv["dst"].getArray() : nullptr)
             for (const auto& q : *ds)
             {
                 if (lf.nd >= 8) break;

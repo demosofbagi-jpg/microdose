@@ -46,6 +46,7 @@ public:
     std::atomic<double> blkT0 { 0 }, blkSr { 44100 }; std::atomic<long long> blkAbs { 0 }; std::atomic<int> blkN { 0 };   // last block: wall clock, first sample, size
     std::atomic<double> editorScale { 0.75 };
     std::atomic<bool> hasSidechain { false };
+    std::atomic<float> uiPkL { 0 }, uiPkR { 0 };   // output peaks since the panel last read them (for the level meter)
     md::Lfo lfoModel;
     std::atomic<int> uiNoteCount { 0 }, uiNoteDeg { 0 }; std::atomic<bool> uiNoteAcc { false };   // last MIDI note-on, for the waves on screen    // a sidechain signal is connected (for the panel)   // plugin window size, saved with the set
 

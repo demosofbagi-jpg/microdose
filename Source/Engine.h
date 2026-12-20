@@ -27,6 +27,7 @@ struct Params
     // host-automatable panel controls the processor resolves itself (the engine does not read these)
     double midimode = 0, pattern = 0, steps = 16, meter = 0, scale = 3, karar = 9, kararoct = 1, bpmlock = 0, scext = 0;
     double tmul = 1;   // Time: 0 half, 1 normal, 2 double (the whole engine runs at tempo x 0.5 / 1 / 2)
+    double avr = 0;    // Analog character: 0 original, 1 analog (a typical TB-303), 2 analog (a rough one)
 };
 
 
@@ -59,7 +60,7 @@ struct Lfo                                     // one LFO: a drawn shape (256 po
     bool on = false;
     std::array<double, 256> tab {};
     bool sync = true; double beats = 1, hz = 2;   // cycle length in beats (sync) or rate in Hz
-    int mode = 0;                                 // 0 retrigger on each note, 1 free running, 2 one-shot envelope
+    int mode = 1;                                 // 0 retrigger on each note, 1 free running (default), 2 one-shot envelope
     double ph0 = 0; bool bi = false;              // start phase, bipolar output
     int nd = 0; std::array<double Params::*, 8> f {}; std::array<double, 8> d {}, mn {}, mx {};
 };
@@ -125,7 +126,7 @@ private:
     // voice
     double ph = 0, lf = 6.78, lt = 6.78; bool glide = false, gate = false; double meg = 0, veg = 0; int vs = 0; bool acc = false; double ac = 0;
     int held[16] {}; int nheld = 0;
-    double z1 = 0, z2 = 0, z3 = 0, z4 = 0; int k8 = 0; double hpx = 0, hpy = 0, sqx = 0, sqy = 0, dcx = 0, dcy = 0;
+    double z1 = 0, z2 = 0, z3 = 0, z4 = 0; int k8 = 0; double hpx = 0, hpy = 0, vhx = 0, vhy = 0, sqx = 0, sqy = 0, dcx = 0, dcy = 0;
     double fbs = 0, gS = 0, sqL = 0, pA = .45, vc1 = 0, vc2 = 0, scG = 1;   // + accent punch amount, 2-pole VCA declicker, sidechain gain smoother
     Lfo lfo; double lfoPh = 0; bool lfoEnd = false; double lfoVal() const;
     long long procBase = 0; int runI = 0; void pushStep (int s) { const int w = evW.load (std::memory_order_relaxed); evStep[(size_t) (w & 63)] = s; evAbs[(size_t) (w & 63)] = procBase + runI; evW.store (w + 1, std::memory_order_release); }
@@ -140,7 +141,8 @@ private:
     double lph = 1, lhL = 0, lhR = 0, a1L = 0, a2L = 0, a1R = 0, a2R = 0, pop = 0, sn = 0, vRot = 0, ckA = 0, ckP = .5, vpA = 0, cvL = 0, cvB = 0, pLp = 0, pHp = 0, vs1 = 0, vs2 = 0, vs3 = 0; int ckN = 0, vpN = 0, clN = 0, clT = 0; double ckD = .72, ckF = .3; uint32_t seed = 22222;
     double sc = 0, scDet = 0; bool scA = false;
     double f2L = 0, f2R = 0, dhxL = 0, dhyL = 0, dhxR = 0, dhyR = 0, dmPh = 0;
-    double drP = 0, drPt = 0, drC = 0, drCt = 0, nDet = 0, nCut = 0, nDec = 1, humPh = 0, trLo = 0, oLP = 0, oLP2 = 0;
+    double th0 = 0, th1 = 0, th2 = 0, th3 = 0, hs1 = 0, ahPh = 0;   // analog character: gate-CV thump filter, hiss filter, hum phase
+    double drP = 0, drPt = 0, drC = 0, drCt = 0, nDet = 0, nCut = 0, nDec = 1, humPh = 0, pk0 = 0, pk1 = 0, pk2 = 0, trLo = 0, oLP = 0, oLP2 = 0;
     Verb rv;
     double psL[6] {}, psR[6] {}, pfL = 0, pfR = 0, mlfo = 0; float fgL[4096] {}, fgR[4096] {}; int fgw = 0; double dpl = 0, denv = 0, chL = 0, chR = 0, dvc = 0, dvd = 0, exL = 0, exR = 0, cmL = 0, cmR = 0, bbPh = 1, aa[8] {}, bhL = 0, bhR = 0, hbL1 = 0, hbL2 = 0, hbR1 = 0, hbR2 = 0;
     // filter coefficients
