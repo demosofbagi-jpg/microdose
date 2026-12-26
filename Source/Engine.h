@@ -104,6 +104,7 @@ public:
     int keyTonic = -1;     // sequence mode: karar set by the held MIDI key (MIDI number), -1 = the root
     int noteTonic = -1;    // karar of the notes being played: fixed for MIDI, -1 = the root (panel keys)
     bool seqGate = true;
+    int heldKeys() const { return nheld; }
     // external sidechain (the host's sidechain input, mono), or nullptr; set before each process() call
     const float* scIn = nullptr;
 

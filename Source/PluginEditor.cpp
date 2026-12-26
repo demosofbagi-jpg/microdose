@@ -1,6 +1,10 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
 
+#if MICRODOSE_NATIVE_ZOOM
+bool microdoseSetPageZoom (juce::Component&, double);
+#endif
+
 static const char* mimeFor (const juce::String& f)
 {
     if (f.endsWithIgnoreCase (".html")) return "text/html";
@@ -21,7 +25,7 @@ MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor 
         .withResourceProvider ([this] (const juce::String& url) { return getResource (url); })
         .withEventListener ("md", [this] (juce::var msg)
         {
-            if (msg["type"].toString() == "ready") { pageReady = true; sendLoad(); return; }
+            if (msg["type"].toString() == "ready") { pageReady = true; sendLoad(); nativeZoom = -1.0; nativeZoomOk = false; sentZoomOk = -1; zoomTries = 0; applyNativeZoom(); return; }
             if (msg["type"].toString() == "size")
             {
                 // resize the plugin window itself (the host follows), after the web callback returns
@@ -33,6 +37,14 @@ MicrodoseEditor::MicrodoseEditor (MicrodoseProcessor& p) : AudioProcessorEditor 
                     self->setSize ((int) std::lround (kPanelW * z), (int) std::lround (kPanelH * z));
                     self->proc.editorScale = z;
                 });
+                return;
+            }
+            if (msg["type"].toString() == "savePattern" || msg["type"].toString() == "openPattern")
+            {
+                const bool saving = msg["type"].toString() == "savePattern";
+                const juce::String name = juce::File::createLegalFileName (msg["name"].toString()), data = msg["data"].toString();
+                juce::Component::SafePointer<MicrodoseEditor> self (this);
+                juce::MessageManager::callAsync ([self, saving, name, data] { if (self != nullptr) self->patternFile (saving, name, data); });
                 return;
             }
             proc.handleUiMessage (msg);
@@ -55,6 +67,60 @@ void MicrodoseEditor::resized()
 {
     if (web) web->setBounds (getLocalBounds());
     if (sizeReady && getWidth() > 0) proc.editorScale = juce::jlimit (0.42, 1.4, (double) getWidth() / (double) kPanelW);
+    applyNativeZoom();
+}
+
+// the page is always laid out at kPanelW x kPanelH and scaled as a whole, so nothing inside moves or resizes with the zoom
+void MicrodoseEditor::applyNativeZoom()
+{
+    if (getWidth() <= 0) return;
+    const double z = juce::jmin ((double) getWidth() / (double) kPanelW, (double) getHeight() / (double) kPanelH);
+    const bool changed = std::abs (z - nativeZoom) > 1.0e-4;
+   #if MICRODOSE_NATIVE_ZOOM
+    if (changed || ! nativeZoomOk) { if (! nativeZoomOk && ! changed && ++zoomTries > 120) return; nativeZoomOk = microdoseSetPageZoom (*this, z); }
+   #endif
+    if (! changed && sentZoomOk == (nativeZoomOk ? 1 : 0)) return;
+    nativeZoom = z;
+    if (web && pageReady)
+    {
+        sentZoomOk = nativeZoomOk ? 1 : 0;
+        auto* o = new juce::DynamicObject(); o->setProperty ("z", z); o->setProperty ("native", nativeZoomOk);
+        web->emitEventIfBrowserIsVisible ("uiz", juce::var (o));
+    }
+}
+
+// shared patterns: a native Save / Open dialog for the pattern file (the web view cannot download or pick files itself)
+void MicrodoseEditor::patternFile (bool saving, const juce::String& name, const juce::String& data)
+{
+    const auto desk = juce::File::getSpecialLocation (juce::File::userDesktopDirectory);
+    juce::Component::SafePointer<MicrodoseEditor> self (this);
+    if (saving)
+    {
+        chooser = std::make_unique<juce::FileChooser> ("Save pattern file", desk.getChildFile (name.isNotEmpty() ? name : juce::String ("MICRODOSE pattern.json")), "*.json");
+        chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
+            [self, data] (const juce::FileChooser& fc)
+            {
+                if (self == nullptr || self->web == nullptr) return;
+                auto f = fc.getResult(); auto* o = new juce::DynamicObject();
+                if (f == juce::File()) o->setProperty ("cancel", true);
+                else { if (! f.hasFileExtension ("json")) f = f.withFileExtension ("json"); o->setProperty ("ok", f.replaceWithText (data)); o->setProperty ("name", f.getFileName()); }
+                self->web->emitEventIfBrowserIsVisible ("patsaved", juce::var (o));
+            });
+    }
+    else
+    {
+        chooser = std::make_unique<juce::FileChooser> ("Open pattern file", desk, "*.json;*.txt;*.mdpat");
+        chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+            [self] (const juce::FileChooser& fc)
+            {
+                if (self == nullptr || self->web == nullptr) return;
+                const auto f = fc.getResult(); if (f == juce::File()) return;
+                auto* o = new juce::DynamicObject();
+                if (f.getSize() > 65536) o->setProperty ("err", "That file is too big to be a pattern.");
+                else o->setProperty ("text", f.loadFileAsString());
+                self->web->emitEventIfBrowserIsVisible ("patfile", juce::var (o));
+            });
+    }
 }
 
 std::optional<juce::WebBrowserComponent::Resource> MicrodoseEditor::getResource (const juce::String& url)
@@ -83,6 +149,9 @@ void MicrodoseEditor::sendLoad()
 
 void MicrodoseEditor::timerCallback()
 {
+   #if MICRODOSE_NATIVE_ZOOM
+    if (! nativeZoomOk && zoomTries <= 120) applyNativeZoom();   // the web view only exists in a window once the editor is on screen
+   #endif
     if (! web || ! pageReady) return;
     if (proc.stateVersion() != sentVersion) sendLoad();
     // show each step when its first sample reaches the output: block wall clock + (offset in block + one block of buffering)

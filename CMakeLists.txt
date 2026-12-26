@@ -25,6 +25,11 @@ juce_add_plugin (Microdose
     VST3_CATEGORIES Instrument Synth)
 
 target_sources (Microdose PRIVATE Source/Engine.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+if (APPLE)
+    target_sources (Microdose PRIVATE Source/MacWebZoom.mm)
+    target_compile_definitions (Microdose PRIVATE MICRODOSE_NATIVE_ZOOM=1)
+    target_link_libraries (Microdose PRIVATE "-framework WebKit")
+endif()
 
 juce_add_binary_data (MicrodoseAssets SOURCES
     UI/index.html

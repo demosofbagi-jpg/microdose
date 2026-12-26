@@ -19,6 +19,10 @@ private:
     int lastNoteCount = 0; float lastLfoP = -1.0f, lastGR = -1.0f; bool meterIdle = false;
     int evR = 0, shownStep = -1;
     int lastStep = -2, lastBpm = -1; bool lastRun = false, lastHost = false, lastPlay = false;
+    double nativeZoom = -1.0; bool nativeZoomOk = false; int sentZoomOk = -1, zoomTries = 0;
+    void applyNativeZoom();
+    std::unique_ptr<juce::FileChooser> chooser;
+    void patternFile (bool saving, const juce::String& name, const juce::String& data);
     void timerCallback() override;
     void sendLoad();
     std::optional<juce::WebBrowserComponent::Resource> getResource (const juce::String& url);

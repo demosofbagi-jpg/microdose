@@ -698,6 +698,8 @@ html .stage,html.plug.settings .stage{display:none!important}
 #dSeqBody #grid .c.num{cursor:default}
 #dSeqBody #grid .c:not(.cr):not(.num){border-radius:5px!important}
 #dSeqBody #grid .c[data-d]:not(.on):not(.tie):hover{background:rgba(var(--lit-rgb),.26)!important}
+#main.mdfret #dSeqBody #grid .c[data-d]:not(.on):not(.tie):hover{background:revert-layer!important;background:none}
+#main.mdfret #dSeqBody #grid .c[data-d].mhv:not(.on):not(.tie){background:rgba(var(--lit-rgb),.26)!important}
 #dSeqBody #grid .c.cr:hover{color:var(--lit)!important;box-shadow:inset 0 -1px 0 rgba(var(--lit-rgb),.6)!important}
 #dSeqBody #grid .c.on.ph:not(.cr),#dSeqBody #grid .c.tie.ph:not(.cr){background:var(--lit)!important;box-shadow:0 0 18px rgba(var(--lit-rgb),.8)!important}
 #dSeqBody #grid .c.on.ac:not(.cr){background:rgba(var(--lit-rgb),.75)!important;box-shadow:inset 0 0 0 1.5px var(--hot)!important}
@@ -799,8 +801,9 @@ body.lfodrag #main .drawer .kn[data-k]:not([data-k=bpm]) .kr::before{background:
 #main .etab,#main .etab:hover,#main .etab:focus-visible{background:transparent!important;box-shadow:none!important;border:0!important;outline:0;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;font:500 12px/1 "Unbounded",sans-serif!important;letter-spacing:.34em!important;color:rgba(var(--lit-rgb),.5)!important;text-shadow:none}
 /* dock: all three handles sit together at the bottom, in the free space between open drawers */
 #main{--dc:50%;--db:0px}
-:root{--sh:780px}
-#main.lfoopen{--dc:calc(50% + 380px)}#main.setopen{--dc:calc(50% - 410px)}#main.lfoopen.setopen{--dc:calc(50% - 30px)}#main.seqopen.setopen,#main.seqopen.lfoopen{--sh:var(--sh2,520px)}#main.seqopen{--db:var(--sh)}
+:root{--sh:990px}
+#main.lfoopen{--dc:calc(50% + 380px)}#main.setopen{--dc:calc(50% - 410px)}#main.lfoopen.setopen{--dc:calc(50% - 30px)}
+#main.seqopen.setopen,#main.seqopen.lfoopen{--sh:var(--sh2,520px)}#main.seqopen{--db:var(--sh)}
 #main .etab-l,#main .etab-b,#main .etab-r{top:auto!important;right:auto!important;bottom:var(--db)!important;height:58px!important;margin:0!important;padding:0 0 14px!important;writing-mode:horizontal-tb!important;transform:none!important;border-radius:0!important;
  transition:left .45s cubic-bezier(.2,.8,.2,1),bottom .45s cubic-bezier(.2,.8,.2,1),opacity .25s,color .3s,letter-spacing .4s cubic-bezier(.2,.8,.2,1),text-shadow .3s!important}
 #main .etab-l{left:calc(var(--dc) - 262px)!important;width:120px!important}
@@ -1186,7 +1189,7 @@ html body #main #dSetBody .dtop .tr>label.f{letter-spacing:.16em!important}
 html body #main #dSetBody .dtop .tr #bpm{width:100%!important;min-width:0!important;max-width:none!important}
 html body #main #dSetBody .dtop .tr>label.f{flex:1 1 auto!important;min-width:max-content}
 html body #main #dSetBody .dtop .tr .trbtns button{flex:1 1 auto!important}
-html body #main #dSetBody .dtop .tr .trbtns button#themeBtn{flex:0 0 auto!important}
+html body #main #dSetBody .dtop .tr .trbtns button#themeBtn,html body #main #dSetBody .dtop .tr .trbtns button#initBtn{flex:0 0 auto!important}
 html body #main #dSetBody .dtop .tr.eq{gap:0!important;justify-content:flex-start!important}
 html body #main #dSetBody .dtop .tr.eq>label.f,html body #main #dSetBody .dtop .tr.eq .trbtns button{flex:none!important;min-width:0!important}
 html body #main #dSetBody .dtop .tr.eq>label.f{padding-right:14px!important;box-sizing:border-box}
@@ -2281,6 +2284,68 @@ html.perf body #main .mpbt button.on .mplfopw:hover{color:var(--bk)}
 html.perf body #main .mpbt .mplfopw:focus-visible{outline:2px solid var(--pk);outline-offset:1px}
 html.perf body #main #dLfo .lfoSw .lfoPw{display:none!important}
 html:not(.perf) body #main #dLfo .lfoSw .lfoPw{display:none!important}
+.mdsh{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mdsh[hidden]{display:none!important}
+.mdshc{position:relative;width:460px;max-width:92%;padding:30px 30px 24px;border-radius:22px;background:rgba(var(--mbg-rgb,22,22,24),.96);box-shadow:0 0 0 1px rgba(var(--lit-rgb,255,154,82),.35),0 30px 80px rgba(0,0,0,.6);color:#ecebff;font:500 15px/1.4 "Unbounded",sans-serif}
+.mdsht{display:block;margin:0 0 18px;font:700 20px/1.2 "Unbounded",sans-serif;color:var(--lit,#ff9a52)}
+.mdshx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#ecebff;font:400 22px/1 sans-serif;cursor:pointer}
+.mdshb label{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font:700 11px/1 "Unbounded",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--lit-rgb,255,154,82),.8)}
+.mdshb input,.mdshb textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:0;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:500 15px/1.35 "Unbounded",sans-serif;letter-spacing:0;text-transform:none;box-shadow:inset 0 0 0 1px rgba(var(--lit-rgb,255,154,82),.3);resize:vertical}
+.mdshb textarea.mdcode,.mdshb textarea.mdin{font:400 12px/1.4 "Share Tech Mono",monospace;word-break:break-all}
+.mdshb textarea.mdcode{margin-top:14px}
+.mdag{margin:0 0 16px;font:400 12px/1.45 "Unbounded",sans-serif;color:rgba(236,235,255,.6)}
+.mdgo{width:100%;padding:12px 0;border:0;border-radius:999px;background:var(--lit,#ff9a52)!important;color:#0b0714!important;font:700 14px/1 "Unbounded",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mdst{min-height:18px;margin:12px 0 0;font:400 12px/1.4 "Unbounded",sans-serif;color:rgba(236,235,255,.75)}
+.mdgo2{display:block;width:100%;margin-top:10px;padding:10px 0;border:0;border-radius:999px;background:transparent!important;color:var(--lit,#ff9a52)!important;box-shadow:inset 0 0 0 1px rgba(var(--lit-rgb,255,154,82),.45)!important;font:700 12px/1 "Unbounded",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mddrop{margin:14px 0 8px!important}
+.mdshc.mddrag{box-shadow:0 0 0 2px var(--lit,#ff9a52),0 30px 80px rgba(0,0,0,.6)}
+/* TEST BUILD badge next to the logo: delete this rule and the .mdtest script line before release */
+#main .mlogo{position:relative}
+#main .mlogo .mdtest{position:absolute;left:calc(100% + 16px);top:0;white-space:nowrap;padding:4px 9px 5px;border:1.5px dashed var(--lit,#f07acb);border-radius:4px;color:var(--lit,#f07acb);font:700 13px/1 "Unbounded",sans-serif;font-variant-caps:all-small-caps;font-synthesis:small-caps;letter-spacing:.1em;text-transform:none;pointer-events:none;opacity:.9}
+#mHelp{position:absolute;left:72px;bottom:22px;z-index:60;width:46px;height:46px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--lit)!important;opacity:.45;cursor:pointer;transition:opacity .3s}
+#mHelp:hover,#mHelp:focus-visible{opacity:.95;outline:0}
+#mHelp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.perf #mHelp{display:none!important}
+html.mdtouring #main>*{animation:none!important}
+html.mdtouring #main>.mtop,html.mdtouring #main>.mfoot,html.mdtouring #main>.mrx,html.mdtouring #main>.mpre,html.mdtouring #main>.etab,html.mdtouring #mEye,html.mdtouring #mHelp{opacity:1!important}
+.mdtour{position:fixed;inset:0;z-index:9500;animation:mdtIn .5s ease backwards}
+.mdtour.nohl{background:rgba(0,0,0,.42)}
+.mdtour.tclose{animation:mdtOut .45s ease forwards}
+@keyframes mdtIn{from{opacity:0}to{opacity:1}}
+@keyframes mdtOut{to{opacity:0}}
+.mdtour .thl{position:fixed;border-radius:16px;box-shadow:0 0 0 2px var(--lit,#ff9a52),0 0 26px 2px rgba(var(--lit-rgb,255,154,82),.45),0 0 0 9999px rgba(0,0,0,.42);transition:left .55s cubic-bezier(.65,0,.25,1),top .55s cubic-bezier(.65,0,.25,1),width .55s cubic-bezier(.65,0,.25,1),height .55s cubic-bezier(.65,0,.25,1);pointer-events:none;animation:mdtRing 2.4s ease-in-out infinite}
+.mdtour .thl.thide{opacity:0!important;transition:opacity .15s ease!important}
+.mdtour .tcard.twait{opacity:0!important;pointer-events:none!important;animation:none!important}
+.mdtour .thl{transition:left .55s cubic-bezier(.65,0,.25,1),top .55s cubic-bezier(.65,0,.25,1),width .55s cubic-bezier(.65,0,.25,1),height .55s cubic-bezier(.65,0,.25,1),opacity .3s ease}
+@keyframes mdtRing{0%,100%{box-shadow:0 0 0 2px var(--lit,#ff9a52),0 0 18px 0 rgba(var(--lit-rgb,255,154,82),.35),0 0 0 9999px rgba(0,0,0,.42)}50%{box-shadow:0 0 0 2px var(--lit,#ff9a52),0 0 34px 6px rgba(var(--lit-rgb,255,154,82),.6),0 0 0 9999px rgba(0,0,0,.42)}}
+.mdtour .tcard{position:fixed;width:340px;box-sizing:border-box;padding:20px 22px 22px;border-radius:22px;background:rgba(var(--mbg-rgb,22,22,24),.58);-webkit-backdrop-filter:blur(42px) saturate(1.25) brightness(.85);backdrop-filter:blur(42px) saturate(1.25) brightness(.85);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 70px rgba(0,0,0,.45);color:#f2f1ff;font:400 14px/1.5 "Unbounded",sans-serif;isolation:isolate}
+.mdtour .tcard.tin{animation:mdtCardIn .55s cubic-bezier(.2,.9,.25,1.15) backwards}
+.mdtour .tcard.tout{animation:mdtCardOut .22s ease-in both}
+.mdtour.tclose .tcard{animation:mdtCardBye .45s cubic-bezier(.5,0,.75,0) both}
+@keyframes mdtCardIn{0%{opacity:0;transform:translateY(14px) scale(.94);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes mdtCardOut{to{opacity:0;transform:translateY(-8px) scale(.97);filter:blur(8px)}}
+@keyframes mdtCardBye{to{opacity:0;transform:scale(.9) translateY(10px);filter:blur(12px)}}
+.mdtour .tcard .tt,.mdtour .tcard .tx{animation:mdtText .6s ease both}
+.mdtour .tcard .tx{animation-delay:.08s}
+@keyframes mdtText{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.mdtour .thd{display:flex;align-items:center;justify-content:space-between;height:32px;margin:0 0 6px}
+.mdtour .tn{display:block;margin:0;font:700 10px/1 "Unbounded",sans-serif;letter-spacing:.16em;color:rgba(var(--lit-rgb,255,154,82),.7)}
+.mdtour .tt{display:block;margin:0 0 8px;font:700 19px/1.2 "Unbounded",sans-serif;color:var(--lit,#ff9a52)}
+.mdtour .tx{margin:0 0 18px;color:rgba(242,241,255,.9)}
+.mdtour .tbar{display:flex;justify-content:space-between;gap:10px}
+.mdtour .tbar button{flex:1;padding:10px 0;border:0;border-radius:999px;font:700 12px/1 "Unbounded",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mdtour .tb,.mdtour .tb:hover{background:transparent!important;color:var(--lit,#ff9a52)!important;box-shadow:inset 0 0 0 1px rgba(var(--lit-rgb,255,154,82),.45)!important}
+.mdtour .tf,.mdtour .tf:hover{background:var(--lit,#ff9a52)!important;color:#0b0714!important;box-shadow:none!important}
+.mdtour .tx0,.mdtour .tx0:hover{position:static;display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin-right:-12.25px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:rgba(242,241,255,.7)!important;cursor:pointer;transition:color .2s,transform .2s}
+.mdtour .tx0:hover{color:#fff!important;transform:rotate(90deg)}
+.mdtour .tx0 svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* close crosses: no circles */
+#main .dx,#main .dx:hover,#main .dx:focus-visible,.mdshx,.mdshx:hover{background:none!important;box-shadow:none!important;border:0!important}
+#main .dx{opacity:.8;transition:opacity .2s,transform .2s}#main .dx:hover{opacity:1;transform:rotate(90deg)}
+.mdshx{color:rgba(242,241,255,.7)!important;font-size:26px!important;transition:color .2s,transform .2s}.mdshx:hover{color:#fff!important;transform:rotate(90deg)}
+/* LFO: no explanations; rate/phase values sit well inside the ring */
+#dLfo .lfoHint,#dLfo .lfoBiHint{display:none!important}
+html:not(.perf) body #main #dLfo .lfoCtl .kn.lk b{font-size:11px!important;letter-spacing:0!important}
 html.mdsw #khud{transition:none!important;opacity:0!important;visibility:hidden!important}
 html.perf .lfoGrab i{background:var(--neg,var(--hot))!important;outline-color:rgba(var(--neg-rgb,var(--hot-rgb)),.5)!important;box-shadow:0 0 8px rgba(var(--neg-rgb,var(--hot-rgb)),.7)}
 
@@ -2360,6 +2425,97 @@ html.perf body #main .mpfxs .mptabs button .mpico .ip,html.perf body #main .mpfx
 html.perf body #main .mpfxs .mptabs button.on[aria-selected="true"] .mpico{color:var(--bk)}
 html.perf body #main .mpfxs .mptabs button[data-pwk]:not(.on) .mpico{color:var(--dim);opacity:.7}
 html.perf body #main .mpfxs .mptabs button:not([data-pwk])[aria-selected="true"] .mpico{color:var(--bk)}
+
+/* one drawer at a time, and every drawer rises from the bottom (Aura mode) */
+html:not(.perf) #main.setopen,html:not(.perf) #main.lfoopen{--dc:50%;--db:var(--sh)}
+html:not(.perf) body #main #dSet,html:not(.perf) body #main #dLfo{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:var(--sh)!important;border-radius:28px 28px 0 0!important;transform:translateY(102%)!important}
+html:not(.perf) body #main #dSet.open,html:not(.perf) body #main #dLfo.open{transform:none!important}
+html:not(.perf) #main.setopen .mfoot,html:not(.perf) #main.lfoopen .mfoot,html:not(.perf) #main.lfoopen .mlogo{opacity:1!important;pointer-events:auto!important}
+html:not(.perf) #main.setopen .etab-r,html:not(.perf) #main.setopen .etab-b,html:not(.perf) #main.setopen .etab-l,html:not(.perf) #main.lfoopen .etab-l,html:not(.perf) #main.lfoopen .etab-b,html:not(.perf) #main.lfoopen .etab-r,html:not(.perf) #main.seqopen .etab-r,html:not(.perf) #main.seqopen .etab-l{opacity:1;pointer-events:auto}
+
+/* Settings drawer in Aura mode, laid out for its width:
+   row 1 = the general settings and the two presets side by side; row 2 = the effect strip; row 3 = the open section,
+   whose name, preset and graph sit in a left column with its knobs to the right (so the drawer is short and everything can be drawn big) */
+html:not(.perf) body #main #dSetBody>.zw{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-template-areas:"top pre" "nav nav" "sec sec" "low low" "gen gen";column-gap:56px;align-items:end}
+html:not(.perf) body #main #dSetBody>.zw>.dtop{grid-area:top;margin-bottom:0!important}
+html:not(.perf) body #main #dSetBody>.zw>.starter{grid-area:pre;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:28px!important;align-items:flex-end!important;margin:0!important;padding:0!important;border:0!important}
+html:not(.perf) body #main #dSetBody>.zw>.starter>h2{display:none!important}
+html:not(.perf) body #main #dSetBody>.zw>.starter>.row{flex:1 1 0!important;min-width:0!important;margin:0!important}
+html:not(.perf) body #main #dSetBody>.zw>.starter>.row>label.f{flex:1 1 auto!important;min-width:0}
+html:not(.perf) body #main #dSetBody>.zw>.snav{grid-area:nav;align-self:start}
+html:not(.perf) body #main #dSetBody>.zw>.banks{grid-area:sec;align-self:start}
+html:not(.perf) body #main #dSetBody>.zw>.lower{grid-area:low;align-self:start}
+html:not(.perf) body #main #dSetBody>.zw>.dgen{grid-area:gen}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on{display:grid!important;grid-template-columns:minmax(0,26fr) minmax(0,74fr);grid-template-rows:auto auto;column-gap:56px;row-gap:14px;align-content:start;align-items:start}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>*{margin-top:0!important;margin-bottom:0!important}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>h2{grid-column:1;grid-row:1;align-self:center}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>.fxpre{grid-column:2;grid-row:1}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>.fxview{grid-column:1;grid-row:2;width:100%!important}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>.kns{grid-column:2;grid-row:2;justify-content:flex-start!important;margin-left:0!important}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on:not(:has(>.fxpre))>.kns{grid-row:1 / span 2;align-self:center}
+html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>:not(h2):not(.fxpre):not(.fxview):not(.kns){grid-column:1 / -1}
+html:not(.perf) body #main #dSetBody .banks>.rvbank.sec-on>.kns{zoom:.86}
+
+/* LFO drawer in Aura mode, laid out for its width: preset, shape, rate/phase, modes and targets on the left; the shape editor big on the right */
+html:not(.perf) body #main #dLfoBody .lfob{display:grid!important;grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:56px;row-gap:12px;align-items:start}
+html:not(.perf) body #main #dLfoBody .lfob>*{grid-column:1;margin-top:0!important;margin-bottom:0!important}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoEd{grid-column:2;grid-row:1 / 7;height:300px!important;align-self:stretch}
+html:not(.perf) body #main #dSet .zw .banks .kns{zoom:var(--zb,1)}
+/* Settings, Aura: like the Sequencer grid, the open section fills the drawer; its knobs sit in even rows, centred in the free height */
+html:not(.perf) body #main #dSet .dbody>.zw{min-height:var(--zwh,0px)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important}
+html:not(.perf) body #main #dSet .zw>.banks{align-self:stretch!important;height:100%!important;grid-template-rows:minmax(0,1fr)!important}
+html:not(.perf) body #main #dSet .zw>.banks>.bank.sec-on{align-self:stretch!important;grid-template-rows:auto minmax(0,1fr)!important;align-content:stretch!important}
+html:not(.perf) body #main #dSet .zw>.banks>.bank:not(:has(.fxview))>.kns{grid-column:1 / -1!important;grid-row:2!important}
+html:not(.perf) body #main #dSet .zw>.banks>.bank>.kns{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:center!important;align-items:flex-start!important;align-self:stretch!important;row-gap:28px!important;column-gap:0!important;width:auto!important}
+html:not(.perf) body #main #dSet .zw>.banks>.bank>.kns>*{flex:0 0 calc(100% / var(--kc,4))!important;max-width:calc(100% / var(--kc,4))!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+html:not(.perf) body #main #dSet .dbody>.zw:not(:has(>.banks>.bank.sec-on>.kns)){grid-template-rows:auto auto auto auto auto!important;align-content:start!important}
+html:not(.perf) body #main #dSet .zw>.banks>.bank.sec-on:not(:has(>.kns)){grid-template-rows:auto auto!important;align-content:start!important}html:not(.perf) body #main #dSet .zw .banks .rvbank .kns,html:not(.perf) body #main #dSet .zw .banks .rvbank.bank .kns{zoom:calc(var(--zb,1)*.86)!important}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoCtl>.kn{zoom:1.45}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoGrid{grid-column:2;grid-row:7}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoCtl{display:flex!important;justify-content:space-between;align-items:center;gap:14px}
+html:not(.perf) body #main #dLfoBody .lfob>.fxpre>label.f{min-width:0}
+
+/* drawer open (Aura): the drawer stands tall (990 px) and the screen above it becomes one slim band:
+   root note strip on top, the three tabs under it, Play and the mode switch where they are; logo and the Pattern/Sound pills step aside */
+html:not(.perf) #main:is(.seqopen,.setopen,.lfoopen) .etab{height:46px!important}
+html:not(.perf) body #main:is(.seqopen,.setopen,.lfoopen) .mtop .mlogo{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+html:not(.perf) body #main:is(.seqopen,.setopen,.lfoopen) .mfoot{bottom:auto!important;top:72px!important;left:360px!important}
+html:not(.perf) body #main:is(.seqopen,.setopen,.lfoopen) .mfoot .mpre{visibility:hidden!important;pointer-events:none!important}
+html:not(.perf) body #main:is(.seqopen,.setopen,.lfoopen) .mfoot .mrx{bottom:auto!important;top:0!important;margin:0!important}
+
+/* Sequencer drawer text matches the Settings drawer: same header size, and its control bar at the same scale as the Settings content */
+html:not(.perf) body #main #dSeqBody .seq>.bar{zoom:var(--zseq,1);flex-wrap:wrap!important;row-gap:10px!important}
+/* two even rows: Slot + scale settings, then Page + Edit */
+/* symmetric control bar: two equal halves, two rows; every caption on one line, every control on one line, controls in equal cells */
+/* grid text sized to read at a glance: degree, cents, row names, step numbers */
+html:not(.perf) body #main #dSeqBody #grid{grid-template-columns:150px repeat(16,minmax(0,1fr))!important}
+html:not(.perf) body #main #dSeqBody #grid .rl{font-size:15px!important;gap:6px!important}
+html:not(.perf) body #main #dSeqBody #grid .rl em{font-size:12.5px!important;color:rgba(233,232,255,.5)!important;padding-right:10px!important}
+html:not(.perf) body #main #dSeqBody #grid .rl small{font-size:12px!important}
+html:not(.perf) body #main #dSeqBody #grid .rl b{font-size:11px!important}
+html:not(.perf) body #main #dSeqBody #grid .rl:empty,html:not(.perf) body #main #dSeqBody #grid .rl:not(:has(em)){font-size:13px!important;letter-spacing:.1em!important;color:rgba(233,232,255,.62)!important}
+html:not(.perf) body #main #dSeqBody #grid .c[data-r]{font-size:12px!important}
+html:not(.perf) body #main #dSeqBody #grid .c.num{font-size:14px!important;color:rgba(233,232,255,.55)!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:64px!important;row-gap:14px!important;align-items:start!important;padding:0!important;margin:0 0 6px!important;width:100%!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar::after,html:not(.perf) body #main #dSeqBody .seq>.bar>.sp{display:none!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp{display:grid!important;grid-template-rows:14px 40px!important;row-gap:6px!important;column-gap:0!important;align-items:center!important;padding:0!important;margin:0!important;width:100%!important;min-width:0!important;order:0!important;flex:none!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp:nth-child(2){grid-column:1;grid-row:1;grid-template-columns:repeat(8,minmax(0,1fr))!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp:nth-child(3){grid-column:2;grid-row:1;grid-template-rows:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;column-gap:14px!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp:nth-child(4){grid-column:1;grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp:nth-child(5){grid-column:2;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp>.bcap{grid-column:1/-1!important;grid-row:1!important;margin:0!important;padding:0!important;line-height:14px!important;font-style:normal!important;align-self:center!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar #slots,html:not(.perf) body #main #dSeqBody .seq>.bar #pages{display:contents!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp>button,html:not(.perf) body #main #dSeqBody .seq>.bar #slots>button,html:not(.perf) body #main #dSeqBody .seq>.bar #pages>button{grid-row:2!important;width:100%!important;min-width:0!important;height:40px!important;margin:0!important;padding:0 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar .bmeta>label.f:not([hidden]){display:grid!important;grid-template-rows:14px 40px!important;grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important;align-items:center!important;justify-items:center!important;text-align:center!important;white-space:nowrap!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;line-height:14px!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar .bmeta>label.f>*{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;justify-content:center!important;text-align-last:center!important}
+/* group captions centred over their group, like each field's caption over its value */
+html:not(.perf) body #main #dSeqBody .seq>.bar>.bgrp>.bcap{position:static!important;transform:none!important;left:auto!important;top:auto!important;justify-self:center!important;text-align:center!important;width:auto!important}
+html:not(.perf) body #main #dSeqBody .seq>.bar .bmeta>label.f{overflow:visible!important}
+/* header: title, buttons, Swing and close all on one centre line; the Swing caption sits beside its knob instead of under it */
+html:not(.perf) body #main #dSeq>.dhead{align-items:center!important}
+html:not(.perf) body #main #dSeq>.dhead #ktr{height:56px!important;width:auto!important;display:flex!important;align-items:center!important;align-self:center!important;margin:0 64px 0 18px!important;padding:0!important;overflow:visible!important}
+html:not(.perf) body #main #dSeq>.dhead #ktr>.kn{zoom:.7;position:relative!important;margin:0!important}
+html:not(.perf) body #main #dSeq>.dhead #ktr>.kn>span{position:absolute!important;left:100%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin-left:4px!important;width:auto!important;zoom:1.43;white-space:nowrap!important}
 </style></head><body>
 <div class="wrap">
 <div id="main" aria-label="MICRODOSE main screen">
@@ -2391,7 +2547,7 @@ html.perf body #main .mpfxs .mptabs button:not([data-pwk])[aria-selected="true"]
   
   <label class="f">Zoom<select id="zoom"></select></label>
   <label class="f plugoff" title="Shift the playhead if it looks early or late (Bluetooth headphones add delay)">Visual sync<select id="syncMs"><option value="-60">-60 ms</option><option value="-40">-40 ms</option><option value="-20">-20 ms</option><option value="0">0 ms</option><option value="20">+20 ms</option><option value="40">+40 ms</option><option value="60">+60 ms</option><option value="80">+80 ms</option><option value="100">+100 ms</option><option value="150">+150 ms</option><option value="200">+200 ms</option><option value="250">+250 ms</option><option value="300">+300 ms</option></select></label>
-  <div class="trbtns"><button id="midi" class="led">MIDI in</button><button id="themeBtn" aria-expanded="false" aria-controls="thm">Colours</button></div>
+  <div class="trbtns"><button id="midi" class="led">MIDI in</button><button id="initBtn" type="button" title="Init: a blank sheet. Clears the sound, every pattern slot and the LFO. Undo brings it back.">Init</button><button id="themeBtn" aria-expanded="false" aria-controls="thm">Colours</button></div>
  </div>
 </div>
 <div class="banks">
@@ -2412,7 +2568,7 @@ html.perf body #main .mpfxs .mptabs button:not([data-pwk])[aria-selected="true"]
 <div class="seq"><h2><span class="tape">SEQUENCER</span></h2>
  <div class="bar">
   <span class="slots" id="slots"></span>
-  <label class="f mkseq">Makam / maqam<select id="mkSeq" data-mksync></select></label><label class="f">Meter<select id="ts"></select></label><label class="f tscw" id="tscw" hidden>Custom meter<input type="text" id="tsC" spellcheck="false" autocomplete="off" placeholder="7/8 · 2+2+3/8" aria-describedby="tsHelp"></label><label class="f">Length<select id="len"></select></label><span class="pages" id="pages"></span><button id="follow" class="led on">Follow</button>
+  <label class="f mkseq">Makam / maqam<select id="mkSeq" data-mksync></select></label><label class="f mtdl" title="How far the microtonal notes sit from Western notes">Microtones<select id="mtd"><option value="0">Western</option><option value="1">Theory</option><option value="2">Played</option><option value="3">Extreme</option></select></label><label class="f">Meter<select id="ts"></select></label><label class="f tscw" id="tscw" hidden>Custom meter<input type="text" id="tsC" spellcheck="false" autocomplete="off" placeholder="7/8 · 2+2+3/8" aria-describedby="tsHelp"></label><label class="f">Length<select id="len"></select></label><span class="pages" id="pages"></span><button id="follow" class="led on">Follow</button>
   <button id="rand">Random</button><button id="shl" aria-label="Shift left">◀</button><button id="shr" aria-label="Shift right">▶</button>
   <button id="copy">Copy</button><button id="paste">Paste</button><button id="clr">Clear</button>
   <span class="sp"></span><div class="kns" id="ktr"></div>
@@ -4714,7 +4870,214 @@ const PRE=[
  d:'Ayyub, the zar-trance rhythm: dum, ka, dum, tek over and over, the Rast jins with Hicaz on the fifth circling the karar until the room loses track of time.'},
 {g:'Desert rave',n:'Hüseyni · Luis',sys:'tr',mk:'Hüseyni',tn:9,to:1,tune:0,bpm:120,len:32,
  s:[N(0,1),T(),N(1,0,1),N(2),T(),N(1),N(0),R(),N(4,1),T(),N(3,0,1),N(2),N(1,0,1),N(0),T(),R(),N(0,1),R(),N(3),N(4),N(2,0,1),N(3),N(4,1),N(7),N(6),N(4),N(3),N(2,0,1),N(1),N(0,1),R(),R()],
- d:'Caravan: slow tied notes through the Uşşak jins of Hüseyni, its koma-flat second, each one long enough for the filter to open and close. Desert tempo, long Decay. Bar two rises to the güçlü and walks the Hüseyni cadence back down to the karar, the way a taksim resolves.'}
+ d:'Caravan: slow tied notes through the Uşşak jins of Hüseyni, its koma-flat second, each one long enough for the filter to open and close. Desert tempo, long Decay. Bar two rises to the güçlü and walks the Hüseyni cadence back down to the karar, the way a taksim resolves.'},
+{g:"Western · Proto-acid 1982–85",n:"Raga disco · morning drone",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:120,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(4,0,0,0),N(5,0,0,0),N(4,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(8,0,0,0),N(7,0,1,0),N(5,0,0,0),N(4,0,0,0),N(1,0,0,0)],
+ d:"The first records with this machine played Indian ragas over a disco drum machine, years before Chicago. A morning-raga colour (flat 2nd, major 3rd, flat 6th) circles the root like a drone, with almost no filter movement. Keep Env Mod low and let the pattern do the work."},
+{g:"Western · Proto-acid 1982–85",n:"Raga disco · evening run",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:118,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(4,0,0,0),N(7,0,0,0),N(4,0,0,0),N(6,0,0,0),N(7,0,0,0),N(9,0,1,0),N(7,0,0,0),N(11,1,0,0),N(9,0,0,0),N(7,0,0,0),N(6,0,1,0),N(4,0,0,0),N(2,0,0,0),N(0,0,0,0),N(7,0,0,0)],
+ d:"An evening-raga colour with the raised 4th: a bright, floating scale climbing to the 7th and falling back. Played straight as the manual intended, sequenced note by note, before anyone turned the resonance up."},
+{g:"Western · Proto-acid 1982–85",n:"Electro-funk · robot bass",sys:'we',mk:'Chromatic',tn:5,to:1,tune:0,bpm:112,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),R(),N(10,0,0,0),R(),N(0,1,0,0),R(),N(7,0,0,0),R(),N(10,0,0,0),N(12,0,1,0),N(0,0,0,0),R()],
+ d:"Early electro and hip-hop used the box as a funky machine bass: syncopated root notes, an octave pop with a slide, rests that leave room for the 808 snare. Short Decay, low resonance, a little Drive."},
+{g:"Western · Proto-acid 1982–85",n:"Rehearsal bass · root and fifth",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:120,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(0,0,0,0),R(),N(7,0,0,0),R(),N(0,0,0,0),R(),N(5,1,0,0),R(),N(5,0,0,0),R(),N(7,0,0,0),R(),N(10,0,0,0),N(7,0,0,0)],
+ d:"What the machine was sold for: a stand-in bass player for guitarists rehearsing alone. Root–fifth–fourth on eighth notes, like a bassist following chords. Low resonance and a closed filter make it sound like a round electric bass."},
+{g:"Western · Proto-acid 1982–85",n:"Synth-pop pulse · octave gallop",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:122,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,1),N(0,0,0,0),N(0,0,0,1),N(0,1,0,0),N(0,0,0,1),N(0,0,0,0),N(0,0,0,1),N(5,1,0,0),N(5,0,0,1),N(5,0,0,0),N(5,0,0,1),N(7,1,0,0),N(7,0,0,1),N(7,0,0,0),N(7,0,0,1)],
+ d:"Eighth-note octave jumps were the default synth-pop and Euro-disco bassline of the early 80s. Root, fourth and fifth, each pumping between two octaves. A clean square wave with a short Decay suits it best."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · five-note squelch",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:120,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),R(),N(12,0,1,0),N(10,0,0,0),R(),N(0,0,0,0),N(7,0,0,0),R(),N(0,1,0,0),N(12,0,0,0),R(),N(3,0,1,0),N(0,0,0,0),R(),R()],
+ d:"The founding idea of acid house: a short, syncopated riff of only a few notes, repeated for ten minutes while the cutoff and resonance are turned by hand. The rests matter as much as the notes. Push resonance high and ride Cutoff and Env Mod live."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · warehouse jack",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:122,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(10,0,1,0),N(0,0,0,0),N(0,0,0,0),N(3,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(7,0,1,0),N(10,0,0,0),N(0,0,0,0),N(3,0,0,0)],
+ d:"Busy sixteenths that never leave the root for long: octave pops, a sliding flat 7th and a minor 3rd pickup. Jacking music for a TR-707 or 808 kick on every beat. Medium resonance, Accent high."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · dark slow acid",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:116,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(1,0,1,0),N(0,0,0,0),R(),R(),N(0,0,0,0),N(12,1,0,0),R(),N(0,0,0,0),N(1,0,0,0),R(),N(0,0,0,0),R(),N(13,0,1,0),N(0,0,0,0)],
+ d:"The slower, sinister side of 1987–88 Chicago: a flat 2nd rubbing against the root, long gaps and an octave stab with an accent. At 116 BPM with long Decay and heavy Drive it sounds menacing rather than happy."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · one-note tweak",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:124,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(0,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(0,0,1,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(0,0,1,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0)],
+ d:"Many classic acid tracks are basically one note. The groove lives in where the accents and slides fall, and the melody comes from your hand on the filter. Resonance near maximum, Cutoff low, Env Mod moving."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · minor squiggle",sys:'we',mk:'Chromatic',tn:5,to:1,tune:0,bpm:126,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(3,0,0,0),N(0,0,0,0),N(5,0,1,0),N(3,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,1,0,0),N(7,0,0,0),N(0,0,0,0),N(3,0,1,0),N(5,0,0,0),N(0,0,0,0),N(10,0,0,0),N(12,0,1,0),N(0,0,0,0)],
+ d:"A restless minor-pentatonic line that keeps jumping around the root: the \"squiggle\" sound of late-80s Chicago records. Every third or fourth step is an accent, so the filter spits on the off-beats."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · two-bar answer",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:122,len:32,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),N(3,0,0,0),N(0,0,0,0),N(5,0,1,0),N(3,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),N(10,0,0,0),N(7,0,0,0),N(5,0,0,0),N(3,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),N(3,0,0,0),N(0,0,0,0),N(5,0,1,0),N(7,0,0,0),N(10,1,0,0),N(12,0,0,0),N(10,0,0,0),N(7,0,1,0),N(5,0,0,0),N(3,0,0,0),N(0,0,0,0),N(12,0,1,0)],
+ d:"Thirty-two steps in call-and-response: bar 1 asks and falls to the 3rd, bar 2 answers by climbing to the 7th and sliding back up. Chaining two patterns this way was the standard trick for longer 303 riffs."},
+{g:"Western · Chicago acid 1986–88",n:"Chicago · triplet jack",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:120,len:12,ts:"6/8 (3+3)",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),N(10,0,0,0),N(7,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,1,0),N(3,0,0,0),N(5,0,0,0),N(7,0,0,0)],
+ d:"The original box could switch a pattern to triplet timing (12 steps per bar). That swung, rolling feel turns up on many early acid records. Play it over a straight 4/4 kick and it skips against the beat."},
+{g:"Western · UK acid house 1988–89",n:"Summer of 88 · smiley rave",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:124,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(7,0,1,0),N(0,0,0,0),N(3,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(10,0,0,0),N(12,0,1,0),N(3,0,0,1),N(12,0,0,0),N(10,0,0,0)],
+ d:"The British rave explosion took the Chicago sound into fields and warehouses: brighter, busier and more euphoric. Octave bounces with a top-octave minor 3rd at the end of the bar. Lots of Accent and reverb."},
+{g:"Western · UK acid house 1988–89",n:"UK · hip-house bounce",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:118,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(0,0,0,0),N(3,0,0,0),R(),N(5,0,1,0),N(3,0,0,0),N(0,0,0,0),N(7,1,0,0),R(),N(7,0,0,0),N(10,0,0,0),R(),N(12,0,1,0),N(10,0,0,0),N(7,0,0,0)],
+ d:"Hip-house mixed rapping with acid: a bouncy, swung minor riff with room between the notes. Add Swing and keep the filter fairly closed so it grooves under a vocal."},
+{g:"Western · UK acid house 1988–89",n:"UK · rave siren",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:126,len:16,ts:"4/4",
+ s:[N(0,1,0,1),N(0,0,0,1),N(3,0,1,1),N(0,0,0,1),N(7,0,0,1),N(3,0,0,1),N(0,0,0,1),N(10,0,0,0),N(0,1,0,1),N(0,0,0,1),N(5,0,1,1),N(3,0,0,1),N(0,0,0,1),N(10,0,0,0),N(7,0,1,0),N(10,0,0,0)],
+ d:"An acid line played an octave up so it screams above the mix like a siren. Resonance at maximum, Cutoff opening slowly over 16 bars is the classic build."},
+{g:"Western · UK acid house 1988–89",n:"UK · anthem two-bar",sys:'we',mk:'Chromatic',tn:0,to:1,tune:0,bpm:125,len:32,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(12,0,1,0),N(10,0,0,0),N(7,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(3,0,1,0),N(5,0,0,0),N(7,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(12,0,1,0),N(3,0,0,1),N(2,1,0,1),N(12,0,0,0),N(10,0,0,0),N(7,0,0,0),N(5,0,1,0),N(3,0,0,0),N(2,0,0,0),N(3,0,1,0)],
+ d:"A two-bar hands-in-the-air line that walks up to the high minor 3rd and tumbles back down the scale. The slides on the way down give the descent its rubbery feel."},
+{g:"Western · New beat 1987–89",n:"New beat · stern 108",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:108,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),R(),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),R(),N(7,0,0,0),N(0,1,0,0),R(),R(),N(0,0,0,0),N(3,0,1,0),N(0,0,0,0),R(),N(1,0,0,0)],
+ d:"Belgian new beat ran slow, around 105–115 BPM, and dark: EBM attitude with a squelching bassline. Few notes, a heavy downbeat, and a flat 2nd to finish the bar. Drive and long Decay."},
+{g:"Western · New beat 1987–89",n:"New beat · EBM march",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:112,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(0,0,0,0),N(0,0,0,0),N(10,1,0,0),N(0,0,0,0),N(0,0,0,0),N(0,0,0,0),N(7,1,0,0),N(0,0,0,0),N(3,0,1,0),N(0,0,0,0)],
+ d:"Body-music sixteenths marching in place, with the accent stepping down the minor scale once a beat. Square wave, Cutoff low, Accent high: it should sound like a machine."},
+{g:"Western · New beat 1987–89",n:"Hard beat · acid hammer",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:118,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Hard beat sped new beat up and leaned on industrial grit: hammering roots and a flat 2nd that slides back into the root. Distortion on, Env Mod high."},
+{g:"Western · Acid techno 1990s",n:"Detroit · hypnotic minor",sys:'we',mk:'Chromatic',tn:0,to:1,tune:0,bpm:128,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(12,0,1,0),N(10,0,0,0),N(7,0,0,0),N(3,0,0,0)],
+ d:"Detroit-style techno used the 303 for long, hypnotic loops rather than squelch: a root–fifth–seventh figure that barely changes, so small filter moves feel huge. Medium resonance, slow LFO on Cutoff."},
+{g:"Western · Acid techno 1990s",n:"Acid techno · semitone grind",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:138,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"The European acid-techno sound of the early 90s: fast, Phrygian, almost all root and flat 2nd, so the line grinds. Pair it with a hard 909 kick and lots of Drive."},
+{g:"Western · Acid techno 1990s",n:"Acid techno · squat party 145",sys:'we',mk:'Chromatic',tn:5,to:1,tune:0,bpm:145,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(0,0,0,0),N(10,0,0,0),N(12,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(3,0,0,0),N(5,0,0,0),N(7,0,1,0),N(0,0,0,0)],
+ d:"The free-party and squat sound of mid-90s London: 140–150 BPM, relentless and distorted, with accents landing in groups of three against the 4/4. Two of these layered an octave apart is typical."},
+{g:"Western · Acid techno 1990s",n:"Acid techno · 909 stomp",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(10,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(3,0,1,0),N(5,0,0,0),N(0,0,0,0)],
+ d:"Stomping rhythm for a 909 kick: the off-beat octave and a sliding flat 7th push the groove forward. Saw wave, Drive on, Cutoff riding up through the drop."},
+{g:"Western · Acid techno 1990s",n:"Minimal acid · one-note gate",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:128,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(0,0,0,0),N(0,0,0,0),R(),N(0,0,0,0),N(0,1,0,0),R(),N(0,0,0,0),R(),N(0,0,0,0),N(0,0,1,0),N(0,0,0,0),R(),N(0,1,0,0),N(0,0,0,0)],
+ d:"Minimal techno stripped acid down to rhythm: one note, gated by rests, with accents placed off the grid. All the colour comes from the filter and from the delay."},
+{g:"Western · Acid techno 1990s",n:"Minimal acid · tritone tension",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:130,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(6,0,0,0),N(0,0,0,0),N(0,0,0,0),N(6,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(6,0,0,0),N(0,0,0,0),N(0,0,0,0),N(6,0,0,0),N(0,0,0,0),N(7,0,1,0)],
+ d:"Root against the tritone (flat 5th) for a cold, unresolved sound, released into the 5th only on the very last step. Long Decay with slow cutoff sweeps."},
+{g:"Western · Acid techno 1990s",n:"Hard acid · double-303 call",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:142,len:32,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(3,1,0,0),N(1,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(7,0,0,0),N(6,0,0,0),N(5,1,0,0),N(3,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Acid-techno producers often ran two 303s at once, answering each other. This two-bar line plays both parts: a pounding octave figure, then a chromatic fall down to the root."},
+{g:"Western · Acid trance & Goa 1991–97",n:"Acid trance · rolling sixteenths",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"Early-90s acid trance put the accents off the beat so the line rolls instead of pumps. Root and octave with a flat 2nd slide. Slow Cutoff sweeps over long builds."},
+{g:"Western · Acid trance & Goa 1991–97",n:"Goa · Phrygian-dominant spiral",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:145,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,0,0),N(4,0,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,0,0),N(4,0,1,0),N(5,0,0,0),N(7,1,0,0),N(5,0,0,0),N(4,0,0,0),N(1,0,1,0),N(0,0,0,0),N(1,0,0,0),N(4,0,0,0),N(7,0,0,0)],
+ d:"Goa trance loved Eastern-sounding scales. The Phrygian dominant (flat 2nd, major 3rd) spirals up and down here, as on the beach parties of the mid-90s. Square wave, high resonance, plenty of delay."},
+{g:"Western · Acid trance & Goa 1991–97",n:"Goa · galloping bass",sys:'we',mk:'Chromatic',tn:6,to:1,tune:0,bpm:145,len:16,ts:"4/4",
+ s:[R(),N(0,0,0,0),N(0,0,0,0),N(0,0,0,0),R(),N(0,0,0,0),N(0,0,0,0),N(0,0,0,0),R(),N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),R(),N(0,0,0,0),N(0,0,0,0),N(12,0,1,0)],
+ d:"The rolling \"gallop\" bass of Goa and early psytrance: three notes after every kick, which leaves the downbeat to the drum. Short Decay, low resonance. It works best as a bass under another acid line."},
+{g:"Western · Acid trance & Goa 1991–97",n:"Acid trance · euphoric lift",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:138,len:32,ts:"4/4",
+ s:[N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0),N(3,0,1,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0),N(5,1,0,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0),N(7,0,1,0),N(12,0,0,0),N(5,0,0,0),N(3,0,0,0),N(8,1,0,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0),N(7,0,1,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0),N(5,1,0,0),N(12,0,0,0),N(3,0,0,0),N(12,0,0,0),N(2,0,1,0),N(12,0,0,0),N(0,0,0,0),N(12,0,0,0)],
+ d:"Two bars that pedal on the octave while the lower voice climbs and falls through the minor scale. This is the sort of line that ran under the strings in the euphoric trance of the mid-90s."},
+{g:"Western · Acid trance & Goa 1991–97",n:"Psy · chromatic darkside",sys:'we',mk:'Chromatic',tn:11,to:1,tune:0,bpm:148,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,1,0),N(2,0,0,0),N(1,0,0,0),N(0,0,0,0),N(13,0,0,0),N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,1,0),N(3,0,0,0),N(2,0,0,0),N(1,0,0,0),N(0,0,0,0)],
+ d:"Darker psychedelic trance wound tight chromatic steps around the root at high tempo, so it sounds like a machine twisting. Fast LFO on Cutoff and a short delay."},
+{g:"Western · Electro & braindance",n:"Electro acid · broken 808",sys:'we',mk:'Chromatic',tn:0,to:1,tune:0,bpm:128,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),R(),N(0,0,0,0),R(),N(12,0,1,0),N(0,0,0,0),R(),N(0,1,0,0),R(),N(10,0,0,0),R(),N(7,0,1,0),R(),N(3,0,0,0),R()],
+ d:"Electro producers used acid over broken 808 beats instead of a four-on-the-floor kick. Sparse, syncopated notes that fit around the snare."},
+{g:"Western · Electro & braindance",n:"Braindance · wonky triplets",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:132,len:12,ts:"6/8 (3+3)",
+ s:[N(0,1,0,0),N(7,0,0,0),N(12,0,1,0),N(10,0,0,0),N(3,0,0,0),N(0,0,0,0),N(0,1,0,0),N(1,0,0,0),N(12,0,1,0),N(6,0,0,0),N(5,0,0,0),N(3,0,0,0)],
+ d:"Experimental acid of the 90s loved odd timing and strange intervals. Triplet mode with tritones and flat 2nds makes the line wobble against a straight beat."},
+{g:"Western · Electro & braindance",n:"Braindance · fast skitter",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:160,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(7,0,0,0),N(0,0,0,0),N(6,0,1,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0)],
+ d:"High-tempo skittering acid with jumps between octave, tritone and flat 2nd. Very short Decay and Accent at maximum, so the line sounds like it is falling apart."},
+{g:"Western · Big beat 1996–99",n:"Big beat · breakbeat acid",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:128,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(12,0,1,0),N(0,0,0,0),N(7,1,0,0),N(0,0,0,0),N(10,0,0,0),N(0,0,0,0),N(12,0,1,0),N(3,0,0,1),N(12,0,0,0),N(10,0,0,0)],
+ d:"The late-90s big-beat crossover put screaming acid over funk breakbeats: simple, loud and catchy, built to sound good on radio. Distortion on, Cutoff wide open on the drop."},
+{g:"Western · Big beat 1996–99",n:"Big beat · stadium octaves",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:130,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,1),N(0,0,0,0),N(0,0,0,1),N(3,1,0,0),N(3,0,0,1),N(3,0,0,0),N(3,0,1,1),N(5,1,0,0),N(5,0,0,1),N(5,0,0,0),N(5,0,0,1),N(7,1,0,0),N(5,0,0,0),N(3,0,1,0),N(0,0,0,0)],
+ d:"Big octave hops up the minor scale, with an accent on every beat so the filter barks. Made for a big hook rather than a hypnotic loop."},
+{g:"Western · Acid revival 2010s–today",n:"Revival · lo-fi house acid",sys:'we',mk:'Chromatic',tn:5,to:1,tune:0,bpm:122,len:16,ts:"4/4",
+ s:[N(0,1,0,0),T(),N(12,0,1,0),N(10,0,0,0),N(0,0,0,0),T(),N(7,0,0,0),N(0,0,0,0),N(0,1,0,0),T(),N(12,0,1,0),N(10,0,0,0),N(3,0,0,0),N(5,0,1,0),N(7,0,0,0),T()],
+ d:"The 2010s revival brought acid back with a dusty, lo-fi feel: tied notes, gentle slides and swing. Pair it with Vintage tape and wow, and keep resonance moderate."},
+{g:"Western · Acid revival 2010s–today",n:"Revival · peak-time acid",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:132,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(10,0,0,0),N(7,0,1,0)],
+ d:"Modern peak-time techno uses acid as a driving lead: tight sixteenths, accents in groups and a short slide fill at the end of the bar. Clean, punchy and loud."},
+{g:"Western · Acid revival 2010s–today",n:"Revival · slow-burn deep acid",sys:'we',mk:'Chromatic',tn:0,to:1,tune:0,bpm:118,len:16,ts:"4/4",
+ s:[N(0,1,0,0),T(),T(),N(12,0,1,0),N(10,0,0,0),T(),N(7,0,0,0),T(),N(0,1,0,0),T(),N(3,0,1,0),N(5,0,0,0),N(7,0,0,0),T(),T(),N(0,0,0,0)],
+ d:"Deep, slow acid with long tied notes, so every filter sweep has time to bloom. Long Decay, low Env Mod and a lot of delay."},
+{g:"Western · Acid revival 2010s–today",n:"Revival · rave breaks acid",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(10,0,1,0),N(7,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(3,0,1,0),N(5,0,0,0),N(7,0,0,0)],
+ d:"Today's rave-breaks revival mixes 90s hardcore energy with acid: fast, bouncy and syncopated to sit over chopped breakbeats."},
+{g:"Western · Acid revival 2010s–today",n:"Today · hard techno acid",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:150,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(13,0,0,0),N(12,0,1,0),N(0,0,0,0)],
+ d:"Current hard techno pushes acid to 145–155 BPM with distortion: hammering roots with accents doubled up, and a semitone slide at the end of every half bar."},
+{g:"Western · Dark acid",n:"Dark · crawling b2",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:118,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(1,0,1,0),N(0,0,0,0),R(),N(0,0,0,0),R(),N(12,1,0,0),N(0,0,0,0),R(),N(1,0,1,0),N(0,0,0,0),R(),N(13,1,0,0),N(12,0,1,0),N(0,0,0,0)],
+ d:"Slow and sinister: the flat 2nd creeps back into the root, octave stabs cut through the gaps. Long Decay, Drive up, Cutoff low."},
+{g:"Western · Dark acid",n:"Dark · cellar pulse",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:122,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),R(),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),R(),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),R(),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(13,1,0,0),N(1,0,1,0)],
+ d:"A low, pulsing root with semitone slides falling in and out of it. It sits underground and slowly gets under your skin."},
+{g:"Western · Dark acid",n:"Dark · black octave",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:120,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),R(),N(12,0,1,0),N(0,0,0,0),R(),N(1,0,0,0),N(0,0,0,0),N(0,1,0,0),R(),R(),N(12,0,1,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Big empty space, then the line jumps an octave and slides back down through the flat 2nd. Heavy and menacing at a slow tempo."},
+{g:"Western · Dark acid",n:"Dark · tritone ritual",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:124,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(6,0,0,0),N(0,0,0,0),N(0,1,0,0),N(1,0,1,0),N(0,0,0,0),N(6,0,0,0),N(0,1,0,0),N(0,0,0,0),N(6,0,0,0),N(0,0,0,0),N(12,1,0,0),N(6,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Root against the tritone with flat 2nd slides: the most unsettling intervals in Western music, looping like a ritual chant."},
+{g:"Western · Dark acid",n:"Dark · slow grind",sys:'we',mk:'Chromatic',tn:11,to:1,tune:0,bpm:120,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Semitone grinding at a slow tempo, so every step drags. Push resonance high and Drive hard."},
+{g:"Western · Dark acid",n:"Dark · warehouse shadow",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:124,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(3,0,1,0),N(1,0,0,0),N(0,1,0,0),N(0,0,0,0),N(13,0,1,0),N(12,0,0,0)],
+ d:"Octave pops with semitone slides between them. The flat 2nd and minor 3rd keep it in the dark."},
+{g:"Western · Dark acid",n:"Dark · midnight two-bar",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:122,len:32,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),R(),N(1,0,1,0),N(0,0,0,0),N(3,0,0,0),N(1,0,0,0),N(0,0,0,0),N(12,0,1,0),N(0,1,0,0),R(),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(10,0,0,0),N(8,0,0,0),N(7,0,0,0),N(6,0,0,0),N(1,0,1,0)],
+ d:"Bar 1 is the dark creep; bar 2 tumbles chromatically all the way back down to the root. A full slow-acid story in 32 steps."},
+{g:"Western · Dark acid",n:"Dark · rubber b2",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:126,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,1,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(1,0,1,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(13,1,0,0),N(12,0,1,0),N(0,0,0,0)],
+ d:"The flat 2nd slides in and out like rubber. Turn Slide up to make it bend even more."},
+{g:"Western · Hypnotic trance acid",n:"Trance · rolling b9",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(0,0,1,0)],
+ d:"Off-beat accents keep it rolling. The flat 9th (an octave above the flat 2nd) twists the top. Slow Cutoff sweep over 16 bars."},
+{g:"Western · Hypnotic trance acid",n:"Trance · spiral loop",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:138,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(1,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(3,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(1,0,0,0),N(0,0,0,0),N(12,1,0,0),N(13,0,0,0),N(1,0,1,0)],
+ d:"A looping spiral that never resolves: the accent lands just after the kick, and the flat 2nd and minor 3rd swap every half bar."},
+{g:"Western · Hypnotic trance acid",n:"Trance · endless sixteenths",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"Unbroken sixteenths with accents shifting against the beat, so the loop feels endless. The longer it plays, the deeper you go."},
+{g:"Western · Hypnotic trance acid",n:"Trance · Phrygian-dominant roll",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:142,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(1,0,0,0),N(4,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(1,0,0,0),N(4,0,0,0),N(7,0,0,0),N(0,1,0,0),N(8,0,0,0),N(1,0,1,0)],
+ d:"Rolling Goa-style acid in the Phrygian dominant (flat 2nd, major 3rd). Eastern and psychedelic, with a hypnotic off-beat roll."},
+{g:"Western · Hypnotic trance acid",n:"Trance · tunnel",sys:'we',mk:'Chromatic',tn:11,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(13,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Almost all root with the accent glued to the off-beat. It sounds like driving through a tunnel. All the movement is in the filter."},
+{g:"Western · Hypnotic trance acid",n:"Trance · rising b2 roll",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(2,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(3,0,1,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0),N(1,0,1,0)],
+ d:"Rolling off-beat accents with the slide note climbing a semitone each beat. Tension that keeps rising."},
+{g:"Western · Hypnotic trance acid",n:"Trance · mantra",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:138,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(1,0,1,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0)],
+ d:"A repeating root–octave mantra with a semitone slide at the end of each half bar. Simple and hypnotic, built to run for minutes while you sweep the cutoff."},
+{g:"Western · Hypnotic trance acid",n:"Trance · two-bar wave",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:142,len:32,ts:"4/4",
+ s:[N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(3,0,1,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(5,0,0,0),N(7,1,0,0),N(8,0,0,0),N(7,0,0,0),N(1,0,1,0)],
+ d:"Two bars of rolling acid. The second bar lifts through the minor 3rd, 4th and flat 6th before sliding back down to the root."},
+{g:"Western · Hypnotic trance acid",n:"Trance · deep psy",sys:'we',mk:'Chromatic',tn:6,to:1,tune:0,bpm:145,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0),N(12,0,0,0)],
+ d:"Dark, fast psychedelic acid winding tightly round the root and the flat 2nd. Fast LFO on Cutoff and a short delay."},
+{g:"Western · Hard acid",n:"Hard · 909 stomp II",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(13,0,1,0),N(12,0,0,0),N(0,0,0,0)],
+ d:"Stomping hard-acid groove for a 909: off-beat octave and semitone slides. Saw wave, Drive on."},
+{g:"Western · Hard acid",n:"Hard · iron hammer",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:142,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"Hammering accented roots with the flat 2nd sliding back in. Distortion on, Env Mod high, Accent near maximum."},
+{g:"Western · Hard acid",n:"Hard · peak-time grind",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:134,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"Driving peak-time acid: tight sixteenths, accents in pairs, and a semitone slide to finish each half bar."},
+{g:"Western · Hard acid",n:"Hard · gutter 145",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:145,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Accents in groups of three against the beat, octave and semitone moves underneath. Gritty, fast and distorted."},
+{g:"Western · Hard acid",n:"Hard · chainsaw",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:148,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,0,0),N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(12,0,0,0),N(0,1,0,0),N(1,0,0,0),N(0,0,0,0),N(1,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Rapid root and flat-2nd alternation that buzzes like a chainsaw. Square wave, maximum Drive."},
+{g:"Western · Hard acid",n:"Hard · bunker 150",sys:'we',mk:'Chromatic',tn:11,to:1,tune:0,bpm:150,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,1,0,0),N(0,0,0,0),N(1,0,1,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Hard-techno tempo with doubled accents and a semitone twist on every half bar. Keep Decay short so it stays tight."},
+{g:"Western · Hard acid",n:"Hard · relentless",sys:'we',mk:'Chromatic',tn:9,to:1,tune:0,bpm:146,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(12,0,0,0),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"The same semitone-slide figure four times in a row, so it never lets go. Ride Cutoff and Reso for the changes."},
+{g:"Western · Hard acid",n:"Hard · industrial b2",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:138,len:16,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(1,0,0,0),N(12,0,0,0),N(0,1,0,0),N(0,0,0,0),N(1,0,0,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"Industrial and mechanical: root and flat 2nd hammered on a grid, with an octave stab at the end of each half bar."},
+{g:"Western · Hard acid",n:"Hard · two-bar riot",sys:'we',mk:'Chromatic',tn:2,to:1,tune:0,bpm:148,len:32,ts:"4/4",
+ s:[N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(0,0,0,0),N(0,1,0,0),N(0,0,0,0),N(12,0,0,0),N(1,0,1,0),N(0,1,0,0),N(0,0,0,0),N(13,0,0,0),N(12,0,0,0),N(10,1,0,0),N(8,0,0,0),N(6,0,0,0),N(1,0,1,0)],
+ d:"Bar 1 hammers; bar 2 breaks into a fast chromatic fall back to the root. Distortion and resonance both high."},
+{g:"Western · Hard acid",n:"Hard · acid siren 140",sys:'we',mk:'Chromatic',tn:7,to:1,tune:0,bpm:140,len:16,ts:"4/4",
+ s:[N(0,1,0,1),N(1,0,1,1),N(0,0,0,1),N(0,0,0,0),N(0,1,0,1),N(1,0,1,1),N(0,0,0,1),N(12,0,0,0),N(0,1,0,1),N(1,0,1,1),N(0,0,0,1),N(0,0,0,0),N(13,1,0,0),N(12,0,0,0),N(1,0,1,0),N(0,0,0,0)],
+ d:"High-octave siren grinding on the flat 2nd, falling into the low root at the end of each phrase. Resonance at maximum."},
+{g:"Western · Hard acid",n:"Hard · stomp and slide",sys:'we',mk:'Chromatic',tn:4,to:1,tune:0,bpm:142,len:16,ts:"4/4",
+ s:[N(0,1,0,0),R(),N(0,0,0,0),N(12,0,1,0),N(0,1,0,0),R(),N(0,0,0,0),N(1,0,1,0),N(0,1,0,0),R(),N(0,0,0,0),N(12,0,1,0),N(0,1,0,0),N(13,0,0,0),N(12,0,0,0),N(1,0,1,0)],
+ d:"Short rests leave space for the kick, then octave and semitone slides fill each gap. Heavy groove, very acid."}
 ];
 PRE.forEach(p=>{p.ts=ensureTs(p.ts||TSMAP[p.n]||'4/4')||'4/4';});
 const pad=s=>{s=s.map(x=>({...x}));while(s.length<64)s.push(R());return s.slice(0,64);};
@@ -4727,7 +5090,10 @@ let svT;const save=()=>{clearTimeout(svT);histTick();svT=setTimeout(()=>{try{loc
 const cur=()=>S.pats[S.cur];
 const lcd=(a,b)=>{const x=document.getElementById('lcd1'),y=document.getElementById('lcd2');if(x)x.textContent=String(a).toUpperCase();if(y)y.textContent=String(b).toUpperCase();};
 function cents(){if(S.sys==='cu'){let a=(S.custom.match(/-?\d+(\.\d+)?/g)||[]).map(Number).filter(x=>x>=0&&x<1200);a=[...new Set([0,...a])].sort((x,y)=>x-y);return a.length?a:[0];}
- const sy=SYS[S.sys],st=sy.s[S.mk]||Object.values(sy.s)[0];const c=[0];let t=0;for(let i=0;i<st.length-1;i++){t+=st[i];c.push(Math.round(t*sy.u*100)/100);}return c;}
+ const sy=SYS[S.sys],st=sy.s[S.mk]||Object.values(sy.s)[0];const c=[0];let t=0;for(let i=0;i<st.length-1;i++){t+=st[i];c.push(Math.round(t*sy.u*100)/100);}
+ /* microtone depth: each note's distance from the nearest Western semitone ×0 (Western) / ×1 (theory) / ×2 (as played) / ×3, never more than a quarter tone */
+ if(S.sys==='tr'||S.sys==='ar'){const m=S.mtd==null?2:+S.mtd;if(m!==1)return c.map((x,i)=>{if(!i)return 0;const n=Math.round(x/100)*100;return Math.round((n+Math.max(-50,Math.min(50,(x-n)*m)))*100)/100;});}
+ return c;}
 const tonic=()=>12*(+S.to+1)+(+S.tn)+Math.max(-12,Math.min(24,Math.round(+S.rx||0)));   // + main-screen root dial (semitones; ±1 octave like the 303's transpose down/up)
 const st=()=>JSON.parse(JSON.stringify({params:S.p,pat:cur().s,len:cur().len,g:grp(cur()),scale:cents(),tonic:tonic(),lfo:window.__lfoCfg?window.__lfoCfg():null}));
 /* audio */
@@ -4800,20 +5166,21 @@ const PW_SVG_P='<svg viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7.1 6.6a
  $$('#mpg [data-msc]').forEach(b=>b.onclick=()=>{const k=b.dataset.msc,v=(+S.p[k]||0)>.5?0:1;S.p[k]=v;send({t:'p',k,v});save();window.__mpSync();lcd('Sidechain pump',v?'On':'Off');});
  const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];let mpLast=-1;
  let mpPg=0;const mpL=()=>{try{return cents().length}catch(_){return 7}};
- const mpName=x=>{const L=mpL();return (x.d%L+1)+(x.d>=L?'′':'');};
+ const mpName=x=>{const L=mpL();const i=x.d%L,lab=(S.sys==='we'&&L===12)?NOTES[((S.tn|0)+i)%12]:(i+1);return lab+(x.d>=L?'′':'');};
+ const mpFr=d=>{const cs=cents(),L=cs.length,o=Math.floor(d/L);return Math.max(0,Math.min(1,(cs[d-o*L]+1200*o)/2400));};
  const mpPrev=(p,si)=>{for(let j=si-1;j>=0;j--){const y=p.s[j];if(y&&y.m==='n')return y;if(y&&y.m==='r')return null;}return null;};
  window.__mpSeq=()=>{const el=$('#mpbl');if(!el)return;let p;try{p=cur()}catch(_){return}if(!p)return;const n=p.len||16,pages=Math.ceil(n/16),mx=2*mpL();if(mpPg>=pages)mpPg=0;const b0=mpPg*16;
   if(el.childElementCount!==16)el.innerHTML=Array.from({length:16},(_,i)=>`<div class="blc" data-k="${i}"><div class="blbar" ><i></i><u></u></div><div class="blt"><button type="button" class="bla" title="Accent">ACC</button><button type="button" class="bls" title="Slide">SLD</button></div><button type="button" class="blo" title="Octave"></button><button type="button" class="blg" title="Note · tie · rest"></button></div>`).join('');
   [...el.children].forEach((c,i)=>{const si=b0+i,on=si<n,x=p.s[si]||{m:'r',d:0,o:0};c.dataset.s=si;c.classList.toggle('off',!on);
    const hold=x.m==='t'?mpPrev(p,si):null,v=x.m==='n'?x:hold;c.classList.toggle('rest',on&&x.m==='r');c.classList.toggle('hold',on&&x.m==='t');c.classList.toggle('acc',on&&x.m==='n'&&!!x.a);c.classList.toggle('sld',on&&x.m==='n'&&!!x.s);
-   const h=v?Math.round(24+76*v.d/Math.max(1,mx)):0;const bar=c.firstChild;bar.firstChild.style.height=h+'%';bar.lastChild.textContent=on&&x.m==='n'?mpName(x):'';
+   const h=v?Math.round(24+76*mpFr(v.d)):0;   /* bar height follows the real pitch, like frets: wide steps jump further */const bar=c.firstChild;bar.firstChild.style.height=h+'%';bar.lastChild.textContent=on&&x.m==='n'?mpName(x):'';
    const t=c.children[1];t.children[0].classList.toggle('on',on&&x.m==='n'&&!!x.a);t.children[1].classList.toggle('on',on&&x.m==='n'&&!!x.s);
    c.children[2].textContent=on?((x.o>0?'+':'')+(x.o||0)):'';c.children[2].classList.toggle('on',on&&!!x.o);c.children[3].textContent=on?si+1:'';});
   const pg=$('#mppg');if(pg){const h=pages>1?Array.from({length:pages},(_,q)=>`<button type="button" data-pg="${q}"${q===mpPg?' class="on"':''}>${q*16+1}–${Math.min(n,q*16+16)}</button>`).join(''):'';if(pg._h!==h){pg.innerHTML=h;pg._h=h;}}};
  const mpCommit=()=>{try{renderGrid()}catch(_){}try{pushPat()}catch(_){}try{save()}catch(_){}window.__mpSeq();};
  const mpHear=x=>{try{if(x&&x.m==='n')audition(x.d,x.o)}catch(_){}};
  {const el=$('#mpbl');let drag=null;
-  const val=(bar,y)=>{const r=bar.getBoundingClientRect(),f=1-(y-r.top)/r.height;return Math.max(0,Math.min(2*mpL(),Math.round((f*100-24)/76*2*mpL())));};
+  const val=(bar,y)=>{const r=bar.getBoundingClientRect(),f=Math.max(0,Math.min(1,((1-(y-r.top)/r.height)*100-24)/76));let best=0,bd=9;for(let d=0;d<=2*mpL();d++){const q=Math.abs(mpFr(d)-f);if(q<bd){bd=q;best=d;}}return best;};
   el.addEventListener('pointerdown',e=>{const bar=e.target.closest('.blbar'),c=e.target.closest('.blc');if(!bar||!c||c.classList.contains('off'))return;e.preventDefault();const x=cur().s[+c.dataset.s];if(!x)return;
    drag={bar,x,last:-1};bar.setPointerCapture(e.pointerId);const d=val(bar,e.clientY);x.m='n';x.d=d;drag.last=d;window.__mpSeq();mpHear(x);});
   el.addEventListener('pointermove',e=>{if(!drag)return;const d=val(drag.bar,e.clientY);if(d!==drag.last){drag.x.d=d;drag.last=d;window.__mpSeq();mpHear(drag.x);}});
@@ -5062,7 +5429,7 @@ function renderPages(){const p=cur(),n=Math.ceil(p.len/16);if(page>=n)page=n-1;i
 function renderGrid(){const c=cents(),L=c.length,maxD=2*L,p=cur(),gi=(GUC[S.sys]||{})[S.mk]??-1;let h='';renderPages();const s0=page*16;
  const cols=Array.from({length:16},(_,k)=>s0+k),sc=cols.map((s,k)=>stepCls(p,s,k===0));
  for(let d=maxD;d>=0;d--){const o=Math.floor(d/L),i=d-o*L;
-  h+=`<div class="rl rd${i===0?' tonic':''}${i===gi?' guc':''}"${i===gi?' title="güçlü / ghammaz (dominant)"':''}>${i+1}${i===gi?'<b>◆</b>':''}${o?'<small>'+'′'.repeat(o)+'</small>':''}<em>${Math.round(c[i]+1200*o)}¢</em></div>`;
+  h+=`<div class="rl rd${i===0?' tonic':''}${i===gi?' guc':''}"${i===gi?' title="güçlü / ghammaz (dominant)"':''}>${(S.sys==='we'&&L===12)?NOTES[((S.tn|0)+i)%12]:i+1}${i===gi?'<b>◆</b>':''}${o?'<small>'+'′'.repeat(o)+'</small>':''}<em>${Math.round(c[i]+1200*o)}¢</em></div>`;
   cols.forEach((s,k)=>{const x=p.s[s];let cl='c'+sc[k];if(s>=p.len)cl+=' x';if(i===0)cl+=' tr';else if(i===gi)cl+=' gc';let t='';
    if(x.m==='n'&&x.d===d){cl+=' on';if(x.a)cl+=' ac';if(x.s)cl+=' sl';if(x.o)t=x.o>1?'⇈':x.o>0?'↑':x.o<-1?'⇊':'↓';}else if(x.m==='t'&&effDeg(p,s)===d)cl+=' tie';
    h+=`<div class="${cl}" data-s="${s}" data-d="${d}">${t}</div>`;});}
@@ -5071,10 +5438,21 @@ function renderGrid(){const c=cents(),L=c.length,maxD=2*L,p=cur(),gi=(GUC[S.sys]
    if(r==='o'){t=x.o>0?'+'+x.o:x.o<0?'−'+(-x.o):'·';if(x.o)cl+=' y';}else if(r==='a'){if(x.a)cl+=' ya';t=x.a?'ACC':'·';}else if(r==='s'){if(x.s)cl+=' y';t=x.s?'SLD':'·';}else{if(x.m==='t')cl+=' y';t=x.m==='t'?'TIE':'·';}
    if(s>=p.len)cl+=' x';h+=`<div class="${cl}" data-s="${s}" data-r="${r}">${t}</div>`;});}
  h+='<div class="rl"></div>';cols.forEach((s,k)=>{h+=`<div class="c num${sc[k]}" data-s="${s}">${s+1}</div>`;});
- $('#grid').innerHTML=h;window.__duneL&&window.__duneL();}
+ $('#grid').innerHTML=h;
+ /* rows sized like bağlama frets: each pitch row is as tall as the interval it covers, so wide steps look wide and narrow steps narrow (12-TET stays even) */
+ {const ce=[];for(let d=maxD;d>=0;d--){const o=Math.floor(d/L),i=d-o*L;ce.push(c[i]+1200*o);}
+  const n=ce.length,w=ce.map((v,k)=>{const up=k>0?ce[k-1]-v:null,dn=k<n-1?v-ce[k+1]:null;return up==null?dn:up;});   /* each row spans the step up to the next degree, like the gap between two frets */
+  const mean=w.reduce((a,b)=>a+b,0)/n;let f=w.map(x=>Math.max(.72,x/mean));const m2=f.reduce((a,b)=>a+b,0)/n;f=f.map(x=>x/m2);
+  {const m=document.getElementById('main');if(m)m.classList.toggle('mdfret',Math.min(...f)<.8);}
+  $('#grid').style.gridTemplateRows=f.map(x=>`minmax(0,${x.toFixed(3)}fr)`).join(' ')+(document.documentElement.classList.contains('perf')?' repeat(4,28px) 24px':' repeat(4,34px) 30px');}
+ window.__duneL&&window.__duneL();}
 let prev=null;
 function audition(d,o){if(!ac||playing)return;send({t:'on',d:d+o*cents().length,a:0});clearTimeout(prev);prev=setTimeout(()=>send({t:'off',d:d+o*cents().length}),180);}
-let gp=null;const gAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('#grid [data-s]'):null;};
+let gp=null;
+/* fretted rows: a thin row still gets a fair share of the click area (whichever row's centre is nearest wins), so narrow steps stay easy to hit */
+const gMag=(el,y)=>{if(!el||el.dataset.d==null||!document.getElementById('main').classList.contains('mdfret'))return el;const s=el.dataset.s;let best=el,bd=1e9;
+ for(const c of document.querySelectorAll('#grid .c[data-d][data-s="'+s+'"]')){const r=c.getBoundingClientRect(),d=Math.abs(y-(r.top+r.height/2));if(d<bd){bd=d;best=c;}}return best;};
+const gAt=(x,y)=>{const e=document.elementFromPoint(x,y);let c=e&&e.closest?e.closest('#grid [data-s]'):null;if(!c&&e&&e.closest&&e.closest('#grid')){/* in the gap between two rows */for(const dy of [2,-2,4,-4]){const e2=document.elementFromPoint(x,y+dy);c=e2&&e2.closest?e2.closest('#grid [data-s]'):null;if(c)break;}}return gMag(c,y);};
 function gApply(el){if(!gp||!el||el.classList.contains('num'))return;const s=+el.dataset.s,x=cur().s[s];let ch=false;
  if(gp.k==='n'){if(el.dataset.d==null)return;const d=+el.dataset.d;
   if(gp.erase){if(x.m==='n'&&(s!==gp.s0||x.d===d)){x.m='r';ch=true;}}
@@ -5082,13 +5460,15 @@ function gApply(el){if(!gp||!el||el.classList.contains('num'))return;const s=+el
  else{const v=gp.v;if(gp.k==='a'){if(!!x.a!==v){x.a=v?1:0;ch=true;}}else if(gp.k==='s'){if(!!x.s!==v){x.s=v?1:0;ch=true;}}
   else{const t=x.m==='t';if(t!==v){x.m=v?'t':'r';ch=true;}}}
  if(ch){renderGrid();pushPat();}}
-$('#grid').addEventListener('pointerdown',e=>{if(e.button!==0)return;const el=e.target.closest('[data-s]');if(!el||el.classList.contains('num'))return;e.preventDefault();
+$('#grid').addEventListener('pointerdown',e=>{if(e.button!==0)return;const el=gMag(e.target.closest('[data-s]'),e.clientY);if(!el||el.classList.contains('num'))return;e.preventDefault();
  const s=+el.dataset.s,x=cur().s[s];
  if(el.dataset.d!=null){const d=+el.dataset.d;gp={k:'n',erase:x.m==='n'&&x.d===d,s0:s,id:e.pointerId};}
  else{const r=el.dataset.r;if(r==='o'){x.o=x.o>=2?-2:x.o+1;renderGrid();pushPat();save();return;}
   gp={k:r,v:!(r==='a'?!!x.a:r==='s'?!!x.s:x.m==='t'),id:e.pointerId};}
  gApply(el);try{$('#grid').setPointerCapture(e.pointerId)}catch(_){}document.body.classList.add('gpaint');});
-$('#grid').addEventListener('pointermove',e=>{if(gp&&e.pointerId===gp.id)gApply(gAt(e.clientX,e.clientY));});
+$('#grid').addEventListener('pointermove',e=>{if(gp&&e.pointerId===gp.id)gApply(gAt(e.clientX,e.clientY));
+ if(document.getElementById('main').classList.contains('mdfret')){const t=gAt(e.clientX,e.clientY);const old=document.querySelector('#grid .mhv');if(old&&old!==t)old.classList.remove('mhv');if(t&&t.dataset.d!=null)t.classList.add('mhv');}});
+$('#grid').addEventListener('pointerleave',()=>{const o=document.querySelector('#grid .mhv');if(o)o.classList.remove('mhv');});
 const gEnd=e=>{if(!gp||(e&&e.pointerId!==gp.id))return;gp=null;document.body.classList.remove('gpaint');save();};
 $('#grid').addEventListener('pointerup',gEnd);$('#grid').addEventListener('pointercancel',gEnd);$('#grid').addEventListener('lostpointercapture',gEnd);
 $('#grid').addEventListener('contextmenu',e=>{const el=e.target.closest('[data-r="o"]');if(!el)return;e.preventDefault();const x=cur().s[+el.dataset.s];x.o=x.o<=-2?2:x.o-1;renderGrid();pushPat();save();lcd('Step '+(+el.dataset.s+1),'octave '+(x.o>0?'+':'')+x.o);});
@@ -5126,19 +5506,27 @@ tnSel.innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
 function renderTuning(){sysSel.value=S.sys;const sy=SYS[S.sys];mkSel.innerHTML=Object.keys(sy.s).map(k=>`<option>${k}</option>`).join('');if(!(S.mk in sy.s))S.mk=Object.keys(sy.s)[0];mkSel.value=S.mk;
  tnSel.value=S.tn;toSel.value=S.to;const c=cents();cIn.value=c.map(x=>+x.toFixed(1)).join(' ');
  const st=sy.s[S.mk];$('#steps').textContent=st?`Steps: ${st.join(' · ')} ${sy.unit}  (${st.reduce((a,b)=>a+b,0)} per octave)`:`${c.length} degrees per octave`;renderKeys();}
-function retune(){lcd(S.mk,`karar ${NOTES[S.tn]}${S.to}`);const L=cents().length;S.pats.forEach(p=>p.s.forEach(x=>{if(x.d>2*L)x.d=2*L;}));renderTuning();renderGrid();pushScale();pushPat();save();}
-sysSel.onchange=()=>{S.sys=sysSel.value;S.mk=Object.keys(SYS[S.sys].s)[0];if(S.sys==='cu')S.custom=cIn.value;retune();};
+function retune(){try{window.__mtdSync&&window.__mtdSync()}catch(_){}lcd(S.mk,`karar ${NOTES[S.tn]}${S.to}`);const L=cents().length;S.pats.forEach(p=>p.s.forEach(x=>{if(x.d>2*L)x.d=2*L;}));renderTuning();renderGrid();pushScale();pushPat();save();}
+sysSel.onchange=()=>{if(sysSel.value==='cu'){S.sys='cu';S.mk='Custom';S.custom=cIn.value;retune();return;}mkSwitch(sysSel.value,Object.keys(SYS[sysSel.value].s)[0]);};
 mkSel.onchange=()=>{S.mk=mkSel.value;retune();mkSync();};
 /* the same makam / maqam choice, mirrored into the sequencer and the Performance bass line */
-function mkSync(){const h=mkSel.innerHTML;$$('[data-mksync]').forEach(sel=>{if(sel._h!==h){sel.innerHTML=h;sel._h=h;}sel.value=mkSel.value;sel.disabled=S.sys==='cu';sel.title=S.sys==='cu'?'Custom tuning: no makam to choose':'Makam / maqam';});}
+function mkSync(){const SL={tr:'Turkish makam · 53-TET',ar:'Arabic maqam · 24-TET',we:'Western · 12-TET'};
+ const h=Object.keys(SL).map(k=>`<optgroup label="${SL[k]}">`+Object.keys(SYS[k].s).map(m=>`<option value="${k}|${m}">${m}</option>`).join('')+'</optgroup>').join('')+(S.sys==='cu'?'<optgroup label="Custom"><option value="cu|Custom">Custom cents</option></optgroup>':'');
+ $$('[data-mksync]').forEach(sel=>{if(sel._h!==h){sel.innerHTML=h;sel._h=h;}sel.value=S.sys+'|'+S.mk;sel.disabled=false;sel.title='Makam / maqam / scale';});}
 new MutationObserver(()=>mkSync()).observe(mkSel,{childList:true});
-$$('[data-mksync]').forEach(sel=>{sel.addEventListener('pointerdown',mkSync);sel.addEventListener('focus',mkSync);sel.onchange=()=>{if(!(sel.value in SYS[S.sys].s))return;mkSel.value=sel.value;S.mk=sel.value;retune();mkSync();try{lcd('Makam / maqam',sel.value)}catch(_){}try{window.__mpSeq&&window.__mpSeq()}catch(_){}};});
+/* switching between systems with a different number of notes (7 ↔ 12) moves every note to the nearest pitch, so the line keeps its shape */
+function mkSwitch(sys,mk){if(!SYS[sys]||!(mk in SYS[sys].s))return;const c0=cents(),L0=c0.length;S.sys=sys;S.mk=mk;const c1=cents(),L1=c1.length;
+ if(L0!==L1&&L1>0){const near=x=>{const o=Math.floor(x.d/L0),c=c0[x.d-o*L0]+1200*o;const isR=v=>Math.abs(((v%1200)+1200)%1200)<1||Math.abs(((v%1200)+1200)%1200-1200)<1,keepOffRoot=!isR(c);let best=0,bd=1e9;for(let d=0;d<=2*L1;d++){const oo=Math.floor(d/L1),cc=c1[d-oo*L1]+1200*oo;if(keepOffRoot&&isR(cc))continue;const dd=Math.abs(cc-c);if(dd<bd-1e-6){bd=dd;best=d;}}return best;};
+  S.pats.forEach(p=>p.s.forEach(x=>{if(x.m==='n'&&typeof x.d==='number')x.d=near(x);}));}
+ sysSel.value=S.sys;retune();mkSync();try{lcd(SYS[sys].n.split(' · ')[0],mk)}catch(_){}try{window.__mpSeq&&window.__mpSeq()}catch(_){}}
+$$('[data-mksync]').forEach(sel=>{sel.addEventListener('pointerdown',mkSync);sel.addEventListener('focus',mkSync);sel.onchange=()=>{const [sy,mk]=String(sel.value).split('|');if(sy==='cu')return;mkSwitch(sy,mk);};});
 mkSync();
+{const ms=$('#mtd');const syncM=()=>{ms.value=String(S.mtd==null?2:S.mtd);const off=!(S.sys==='tr'||S.sys==='ar');ms.disabled=off;ms.title=off?'Microtones: only for Turkish and Arabic scales':'How far the microtonal notes sit from Western notes';};ms.onchange=()=>{S.mtd=+ms.value;retune();try{lcd('Microtones',ms.options[ms.selectedIndex].textContent)}catch(_){}};new MutationObserver(syncM).observe(mkSel,{childList:true,attributes:true});window.__mtdSync=syncM;syncM();}
 tnSel.onchange=()=>{S.tn=+tnSel.value;retune();};toSel.onchange=()=>{S.to=+toSel.value;retune();};
 cIn.onchange=()=>{S.sys='cu';S.mk='Custom';S.custom=cIn.value;retune();};
 /* live play */
 let kbo=0;const KEYS="asdfghjkl;'";const down=new Map();
-function renderKeys(){const L=cents().length;let h='';for(let d=0;d<=2*L;d++){const i=d%L;h+=`<button data-k="${d}" class="${i===0?'t0':''}">${i+1}${d>=L?'′':''}</button>`;}$('#keys').innerHTML=h;$('#kbo').textContent=`keyboard octave ${kbo>=0?'+':''}${kbo}`;}
+function renderKeys(){const L=cents().length;let h='';for(let d=0;d<=2*L;d++){const i=d%L;h+=`<button data-k="${d}" class="${i===0?'t0':''}">${(S.sys==='we'&&L===12)?NOTES[((S.tn|0)+i)%12]:i+1}${d>=L?'′':''}</button>`;}$('#keys').innerHTML=h;$('#kbo').textContent=`keyboard octave ${kbo>=0?'+':''}${kbo}`;}
 async function on(d,a){await audio();send({t:'on',d,a:a?1:0});}
 const off=d=>send({t:'off',d});
 $('#keys').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;b.setPointerCapture(e.pointerId);b.classList.add('dn');on(+b.dataset.k,e.shiftKey);});
@@ -5181,8 +5569,8 @@ sndSel.onchange=()=>{if(sndSel.value==='')return;applySnd(+sndSel.value);};
 const sndStep=dir=>{const vs=[...sndSel.options].map(o=>o.value).filter(v=>v!==''),n=vs.length;let p=vs.indexOf(sndSel.value);p=p<0?(dir>0?0:n-1):(p+dir+n)%n;sndSel.value=vs[p];sndSel.dispatchEvent(new Event('change'));};
 $('#sndP').onclick=()=>sndStep(-1);$('#sndN').onclick=()=>sndStep(1);syncSnd();
 /* odd meters are named next to the pattern: '· 9/8 aksak (2+2+2+3)'; names that already state their meter are left alone */const PLAB=p=>{const t=p.ts||TSMAP[p.n]||'4/4';if(t==='4/4')return p.n;const m=t.match(/^(\d+)\/(\d+)\s*(\(.*\))?/);if(!m)return p.n;if(new RegExp('(^|\\D)'+m[1]+'/').test(p.n))return p.n;const ak=[5,7,9,10,11,13].includes(+m[1]);return p.n+' · '+m[1]+'/'+m[2]+(ak?' aksak':'')+(m[3]?' '+m[3]:'');};window.__favAlias={};PRE.forEach(p=>{const l=PLAB(p);if(l!==p.n)window.__favAlias[p.n]=l;});
-{const SG=['Oriental frenzy','Ghettotech frenzy','Oriental acid','Desert rave','Rave cult','Turkish dark acid','Arabic dark acid','Turkish club acid','Arabic club acid','Turkish makam','Turkish usul (rhythm)','Arabic maqam','Arabic iqa‘ (rhythm)'];/* the pattern menu is grouped by maqam (Turkish 53-TET and Arabic 24-TET kept apart); inside each maqam the style order above decides */const MO=['tr|Hicaz','tr|Hicazkâr','tr|Zirgüleli Hicaz','tr|Uzzal','tr|Uşşak','tr|Hüseyni','tr|Kürdî','tr|Saba','tr|Segâh','tr|Hüzzam','tr|Karcığar','tr|Nihâvend','tr|Rast','tr|Suzinak','tr|Nikriz','tr|Mahur','ar|Hijaz','ar|Hijazkar','ar|Bayati','ar|Husseini','ar|Kurd','ar|Saba','ar|Saba Zamzam','ar|Sikah','ar|Huzam','ar|Nahawand','ar|Rast','ar|Suznak','ar|Nikriz','ar|Nawa Athar','ar|Jiharkah','ar|Ajam'];const SYSL={tr:'Turkish',ar:'Arabic',we:'Western',cu:'Custom'},K=p=>p.sys+'|'+p.mk,keys=[...new Set(PRE.map(K))].sort((a,b)=>{const x=MO.indexOf(a),y=MO.indexOf(b);return (x<0?999:x)-(y<0?999:y)||a.localeCompare(b);});const gi=p=>{const k=SG.indexOf(p.g);return k<0?99:k;};preSel.innerHTML='<option value="">Choose a pattern…</option>'+keys.map(k=>{const [sy,mk]=k.split('|');const L=PRE.map((p,i)=>[p,i]).filter(([p])=>K(p)===k).sort((a,b)=>gi(a[0])-gi(b[0])||a[1]-b[1]);return `<optgroup label="${mk} · ${SYSL[sy]||sy} (${L.length})">`+L.map(([p,i])=>`<option value="${i}">${PLAB(p)}</option>`).join('')+'</optgroup>';}).join('');}
-const showDesc=p=>{pdesc.innerHTML='';const m=document.createElement('span');m.className='pmeta';m.textContent=p?`${p.g} · ${p.mk} · karar ${NOTES[p.tn]}${p.tune?` (${Math.round(p.tune*100)}¢)`:''} · ${p.bpm} BPM · ${p.len} steps`:'';const t=document.createElement('span');t.textContent=p?p.d:'Each pattern follows its makam’s seyir (melodic path): it rests on the karar, leans on the güçlü (dominant) and resolves with the makam’s own cadence. Load one, then change it: the grid only offers notes inside the scale, so every edit stays in the makam.';pdesc.append(m,t);};
+{const SG=['Oriental frenzy','Ghettotech frenzy','Oriental acid','Desert rave','Rave cult','Turkish dark acid','Arabic dark acid','Turkish club acid','Arabic club acid','Turkish makam','Turkish usul (rhythm)','Arabic maqam','Arabic iqa‘ (rhythm)'];/* the pattern menu is grouped by maqam (Turkish 53-TET and Arabic 24-TET kept apart); inside each maqam the style order above decides */const MO=['tr|Hicaz','tr|Hicazkâr','tr|Zirgüleli Hicaz','tr|Uzzal','tr|Uşşak','tr|Hüseyni','tr|Kürdî','tr|Saba','tr|Segâh','tr|Hüzzam','tr|Karcığar','tr|Nihâvend','tr|Rast','tr|Suzinak','tr|Nikriz','tr|Mahur','ar|Hijaz','ar|Hijazkar','ar|Bayati','ar|Husseini','ar|Kurd','ar|Saba','ar|Saba Zamzam','ar|Sikah','ar|Huzam','ar|Nahawand','ar|Rast','ar|Suznak','ar|Nikriz','ar|Nawa Athar','ar|Jiharkah','ar|Ajam'];const SYSL={tr:'Turkish',ar:'Arabic',we:'Western',cu:'Custom'},K=p=>p.g==='Authors'?'au|Authors':p.sys==='we'?'we|'+p.g:p.sys+'|'+p.mk,KF=[...new Set(PRE.map(K))],keys=KF.slice().sort((a,b)=>{if(a==='au|Authors')return -1;if(b==='au|Authors')return 1;const x=MO.indexOf(a),y=MO.indexOf(b),wa=a.startsWith('we|'),wb=b.startsWith('we|');if(wa||wb)return wa&&wb?KF.indexOf(a)-KF.indexOf(b):wa?1:-1;return (x<0?999:x)-(y<0?999:y)||a.localeCompare(b);});const gi=p=>{const k=SG.indexOf(p.g);return k<0?99:k;};preSel.innerHTML='<option value="">Choose a pattern…</option>'+keys.map(k=>{const [sy,mk]=k.split('|');const L=PRE.map((p,i)=>[p,i]).filter(([p])=>K(p)===k).sort((a,b)=>gi(a[0])-gi(b[0])||a[1]-b[1]);return `<optgroup label="${sy==='au'?'Authors':sy==='we'?mk:`${mk} · ${SYSL[sy]||sy}`} (${L.length})">`+L.map(([p,i])=>`<option value="${i}">${PLAB(p)}</option>`).join('')+'</optgroup>';}).join('');}
+const showDesc=p=>{pdesc.innerHTML='';const m=document.createElement('span');m.className='pmeta';m.textContent=p&&p.sys==='we'?`${p.g.replace(/^Western · /,'')} · key ${NOTES[p.tn]} · ${p.bpm} BPM · ${p.len} steps`:p?`${p.g} · ${p.mk} · karar ${NOTES[p.tn]}${p.tune?` (${Math.round(p.tune*100)}¢)`:''} · ${p.bpm} BPM · ${p.len} steps`:'';const t=document.createElement('span');t.textContent=p?p.d:'Each pattern follows its makam’s seyir (melodic path): it rests on the karar, leans on the güçlü (dominant) and resolves with the makam’s own cadence. Load one, then change it: the grid only offers notes inside the scale, so every edit stays in the makam.';pdesc.append(m,t);};
 preSel.onchange=()=>{if(preSel.value==='')return showDesc(null);const pi=+preSel.value,p=PRE[pi];
  S.sys=p.sys;S.mk=p.mk;S.tn=p.tn;S.to=p.to;S.rx=0;setTimeout(()=>{try{window.__rootKeep&&window.__rootKeep()}catch(_){}},0);S.pats[S.cur]={len:p.len,ts:p.ts,s:pad(p.s),oct:0,pre:pi};page=0;renderTs();
  setP('tune',p.tune);if(!S.bpmLock){setP('swing',0);S.p.bpm=p.bpm;bpm.value=p.bpm;send({t:'p',k:'bpm',v:p.bpm});}lenSel.value=p.len;retune();showDesc(p);lcd(p.mk,S.bpmLock?`tempo locked ${S.p.bpm}`:(p.n.split(' — ')[1]||`${p.bpm} BPM`));};
@@ -5240,6 +5628,66 @@ $('#preP').onclick=()=>preStep(-1);$('#preN').onclick=()=>preStep(1);
  document.addEventListener('change',e=>{const sel=e.target;if(!sel||!sel.__ukind||!/^u:/.test(sel.value))return;e.stopImmediatePropagation();uapply(sel.__ukind,sel.value.slice(2));try{sel.__cb&&(sel.__cb.firstChild.textContent=sel.options[sel.selectedIndex].textContent)}catch(_){}},true);
  const rerender=k=>(SELS[k]||[]).forEach(x=>x.__render());
  const markLoaded=(k,id)=>{const v='u:'+id;if(k==='pat'){cur().upre=v;delete cur().pre;}if(k==='snd')S.snd=v;(SELS[k]||[]).forEach(x=>{x.__render();x.value=v;x.__render();});};
+ /* ===== share / import pattern codes (MD1.<base64url JSON>.<checksum>) ===== */
+ {const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(36).padStart(7,'0');};
+  const b64=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const unb64=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+  const clean=(t,n)=>String(t||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);
+  const pack=st=>st.map(x=>x.m==='r'?'-':x.m==='t'?'~':(x.d|0)+(x.a?'A':'')+(x.s?'S':'')+(x.o>0?'+'.repeat(x.o):x.o<0?'_'.repeat(-x.o):'')).join(' ');
+  const unpack=t=>String(t).trim().split(/\s+/).map(k=>{if(k==='-')return{m:'r',d:0,a:0,s:0,o:0};if(k==='~')return{m:'t',d:0,a:0,s:0,o:0};const m=k.match(/^(\d+)(A?)(S?)(\+{0,2}|_{0,2})$/);if(!m)throw 'A step in the code is not valid.';return{m:'n',d:+m[1],a:m[2]?1:0,s:m[3]?1:0,o:m[4]?(m[4][0]==='+'?m[4].length:-m[4].length):0};});
+  const encode=(n,a)=>{const d=capture('pat');d.pat.s=pack((d.pat.s||[]).slice(0,d.pat.len||16));const o={v:1,n,a,mtd:S.mtd==null?2:+S.mtd,d};const j=JSON.stringify(o);return 'MD1.'+b64(j)+'.'+fnv(j);};
+  const decode=code=>{const m=String(code||'').replace(/\s+/g,'').match(/MD1\.([A-Za-z0-9_-]+)\.([0-9a-z]{7})/);if(!m)throw 'That isn’t a MICRODOSE pattern code.';
+   let j;try{j=unb64(m[1]);}catch(_){throw 'The code is damaged. Ask for it again.';}
+   if(fnv(j)!==m[2])throw 'The code was changed or cut off. Ask for it again.';
+   const o=JSON.parse(j),d=o&&o.d,p=d&&d.pat;if(!o||o.v!==1||!d||!p||typeof p.s!=='string')throw 'The code is from a different version.';p.s=unpack(p.s);
+   if(d.sys==='cu'?false:!(SYS[d.sys]&&d.mk in SYS[d.sys].s))throw 'This pattern uses a scale this version doesn’t have.';
+   const len=+p.len;if(!(len>=1&&len<=64)||p.s.length>64)throw 'The pattern length is not valid.';
+   for(const x of p.s){if(!x||!['n','r','t'].includes(x.m)||(x.m==='n'&&!(Number.isInteger(x.d)&&x.d>=0&&x.d<=48)))throw 'A step in the code is not valid.';if(x.o!=null&&!(Math.abs(x.o)<=2))throw 'A step in the code is not valid.';}
+   if(p.ts&&!ensureTs(p.ts))throw 'The meter in the code is not valid.';
+   return {n:clean(o.n,40)||'Untitled',a:clean(o.a,32)||'Anonymous',mtd:[0,1,2,3].includes(o.mtd)?o.mtd:null,d};};
+  window.__mdCode={encode,decode};
+  const box=document.createElement('div');box.className='mdsh';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.innerHTML='<div class="mdshc"><button type="button" class="mdshx" aria-label="Close">×</button><b class="mdsht"></b><div class="mdshb"></div></div>';
+  (document.querySelector('.wrap')||document.body).appendChild(box);
+  const body=box.querySelector('.mdshb'),ttl=box.querySelector('.mdsht');
+  const close=()=>{box.hidden=true;};box.querySelector('.mdshx').onclick=close;box.addEventListener('pointerdown',e=>{if(e.target===box)close();});
+  box.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close();});box.addEventListener('keyup',e=>e.stopPropagation());
+  const copyText=(ta,st)=>{ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>{st.textContent='Copied. Paste it into a message and send it.';},()=>{st.textContent=ok?'Copied. Paste it into a message and send it.':'Press Cmd+C to copy the selected code.';});}
+   else st.textContent=ok?'Copied. Paste it into a message and send it.':'Press Cmd+C to copy the selected code.';};
+  const lastA=()=>{try{return localStorage.getItem('md-author')||''}catch(_){return ''}};
+  const JB=()=>window.__JUCE__&&window.__JUCE__.backend&&window.__JUCE__.backend.emitEvent?window.__JUCE__.backend:null;
+  const dlNs=()=>new Promise(r=>{try{if(!window.claude||!window.claude.use)return r(null);const t=setTimeout(()=>r(null),3000);window.claude.use('downloads').then(n=>{clearTimeout(t);r(n);},()=>{clearTimeout(t);r(null);});}catch(_){r(null);}});
+  const fileName=(n,a)=>(n+' - '+a).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,80)+' (MICRODOSE pattern).json';
+  async function saveFile(n,a,code,st){const name=fileName(n,a),data=JSON.stringify({type:'MICRODOSE pattern',v:1,name:n,author:a,code},null,2)+'\n';
+   const jb=JB();if(jb){window.__mdPatSaved=r=>{st.textContent=r&&r.ok?'Saved as “'+r.name+'”. Send that file.':r&&r.cancel?'Not saved.':'Could not save the file. Try Copy code instead.';};st.textContent='Choose where to save the file…';jb.emitEvent('md',{type:'savePattern',name,data});return;}
+   const ns=await dlNs();if(ns){try{await ns.save({filename:name,data});st.textContent='Saved as “'+name+'”. Send that file.';}catch(e){st.textContent=e&&e.code==='declined'?'Not saved.':'Could not save the file here. Use Copy code instead.';}return;}
+   try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st.textContent='Saved as “'+name+'” in Downloads. Send that file.';}catch(_){st.textContent='Could not save the file here. Use Copy code instead.';}}
+  function openShare(){ttl.textContent='Share this pattern';
+   body.innerHTML='<label>Pattern name<input type="text" class="mdn" maxlength="40" spellcheck="false" autocomplete="off"></label><label>Your name<input type="text" class="mda" maxlength="32" spellcheck="false" autocomplete="off"></label><p class="mdag">By sharing, you agree this pattern may be included in MICRODOSE with your name credited.</p><button type="button" class="mdgo">Save pattern file</button><button type="button" class="mdgo2">Copy as text instead</button><textarea class="mdcode" readonly hidden rows="3"></textarea><p class="mdst" aria-live="polite"></p>';
+   const n=body.querySelector('.mdn'),a=body.querySelector('.mda'),go=body.querySelector('.mdgo'),go2=body.querySelector('.mdgo2'),ta=body.querySelector('.mdcode'),st=body.querySelector('.mdst');
+   a.value=lastA();box.hidden=false;setTimeout(()=>n.focus(),30);
+   const ready=()=>{const nn=clean(n.value,40),aa=clean(a.value,32);if(!nn){st.textContent='Give the pattern a name.';n.focus();return null;}if(!aa){st.textContent='Add your name so you get the credit.';a.focus();return null;}try{localStorage.setItem('md-author',aa)}catch(_){}return [nn,aa,encode(nn,aa)];};
+   go.onclick=()=>{const r=ready();if(r)saveFile(r[0],r[1],r[2],st);};
+   go2.onclick=()=>{const r=ready();if(!r)return;ta.value=r[2];ta.hidden=false;copyText(ta,st);};}
+  function importText(text,st){let r;try{r=decode(text);}catch(e){st.textContent=typeof e==='string'?e:'That could not be read.';return false;}
+   const name=r.n+' · by '+r.a,L=ulist('pat');let u=L.find(x=>x.n===name);
+   if(u)u.d=r.d;else{u={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:name,d:r.d};L.push(u);}
+   ukeep();rerender('pat');if(r.mtd!=null)S.mtd=r.mtd;uapply('pat',u.id);markLoaded('pat',u.id);save();
+   st.textContent='Loaded “'+name+'”. It is saved in your patterns.';setTimeout(close,1400);return true;}
+  function openImport(){ttl.textContent='Import a pattern';
+   body.innerHTML='<button type="button" class="mdgo mdopen">Open pattern file</button><p class="mdag mddrop">or drop the file here, or paste a code:</p><textarea class="mdin" rows="3" spellcheck="false" placeholder="MD1…"></textarea><button type="button" class="mdgo2 mdpaste">Import code</button><input type="file" class="mdfile" accept=".json,.txt,.mdpat,application/json,text/plain" hidden><p class="mdst" aria-live="polite"></p>';
+   const ta=body.querySelector('.mdin'),op=body.querySelector('.mdopen'),pg=body.querySelector('.mdpaste'),fi=body.querySelector('.mdfile'),st=body.querySelector('.mdst');box.hidden=false;
+   const readFile=f=>{if(!f)return;if(f.size>65536){st.textContent='That file is too big to be a pattern.';return;}const rd=new FileReader();rd.onload=()=>importText(String(rd.result||''),st);rd.onerror=()=>{st.textContent='Could not read that file.';};rd.readAsText(f);};
+   op.onclick=()=>{const jb=JB();if(jb){window.__mdPatFile=r=>{if(r&&r.text)importText(String(r.text),st);else if(r&&r.err)st.textContent=r.err;};jb.emitEvent('md',{type:'openPattern'});return;}fi.value='';fi.click();};
+   fi.onchange=()=>readFile(fi.files&&fi.files[0]);
+   pg.onclick=()=>importText(ta.value,st);
+   const card=box.querySelector('.mdshc');card.ondragover=e=>{e.preventDefault();card.classList.add('mddrag');};card.ondragleave=()=>card.classList.remove('mddrag');
+   card.ondrop=e=>{e.preventDefault();card.classList.remove('mddrag');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)readFile(f);else{const t=e.dataTransfer&&e.dataTransfer.getData('text');if(t)importText(t,st);}};}
+  const IS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13.5V19h14v-5.5"/></svg>',II='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15.5" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9 11h6M9 15h4"/></svg>';
+   const mk=(id,ic,t,tt,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='hbtn hshare';b.title=tt;b.innerHTML=ic+'<span>'+t+'</span>';b.onclick=fn;return b;};
+   let tries=0;const place=()=>{document.querySelectorAll('#dLfo .hshare,#dSet .hshare').forEach(e=>e.remove());const hs=[...document.querySelectorAll('#dSeq .hist .hsave')];hs.forEach(h=>{if(h.parentElement.querySelector('.hshare'))return;const a=mk('',IS,'Share','Turn this pattern into a code you can send',openShare),b=mk('',II,'Import','Load a pattern code someone sent you',openImport);a.classList.add('mdShareB');b.classList.add('mdImportB');a.removeAttribute('id');b.removeAttribute('id');h.before(a,b);});if(++tries<20)setTimeout(place,500);};place();
+ }
  window.__udel=(k,id)=>{const L=ulist(k),i=L.findIndex(x=>x.id===id);if(i<0)return;const n=L[i].n;L.splice(i,1);const f=new Set(S.fav[k]||[]);if(f.delete(n)){S.fav[k]=[...f];keep();}if(k==='pat'&&cur().upre==='u:'+id)delete cur().upre;if(k==='snd'&&S.snd==='u:'+id)S.snd=null;ukeep();rerender(k);lcd('Deleted',n);};
  // the name box
  const up=document.createElement('div');up.className='upop';up.innerHTML='<b></b><input type="text" maxlength="40" spellcheck="false" autocomplete="off"><div><button type="button" class="ucan">Cancel</button><button type="button" class="uok">Save</button></div>';document.body.appendChild(up);
@@ -5445,20 +5893,87 @@ const lthSnap=()=>document.querySelectorAll('#dLfo .lsw').forEach(g=>{const t=g.
   if(!busy){busy=1;requestAnimationFrame(()=>{busy=0;neg();});}}).observe(H,{attributes:true,attributeFilter:['class','style','data-thm']});
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pz,[data-tp],.mypal,[data-pal]'))setTimeout(()=>{last='';neg();},60);},true);
  neg();setTimeout(neg,800);})();
+(()=>{const add=()=>{const l=document.querySelector('#main .mlogo');if(!l){setTimeout(add,300);return;}if(l.querySelector('.mdtest'))return;const t=document.createElement('span');t.className='mdtest';t.textContent='Test build v1';l.appendChild(t);};add();})();
+/* ===== "?" button + guided tour (Visual mode) ===== */
+(()=>{const go=()=>{const eye=document.getElementById('mEye');if(!eye){setTimeout(go,300);return;}if(document.getElementById('mHelp'))return;
+ const hb=document.createElement('button');hb.id='mHelp';hb.type='button';hb.setAttribute('aria-label','Show me around');hb.title='Show me around';
+ hb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor" stroke="none"/></svg>';
+ eye.after(hb);
+ const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;};
+ const q=s=>[...document.querySelectorAll(s)].find(vis)||null;
+ const seqOpen=()=>{const d=document.getElementById('dSeq');if(!d)return false;const r=d.getBoundingClientRect();return r.top<innerHeight-40;};
+ const toggleSeq=want=>{if(seqOpen()!==want){const t=document.getElementById('tSeq');t&&t.click();}};
+ const S=[
+  {sel:'#mPlay',t:'Play',x:'Press PLAY to start the acid line. Press it again, or the space bar, to stop.'},
+  {sel:'#main .mpre:not(.msnd)',t:'Patterns',x:'Choose a pattern: Turkish makam, Arabic maqam or Western acid. The arrows step through them one by one.'},
+  {sel:'#main .msnd',t:'Sounds',x:'Choose a sound. The notes stay the same, only the tone changes.'},
+  {sel:'#main .mrx',t:'Root note',x:'Moves the whole line to another key. The lock keeps your key when you load a new pattern.'},
+  {sel:null,t:'Play with the sand',x:'The liquid moves with the sound. Drag across it: left and right opens the filter, up and down adds resonance.'},
+  {sel:'#tSeq',t:'Sequencer',x:'Draw notes, accents and slides here. You can also switch between makam, maqam and Western scales and set how strong the microtones are.'},
+  {sel:'.hist .mdShareB',t:'Share your patterns',x:'Share saves your pattern as a file you can send to anyone. Import opens a pattern file someone sent you.',pre:()=>toggleSeq(true),wait:700},
+  {sel:'#tLfo',t:'LFO',x:'Makes knobs move on their own. Switch it on, then drag its dot onto any knob.',pre:()=>toggleSeq(false),wait:500},
+  {sel:'#tSet',t:'Settings',x:'Every knob and effect lives here: drive, EQ, delay, reverb, tempo, zoom and colours.'},
+  {sel:'#main .mmode [data-mode="perf"]',t:'Performance mode',x:'Everything on one dark screen, big and easy to reach, for playing live. Press it again to come back.'},
+  {sel:'#mEye',t:'Hide the controls',x:'Clears the screen so you only see the sand. Press it again to bring everything back.'},
+  {sel:'#mHelp',t:'That’s it',x:'Press ? any time to see this tour again. Have fun.'}];
+ let i=0,ov=null,hl=null,card=null,ro=null;
+ const tgt=()=>{const st=S[i],el=st.sel?q(st.sel):null;if(!el)return null;let r=el.getBoundingClientRect();if(el.classList.contains('etab')){try{const g=document.createRange();g.selectNodeContents(el);const k=g.getBoundingClientRect();if(k.width>0)r={left:k.left-16,top:k.top-10,right:k.right+16,bottom:k.bottom+22,width:k.width+32,height:k.height+32};}catch(_){}}
+   const p=8,m=8,L=Math.max(m,r.left-p),T=Math.max(m,r.top-p),R=Math.min(innerWidth-m,r.right+p),B=Math.min(innerHeight-m,r.bottom+p);return {r,L,T,W:R-L,H:B-T};};
+ let last=null,hlOn=false;const rz=()=>place(true);
+ /* jump=true: put the outline there at once (first step, or coming back from a step without one) */
+ const place=(jump)=>{if(!ov)return;const g=tgt();
+  if(g){const same=last&&Math.abs(last.L-g.L)<2&&Math.abs(last.T-g.T)<2&&Math.abs(last.W-g.W)<2&&Math.abs(last.H-g.H)<2;
+   if(!same||jump){if(jump||!hlOn){hl.style.transition='none';}Object.assign(hl.style,{left:g.L+'px',top:g.T+'px',width:g.W+'px',height:g.H+'px'});if(jump||!hlOn){void hl.offsetWidth;hl.style.transition='';}last=g;}
+   if(!hlOn){hlOn=true;hl.classList.remove('thide');ov.classList.remove('nohl');}
+   const r=g.r,cw=card.offsetWidth,ch=card.offsetHeight;let x=r.left+r.width/2-cw/2,y=r.bottom+18;if(y+ch>innerHeight-12)y=r.top-ch-18;if(y<12)y=Math.min(innerHeight-ch-12,r.bottom+18);x=Math.max(12,Math.min(innerWidth-cw-12,x));card.style.left=x+'px';card.style.top=y+'px';}
+  else{if(hlOn){hlOn=false;hl.classList.add('thide');}ov.classList.add('nohl');card.style.left=(innerWidth/2-card.offsetWidth/2)+'px';card.style.top=(innerHeight/2-card.offsetHeight/2)+'px';}};
+ /* wait until the target has stopped moving (a drawer sliding), then show it */
+ const settle=(cb)=>{let prev=null,n=0,t0=performance.now();const tick=()=>{if(!ov)return;const g=tgt();const k=g?[g.L,g.T,g.W,g.H].map(Math.round).join():'';if(k&&k===prev)n++;else n=0;prev=k;if(n>=3||performance.now()-t0>1600)cb();else requestAnimationFrame(tick);};requestAnimationFrame(tick);};
+ let busy=0;const show=n=>{n=Math.max(0,Math.min(S.length-1,n));const first=!card.dataset.shown;if(!first&&!busy){busy=1;card.classList.remove('tin');card.classList.add('tout');setTimeout(()=>{busy=0;card&&card.classList.remove('tout');show2(n);},200);return;}if(busy)return;show2(n);};
+ const show2=n=>{if(!card)return;i=n;const st=S[i];card.dataset.shown='1';
+  card.querySelector('.tt').textContent=st.t;card.querySelector('.tx').textContent=st.x;card.querySelector('.tn').textContent=(i+1)+' / '+S.length;
+  card.querySelector('.tb').style.visibility=i?'visible':'hidden';card.querySelector('.tf').textContent=i===S.length-1?'Done':'Next';
+  card.querySelectorAll('.tt,.tx').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation='';});
+  const reveal=(jump)=>{place(jump);card.classList.remove('twait');card.classList.remove('tin');void card.offsetWidth;card.classList.add('tin');};
+  if(st.pre){card.classList.add('twait');if(hlOn){hlOn=false;hl.classList.add('thide');}ov.classList.add('nohl');st.pre();setTimeout(()=>settle(()=>reveal(true)),80);}
+  else reveal(!last||!hlOn);};
+ const end=()=>{if(!ov||ov.classList.contains('tclose'))return;const o=ov;o.classList.add('tclose');setTimeout(()=>o.remove(),460);ov=hl=card=null;document.documentElement.classList.remove('mdtouring');removeEventListener('resize',rz);removeEventListener('keydown',key,true);toggleSeq(false);try{localStorage.setItem('md-toured','1')}catch(_){}};
+ const key=e=>{if(!ov)return;e.stopPropagation();if(e.key==='Escape'){e.preventDefault();end();}else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();i===S.length-1?end():show(i+1);}else if(e.key==='ArrowLeft'){e.preventDefault();show(i-1);}};
+ const start=()=>{if(document.documentElement.classList.contains('perf'))return;if(ov)end();
+  const m=document.getElementById('main');m&&m.classList.remove('uihide');try{m&&m.dispatchEvent(new PointerEvent('pointermove',{bubbles:true}))}catch(_){}
+  document.documentElement.classList.add('mdtouring');
+  last=null;hlOn=false;ov=document.createElement('div');ov.className='mdtour';ov.innerHTML='<div class="thl thide"></div><div class="tcard" role="dialog" aria-live="polite"><div class="thd"><span class="tn"></span><button type="button" class="tx0" aria-label="Close tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div><b class="tt"></b><p class="tx"></p><div class="tbar"><button type="button" class="tb">Back</button><button type="button" class="tf">Next</button></div></div>';
+  document.body.appendChild(ov);hl=ov.querySelector('.thl');card=ov.querySelector('.tcard');
+  card.querySelector('.tx0').onclick=end;card.querySelector('.tb').onclick=()=>show(i-1);card.querySelector('.tf').onclick=()=>i===S.length-1?end():show(i+1);
+  ov.addEventListener('pointerdown',e=>{if(!card.contains(e.target))e.preventDefault();});
+  addEventListener('resize',rz);addEventListener('keydown',key,true);toggleSeq(false);setTimeout(()=>show(0),toggleSeq&&seqOpen()?500:30);};
+ hb.onclick=start;window.__mdTour=start;};go();})();
 /* ===== drawer fit: Settings and LFO are drawn as large as their drawer allows, never scrolling ===== */
 setTimeout(()=>{
  const ZMAX=1.75,ZMIN=.55;
  const wrap=body=>{let w=body.querySelector(':scope>.zw');if(!w){w=document.createElement('div');w.className='zw';while(body.firstChild)w.appendChild(body.firstChild);body.appendChild(w);}return w;};
  // measures a hidden copy, so the visible drawer (and the open section's animation) is never touched
  const fitOne=(dr,eachSection)=>{if(!dr||!dr.classList.contains('open'))return;const body=dr.querySelector('.dbody'),head=dr.querySelector('.dhead');if(!body)return;const w=wrap(body);
-  if(head){const hz=dr.offsetHeight>820?'1.45':dr.offsetHeight>600?'1.2':'1';if(head.style.zoom!==hz)head.style.zoom=hz;}
+  if(head){const hz=document.documentElement.classList.contains('perf')?'':dr.offsetHeight>600?'1.2':'1';if(head.style.zoom!==hz)head.style.zoom=hz;}   /* same header size as the Sequencer */
   const cs=getComputedStyle(body),cw=body.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),avH=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
-  const c=w.cloneNode(true);c.classList.add('zmeasure');c.removeAttribute('style');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform:none;';body.appendChild(c);
+  if(dr.id==='dSet')w.querySelectorAll('.banks .kns').forEach(k=>{const n=[...k.children].filter(e=>getComputedStyle(e).display!=='none').length;k.style.setProperty('--kc',String(n<=5?Math.max(1,n):Math.ceil(n/2)));});   /* even rows: up to 5 knobs in one row, more split into two equal rows */
+  const c=w.cloneNode(true);c.classList.add('zmeasure');c.removeAttribute('style');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform:none;';body.appendChild(c);{const ce=c.querySelector('.lfoEd');if(ce)ce.style.removeProperty('height');}
   const compact=document.getElementById('main').classList.contains('seqopen')&&!!w.querySelector('.sec-on');   /* sized to the open section only when one is open; with none open, to the tallest as usual */const banks=eachSection&&!compact?[...c.querySelectorAll('.sec-on,.sec-off')]:[];
   const tall=z=>{c.style.width=(cw/z)+'px';if(!banks.length)return c.offsetHeight*z;let m=0;for(const b of banks){banks.forEach(x=>{x.classList.toggle('sec-on',x===b);x.classList.toggle('sec-off',x!==b);});m=Math.max(m,c.offsetHeight*z);}return m;};
-  let lo=ZMIN,hi=document.documentElement.classList.contains('mportrait')?2.6:ZMAX;   /* portrait: drawer content may zoom further, there is height to spare */
+  let lo=ZMIN,hi=document.documentElement.classList.contains('mportrait')?2.6:!document.documentElement.classList.contains('perf')?1.35:ZMAX;   /* Aura: the same text scale as the Sequencer's controls */   /* Aura mode: tall bottom drawers, content may grow further */   /* portrait: drawer content may zoom further, there is height to spare */
   if(tall(hi)<=avH)lo=hi;else for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(tall(mid)<=avH)lo=mid;else hi=mid;}
-  const fits=tall(lo)<=avH+1;c.remove();w.style.setProperty('--z',lo.toFixed(3));
+  const fits=tall(lo)<=avH+1;
+  /* Aura: like the Sequencer, the controls keep one quiet text size and the main area (the knobs of the open section) grows into the free height */
+  let zb=1;const bk=c.querySelector('.banks'),aura=!document.documentElement.classList.contains('perf');
+  if(aura&&dr.id==='dSet'&&bk){const cap=Math.max(1,1.9/lo),kss=[...c.querySelectorAll('.banks .kns')],bl=[...c.querySelectorAll('.sec-on,.sec-off')];
+   const ok=x=>{kss.forEach(k=>k.style.zoom=k.closest('.rvbank')?x*.86:x);c.style.width=(cw/lo)+'px';const list=bl.length?bl:[null];
+    for(const b of list){if(b)bl.forEach(y=>{y.classList.toggle('sec-on',y===b);y.classList.toggle('sec-off',y!==b);});if(c.offsetHeight*lo>avH)return false;
+     for(const k of kss){if(!k.offsetParent)continue;const kc=+k.style.getPropertyValue('--kc')||4,mw=Math.max(0,...[...k.children].filter(e=>e.offsetParent).map(e=>e.scrollWidth));if(mw>k.clientWidth/kc+1)return false;}}return true;};   /* knobs in even rows, the same size in every section */
+   let a=1,bb=cap;if(ok(bb))a=bb;else for(let i=0;i<8;i++){const m=(a+bb)/2;if(ok(m))a=m;else bb=m;}zb=a;}
+  w.style.setProperty('--zb',zb.toFixed(3));if(aura&&dr.id==='dSet')w.style.setProperty('--zwh',Math.floor(avH/lo)+'px');
+  c.remove();
+  /* the LFO curve editor takes all the height that is left */
+  if(aura&&dr.id==='dLfo'){const ed=w.querySelector('.lfoEd');if(ed){ed.style.removeProperty('height');const free=avH-w.offsetHeight*lo;if(free>4)ed.style.setProperty('height',Math.floor(ed.offsetHeight+free/lo-4)+'px','important');try{window.dispatchEvent(new Event('resize'))}catch(_){}}}w.style.setProperty('--z',lo.toFixed(3));if(dr&&dr.id==='dSet'){const m=document.getElementById('main');if(m)m.style.setProperty('--zset',lo.toFixed(3));}
   for(const nav of w.querySelectorAll(':scope>.snav,.lfoShapes')){nav.style.zoom='';const bs=[...nav.querySelectorAll(':scope>button')];const need=bs.reduce((a,x)=>a+x.scrollWidth,0)+6*Math.max(0,bs.length-1),av=nav.clientWidth;if(av&&need>av)nav.style.zoom=(av/need).toFixed(3);}   /* the icon strip never overflows: it shrinks to fit */
   if(dr.classList.contains('zfit')!==fits)dr.classList.toggle('zfit',fits);try{window.__secPlace&&window.__secPlace()}catch(e){}};
  const setDr=document.getElementById('dSet'),lfoDr=document.getElementById('dLfo');
@@ -5472,6 +5987,8 @@ setTimeout(()=>{
  const dst=lfoDr&&lfoDr.querySelector('.lfoDst');
  dst&&new MutationObserver(()=>later(fitLfo)).observe(dst,{childList:true});
  addEventListener('resize',()=>later(fitAll));window.__fitDrawers=fitAll;fitAll();
+ /* measures the Settings text scale without showing the drawer, so the Sequencer can match it before Settings has ever been opened */
+ window.__zsetMeasure=()=>{if(!setDr||setDr.classList.contains('open'))return;const v=setDr.style.visibility;setDr.style.visibility='hidden';setDr.classList.add('open');try{fitOne(setDr,true)}catch(e){}setDr.classList.remove('open');setDr.style.visibility=v;};
 },400);
 // ---------- undo / redo ----------
 let hT=null;
@@ -5491,6 +6008,22 @@ function histApply(sc,snap){const o=JSON.parse(snap);Object.assign(S,o);if(sc===
  try{pushScale();pushPat()}catch(e){}
  try{window.__lfoRefresh&&window.__lfoRefresh()}catch(e){}
  H[sc].last=snap;for(const x in H)if(x!==sc)H[x].last=histSnap(x);save();histBtns();}
+/* ===== INIT: a blank sheet — default sound, every slot empty, no LFO. Keeps the scale, key, tempo, theme and your saved library. Undo brings it back. ===== */
+function mdInit(){if(hT)histCommit();
+ for(const sc in H){const h=H[sc];if(h.last==null)h.last=histSnap(sc);}
+ const before={};for(const sc in H)before[sc]=H[sc].last;
+ const keepBpm=S.p.bpm;S.p=Object.assign({...PDEF},{bpm:keepBpm});
+ S.pats=Array.from({length:8},blank);S.cur=0;delete S.lfo;
+ try{page=0}catch(e){}
+ for(const k in S.p)send({t:'p',k,v:S.p[k]});
+ renderSlots();renderTuning();renderTs();lenSel.value=cur().len;renderGrid();try{syncPre()}catch(e){}syncSnd();
+ Object.keys(SPEC).forEach(drawK);try{drawWave();drawDT();drawDL();drawDM();drawFX();try{drawRV();drawPwr();drawPres()}catch(_){}drawSC();drawLock()}catch(e){}
+ try{trn.value=S.p.transpose;bpm.value=S.p.bpm;window.__syncT&&window.__syncT()}catch(e){}
+ try{pushScale();pushPat()}catch(e){}
+ try{window.__lfoRefresh&&window.__lfoRefresh()}catch(e){}
+ for(const sc in H){const h=H[sc],now=histSnap(sc);if(now!==before[sc]){h.U.push(before[sc]);if(h.U.length>200)h.U.shift();h.R=[];}h.last=now;}
+ save();histBtns();try{lcd('Init','Blank sheet · Undo brings it back')}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#initBtn')){e.preventDefault();mdInit();}});
 function histUndo(sc){if(hT)histCommit();const h=H[sc];if(!h.U.length)return;h.R.push(h.last);histApply(sc,h.U.pop());lcd({set:'Undo settings',seq:'Undo sequencer',lfo:'Undo LFO'}[sc],h.U.length+' more');}
 function histRedo(sc){if(hT)histCommit();const h=H[sc];if(!h.R.length)return;h.U.push(h.last);histApply(sc,h.R.pop());lcd({set:'Redo settings',seq:'Redo sequencer',lfo:'Redo LFO'}[sc],h.R.length+' more');}
 document.addEventListener('click',e=>{const b=e.target.closest('.hist .hbtn');if(!b||b.disabled)return;const sc=b.closest('.hist').dataset.sc;/Undo$/.test(b.id)?histUndo(sc):histRedo(sc);});
@@ -5735,8 +6268,10 @@ setTimeout(()=>{const sb=document.getElementById('dSetBody');if(!sb||sb.querySel
   const ic=o=>o?'<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 4l18 16"/><path d="M9.9 5.3A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.5 17.5 0 0 1-3.2 4.1M6.2 6.9C3.7 8.6 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.8 9.9a3.2 3.2 0 0 0 4.4 4.4"/></svg>';
   const paint=()=>{const h=mainEl.classList.contains('uihide');eye.innerHTML=ic(!h);eye.setAttribute('aria-pressed',h);eye.setAttribute('aria-label',h?'Show the controls':'Hide the controls');};
   let uiT=0;eye.onclick=()=>{const h=!mainEl.classList.contains('uihide');mainEl.classList.toggle('uihide',h);clearTimeout(uiT);mainEl.classList.toggle('uiin',!h);if(!h)uiT=setTimeout(()=>mainEl.classList.remove('uiin'),750);paint();};mainEl.appendChild(eye);paint();
-  const place=()=>{const L=document.getElementById('dLfo'),Q=document.getElementById('dSeq');const lo=mainEl.classList.contains('lfoopen')&&L,so=mainEl.classList.contains('seqopen')&&Q;   // keep the eye clear of open drawers
+  const place=()=>{const L=document.getElementById('dLfo'),bt=!document.documentElement.classList.contains('perf'),Q=bt?[document.getElementById('dSeq'),document.getElementById('dSet'),L].find(d=>d&&d.classList.contains('open')):document.getElementById('dSeq');const lo=!bt&&mainEl.classList.contains('lfoopen')&&L,so=bt?!!Q:mainEl.classList.contains('seqopen')&&Q;   // keep the eye clear of open drawers
+   if(bt&&so){eye.style.left='26px';eye.style.top='38px';eye.style.bottom='auto';return;}   /* drawer open: the logo steps aside, the eye takes the top-left corner */
    eye.style.left=(lo?L.offsetLeft+L.offsetWidth+18:26)+'px';if(lo){eye.style.top='22px';eye.style.bottom='auto';}else{eye.style.top='auto';eye.style.bottom=(so?mainEl.offsetHeight-Q.offsetTop+18:22)+'px';}};
+  const sync=()=>{const hb=document.getElementById('mHelp');if(!hb)return;hb.style.left=(parseFloat(eye.style.left)||26)+46+'px';hb.style.top=eye.style.top||'auto';hb.style.bottom=eye.style.bottom||'22px';};new MutationObserver(sync).observe(eye,{attributes:true,attributeFilter:['style']});setTimeout(sync,800);
   const pl2=()=>{place();setTimeout(place,120);};new MutationObserver(pl2).observe(mainEl,{attributes:true,attributeFilter:['class']});addEventListener('resize',pl2);setTimeout(place,500);}
  $('#mPlay').onclick=()=>$('#play').click();
  /* drawers: Settings from the right, Sequencer from the bottom. The panel's own controls move in, listeners and all. */
@@ -5750,10 +6285,15 @@ setTimeout(()=>{const sb=document.getElementById('dSetBody');if(!sb||sb.querySel
   G('Slot',[q('#slots')]);G('',lab).classList.add('bmeta');G('Page',[q('#pages'),q('#follow')]);G('Edit',[q('#rand'),q('#shl'),q('#shr'),q('#copy'),q('#paste'),q('#clr')]);}}
  {const kt=document.getElementById('ktr'),dh=document.querySelector('#dSeq .dhead');if(kt&&dh){kt.classList.add('khead');dh.insertBefore(kt,dh.querySelector('.dx'));}}
  const dr={dSet:[$('#dSet'),$('#tSet'),'setopen'],dSeq:[$('#dSeq'),$('#tSeq'),'seqopen']};
- const setD=(id,o)=>{const[d,t,c]=dr[id];o=o==null?!d.classList.contains('open'):o;d.classList.toggle('open',o);t.setAttribute('aria-expanded',o);mainEl.classList.toggle(c,o);if(id==='dSeq'&&o)requestAnimationFrame(()=>window.__duneL&&window.__duneL());};
+ /* the Sequencer's header and control bar use the same text size as the Settings drawer (only when the drawer is tall enough to give it room) */
+ const seqText=()=>{const q=document.getElementById('dSeq'),m=document.getElementById('main');if(!q||!m)return;const H=q.offsetHeight,perf=document.documentElement.classList.contains('perf');
+  const hz=perf?'':H>600?'1.2':'1';const head=q.querySelector(':scope>.dhead');if(head)head.style.zoom=hz;
+  if(!m.style.getPropertyValue('--zset')&&window.__zsetMeasure)window.__zsetMeasure();m.style.setProperty('--zseq',perf?'1':'1.35');};   /* moderate: the grid is the focus, the controls stay readable but quiet */
+ setTimeout(seqText,600);addEventListener('resize',()=>setTimeout(seqText,200));
+ const setD=(id,o)=>{const[d,t,c]=dr[id];o=o==null?!d.classList.contains('open'):o;if(o&&id==='dSeq')seqText();if(o)for(const k in dr)if(k!==id&&dr[k][0].classList.contains('open'))setD(k,false);   /* one drawer at a time */d.classList.toggle('open',o);t.setAttribute('aria-expanded',o);mainEl.classList.toggle(c,o);if(id==='dSeq'&&o)requestAnimationFrame(()=>window.__duneL&&window.__duneL());};
  $('#tSet').onclick=()=>setD('dSet');$('#tSeq').onclick=()=>setD('dSeq');
  document.querySelectorAll('#main .dx').forEach(b=>b.onclick=()=>setD(b.dataset.close,false));
- document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('.thm.open'))return;if($('#dSet').classList.contains('open'))setD('dSet',false);else if($('#dSeq').classList.contains('open'))setD('dSeq',false);});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('.thm.open'))return;for(const k in dr)if(dr[k][0].classList.contains('open'))setD(k,false);});
  const sync=()=>{const pl=$('#play'),on=pl.classList.contains('on'),m=$('#mPlay');m.classList.toggle('on',on);m.textContent=on?'Stop':'Play';m.setAttribute('aria-pressed',on);
   const ps=$('#pre'),o=ps.options[ps.selectedIndex];$('#mPreName').textContent=o&&ps.value!==''?o.textContent.replace(/^★ /,''):'Your pattern · slot '+'ABCDEFGH'[S.cur];
   const ss=$('#snd'),so=ss.options[ss.selectedIndex];$('#mSndName').textContent=so&&ss.value!==''?so.textContent.replace(/^★ /,''):'Your sound';
@@ -5799,7 +6339,7 @@ setTimeout(()=>{const sb=document.getElementById('dSetBody');if(!sb||sb.querySel
  const lTab=document.createElement('button');lTab.className='etab etab-l';lTab.id='tLfo';lTab.textContent='LFO';lTab.setAttribute('aria-controls','dLfo');lTab.setAttribute('aria-expanded','false');
  {const sd=$('#dSet'),ref=sd&&sd.parentNode===mainEl?sd:(sd&&sd._ph&&sd._ph.parentNode===mainEl?sd._ph:null);mainEl.insertBefore(lTab,ref);mainEl.insertBefore(lDr,ref);}lDr.querySelector('#dLfoBody').appendChild(bank);
  dr.dLfo=[lDr,lTab,'lfoopen'];
- {const fit=()=>{const W=mainEl.offsetWidth,lo=mainEl.classList.contains('lfoopen'),ro=mainEl.classList.contains('setopen');   // footer: 150% where there is room, shrink to the gap between open drawers
+ {const fit=()=>{const W=mainEl.offsetWidth,bt=!document.documentElement.classList.contains('perf'),lo=!bt&&mainEl.classList.contains('lfoopen'),ro=!bt&&mainEl.classList.contains('setopen');   /* Aura mode: drawers rise from the bottom, nothing takes the sides */   // footer: 150% where there is room, shrink to the gap between open drawers
   const a=lo?lDr.offsetLeft+lDr.offsetWidth:0,b=ro?$('#dSet').offsetLeft:W,av=b-a-64,f=mainEl.querySelector('.mfoot'),fw=f?Math.max(f.offsetWidth,(f.querySelector('.mrx')||{offsetWidth:0}).offsetWidth):1,span=lo&&ro?300:524;
   const pt=document.documentElement.classList.contains('mportrait'),cl=v=>Math.max(.55,Math.min(pt?2.4:1.5,v)).toFixed(3);   /* portrait phones: the stacked footer may grow to 240% */
   mainEl.style.setProperty('--mfs',cl(av/fw));mainEl.style.setProperty('--tfs',cl(av/span));};
@@ -6007,13 +6547,13 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
  if(!document.documentElement.classList.contains('plug')){document.body.appendChild($('#main'));/* responsive canvas: laptops and desktops keep the designed scale (1880 x 1140 fitted); small or oddly shaped screens get a larger scale so text and
     knobs stay readable, and the canvas takes the screen's own shape (wider, or taller in portrait) instead of letterboxing */
  const fitM=()=>{const vw=innerWidth,vh=innerHeight,sD=Math.min(vw/1880,vh/1140),s=Math.max(sD,Math.min(vw/1000,vh/720,.6)),W=vw/s,H=vh/s,R=document.documentElement.style,C=document.documentElement.classList;
-  R.setProperty('--ms',s);R.setProperty('--mx','0px');R.setProperty('--mw',W+'px');R.setProperty('--mh',H+'px');R.setProperty('--sh',Math.round(Math.min(780,H*.62))+'px');R.setProperty('--sh2',Math.round(Math.min(520,H*.42))+'px');
+  R.setProperty('--ms',s);R.setProperty('--mx','0px');R.setProperty('--mw',W+'px');R.setProperty('--mh',H+'px');R.setProperty('--sh',Math.round(Math.max(H*.66,Math.min(990,H-150)))+'px');   /* one fixed drawer height for every drawer and every scale */R.setProperty('--sh2',Math.round(Math.min(520,H*.42))+'px');
   C.toggle('mnarrow',W<1640);C.toggle('mportrait',W<H);LIQ.layout();try{window.dispatchEvent(new Event('mfit'))}catch(_){}};addEventListener('resize',fitM);fitM();}
 }
 {const mb=document.querySelector('#main .mtop>.mbtns'),dL=document.getElementById('dLfo'),dR=document.getElementById('dSet');let tx=0;
  const place=()=>{if(!mb)return;const m=document.getElementById('main'),mr=m.getBoundingClientRect(),k=mr.width/(m.offsetWidth||1)||1,r=document.getElementById('mPlay').getBoundingClientRect(),nr=mb.parentElement.getBoundingClientRect().right,gap=Math.max(16*k,mr.right-nr);
-  const dk=d=>!!d&&d.classList.contains('open')&&!d.closest('#mpDock,#mpTop'),L=mr.left+(dk(dL)?dL.offsetWidth*k:0),R=mr.right-(dk(dR)?dR.offsetWidth*k:0);
-  const th=document.getElementById('thm'),isO=d=>!!d&&d.classList.contains('open')&&!d.closest('#mpDock,#mpTop'),open=isO(dL)||isO(dR)||isO(th);mb.classList.toggle('dopen',!!open);
+  const bt=!document.documentElement.classList.contains('perf'),dk=d=>!bt&&!!d&&d.classList.contains('open')&&!d.closest('#mpDock,#mpTop'),L=mr.left+(dk(dL)?dL.offsetWidth*k:0),R=mr.right-(dk(dR)?dR.offsetWidth*k:0);
+  const th=document.getElementById('thm'),isO=d=>!!d&&d.classList.contains('open')&&!d.closest('#mpDock,#mpTop'),open=(!bt&&(isO(dL)||isO(dR)))||isO(th);mb.classList.toggle('dopen',!!open);
   let tr=Math.min(nr,R-gap);if(tr-r.width<L+gap)tr=Math.max(tr,L+gap+r.width);tx=(tr-nr)/k;mb.style.transform=tx?`translateX(${tx.toFixed(1)}px)`:'';};
  const mo=new MutationObserver(place);[dL,dR,document.getElementById('thm')].forEach(d=>d&&mo.observe(d,{attributes:true,attributeFilter:['class']}));addEventListener('resize',()=>requestAnimationFrame(place));place();}
 /* knob rings: each drawer knob carries an SVG ring (track, value, cutoff's envelope sweep, LFO range), kept in step with the knob's CSS values */

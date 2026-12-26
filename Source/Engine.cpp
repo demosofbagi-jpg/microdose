@@ -106,7 +106,8 @@ void Engine::doStep (int st, long kickIndex, double dur)
     step = ((st % len) + len) % len;
     const long gl = (long) gs.size();
     if (gs[(size_t) (((kickIndex % gl) + gl) % gl)]) scA = true;
-    if (! seqGate) { gateOff(); rel = -1; uiStep.store (step); pushStep (step); return; }
+    // keys held (MIDI or panel): they own the voice, the pattern steps past without cutting them
+    if (! seqGate || nheld > 0) { if (nheld == 0) { gateOff(); rel = -1; } uiStep.store (step); pushStep (step); return; }
     const Step& s = M.pat[(size_t) step];
     const Step& nx = M.pat[(size_t) ((step + 1) % len)];
     if (s.m == 0) { gateOff(); rel = -1; }
