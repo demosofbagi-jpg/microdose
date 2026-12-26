@@ -2458,10 +2458,12 @@ html:not(.perf) body #main #dSetBody .banks>.bank.sec-on>:not(h2):not(.fxpre):no
 html:not(.perf) body #main #dSetBody .banks>.rvbank.sec-on>.kns{zoom:.86}
 
 /* LFO drawer in Aura mode, laid out for its width: preset, shape, rate/phase, modes and targets on the left; the shape editor big on the right */
-html:not(.perf) body #main #dLfoBody .lfob{display:grid!important;grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:56px;row-gap:12px;align-items:start}
+html:not(.perf) body #main #dLfoBody .lfob{display:grid!important;grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-rows:repeat(6,auto) minmax(0,1fr) auto;column-gap:56px;row-gap:12px;align-items:start}
 html:not(.perf) body #main #dLfoBody .lfob>*{grid-column:1;margin-top:0!important;margin-bottom:0!important}
-html:not(.perf) body #main #dLfoBody .lfob>.lfoEd{grid-column:2;grid-row:1 / 7;height:300px!important;align-self:stretch}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoEd{grid-column:2;grid-row:1 / 8;height:auto!important;min-height:300px;align-self:stretch}
 html:not(.perf) body #main #dSet .zw .banks .kns{zoom:var(--zb,1)}
+/* the drawer that is opening always slides up over the one that is closing (Settings sat above the Sequencer in the page order) */
+html:not(.perf) body #main>.drawer{z-index:20}html:not(.perf) body #main>.drawer.open{z-index:21}
 /* Settings, Aura: like the Sequencer grid, the open section fills the drawer; its knobs sit in even rows, centred in the free height */
 html:not(.perf) body #main #dSet .dbody>.zw{min-height:var(--zwh,0px)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important}
 html:not(.perf) body #main #dSet .zw>.banks{align-self:stretch!important;height:100%!important;grid-template-rows:minmax(0,1fr)!important}
@@ -2472,7 +2474,22 @@ html:not(.perf) body #main #dSet .zw>.banks>.bank>.kns>*{flex:0 0 calc(100% / va
 html:not(.perf) body #main #dSet .dbody>.zw:not(:has(>.banks>.bank.sec-on>.kns)){grid-template-rows:auto auto auto auto auto!important;align-content:start!important}
 html:not(.perf) body #main #dSet .zw>.banks>.bank.sec-on:not(:has(>.kns)){grid-template-rows:auto auto!important;align-content:start!important}html:not(.perf) body #main #dSet .zw .banks .rvbank .kns,html:not(.perf) body #main #dSet .zw .banks .rvbank.bank .kns{zoom:calc(var(--zb,1)*.86)!important}
 html:not(.perf) body #main #dLfoBody .lfob>.lfoCtl>.kn{zoom:1.45}
-html:not(.perf) body #main #dLfoBody .lfob>.lfoGrid{grid-column:2;grid-row:7}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoGrid{grid-column:2;grid-row:8}
+/* Aura LFO: no dragging (the drawer covers the panel); pick the target, its knob shows here */
+html:not(.perf) body #main #dLfo .lfoGrab{display:none!important}
+html.perf #main .lfoTgt,html.perf #main .lfoTk{display:none!important}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoTk{display:flex;justify-content:center;align-items:center;min-height:150px;padding:6px 0 2px;box-sizing:border-box}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoTk.empty::before{content:"Choose a parameter to see its knob here";font:500 11px/1.5 var(--cap,"Unbounded"),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,232,255,.35);text-align:center;max-width:260px}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoDst{min-height:0;overflow-y:auto;overflow-x:hidden;align-self:stretch}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoTk{flex-direction:row;gap:36px}
+html:not(.perf) body #main #dLfoBody .lfob>.lfoTk>.kn{zoom:1.3;margin:0!important}
+html:not(.perf) body #main #dLfoBody .lfoTk>.lfoAdd{height:34px!important;min-height:0!important;width:auto!important;padding:0 20px!important;border:0!important;border-radius:999px!important;border-bottom:0!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(var(--lit-rgb),.55)!important;color:var(--lit)!important;font:700 10.5px/1 var(--cap,"Unbounded"),sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;cursor:pointer!important;transition:background .15s,color .15s!important}
+html:not(.perf) body #main #dLfoBody .lfoTk>.lfoAdd:hover{background:rgba(var(--lit-rgb),.12)!important}
+html:not(.perf) body #main #dLfoBody .lfoTk>.lfoAdd.on{background:var(--lit)!important;color:#0b0a10!important;box-shadow:none!important}
+html:not(.perf) body #main #dLfoBody .lfoDst .ld{cursor:pointer;border-radius:10px;transition:background .15s}
+html:not(.perf) body #main #dLfoBody .lfoDst .ld:hover{background:rgba(var(--lit-rgb),.06)}
+html:not(.perf) body #main #dLfoBody .lfoDst .ld.sel{background:rgba(var(--lit-rgb),.12)}
+html:not(.perf) body #main #dLfoBody .lfoDst .ld.sel .ln{color:var(--lit)}
 html:not(.perf) body #main #dLfoBody .lfob>.lfoCtl{display:flex!important;justify-content:space-between;align-items:center;gap:14px}
 html:not(.perf) body #main #dLfoBody .lfob>.fxpre>label.f{min-width:0}
 
@@ -5261,7 +5278,7 @@ const PW_SVG_P='<svg viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7.1 6.6a
  /* bottom of Performance mode: Sequencer or LFO, shown in place (the real panels, docked — no drawers) */
  {let bt='seq';try{bt=localStorage.getItem('microdose.perfBottom')||'seq'}catch(_){}
   const showBt=v=>{bt=v==='lfo'?v:'seq';const r=$('#mpg .mpr3');if(r)r.dataset.bt=bt;$$('#mpg .mpbt [data-bt]').forEach(b=>{b.classList.toggle('on',b.dataset.bt===bt);b.setAttribute('aria-selected',String(b.dataset.bt===bt));});try{localStorage.setItem('microdose.perfBottom',bt)}catch(_){}requestAnimationFrame(()=>{try{window.__mpFit&&window.__mpFit()}catch(_){}});
-   if(bt==='lfo')requestAnimationFrame(()=>{try{window.dispatchEvent(new Event('resize'))}catch(_){}try{window.__lfoRefresh&&window.__lfoRefresh()}catch(_){}});};
+   if(bt==='lfo')requestAnimationFrame(()=>{try{window.__lfoRefresh&&window.__lfoRefresh()}catch(_){}});};
   window.__mpShowBt=showBt;$$('#mpg .mpbt [data-bt]').forEach(b=>b.onclick=()=>showBt(b.dataset.bt));showBt(bt);}
  window.__perfStep=i=>{const el=$('#mpbl');if(!el||!document.documentElement.classList.contains('perf'))return;if(mpLast>=0&&el.children[mpLast])el.children[mpLast].classList.remove('now');mpLast=-1;
   if(i>=0){const pg=Math.floor(i/16);if(pg!==mpPg){mpPg=pg;window.__mpSeq();}if(el.children[i%16]){el.children[i%16].classList.add('now');mpLast=i%16;}}};
@@ -6020,7 +6037,7 @@ setTimeout(()=>{
   if(head){const hz=document.documentElement.classList.contains('perf')?'':dr.offsetHeight>600?'1.2':'1';if(head.style.zoom!==hz)head.style.zoom=hz;}   /* same header size as the Sequencer */
   const cs=getComputedStyle(body),cw=body.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),avH=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
   if(dr.id==='dSet')w.querySelectorAll('.banks .kns').forEach(k=>{const n=[...k.children].filter(e=>getComputedStyle(e).display!=='none').length;k.style.setProperty('--kc',String(n<=5?Math.max(1,n):Math.ceil(n/2)));});   /* even rows: up to 5 knobs in one row, more split into two equal rows */
-  const c=w.cloneNode(true);c.classList.add('zmeasure');c.removeAttribute('style');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform:none;';body.appendChild(c);{const ce=c.querySelector('.lfoEd');if(ce)ce.style.removeProperty('height');}
+  const c=w.cloneNode(true);c.classList.add('zmeasure');c.removeAttribute('style');c.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;transform:none;';body.appendChild(c);{const ce=c.querySelector('.lfoEd');if(ce)ce.style.removeProperty('height');const lb=c.querySelector('.lfob');if(lb)lb.style.removeProperty('height');const ds=c.querySelector('.lfoDst');if(ds&&!document.documentElement.classList.contains('perf'))ds.style.display='none';}   /* the LFO text size never depends on how many targets are connected */
   const compact=document.getElementById('main').classList.contains('seqopen')&&!!w.querySelector('.sec-on');   /* sized to the open section only when one is open; with none open, to the tallest as usual */const banks=eachSection&&!compact?[...c.querySelectorAll('.sec-on,.sec-off')]:[];
   const tall=z=>{c.style.width=(cw/z)+'px';if(!banks.length)return c.offsetHeight*z;let m=0;for(const b of banks){banks.forEach(x=>{x.classList.toggle('sec-on',x===b);x.classList.toggle('sec-off',x!==b);});m=Math.max(m,c.offsetHeight*z);}return m;};
   let lo=ZMIN,hi=document.documentElement.classList.contains('mportrait')?2.6:!document.documentElement.classList.contains('perf')?1.35:ZMAX;   /* Aura: the same text scale as the Sequencer's controls */   /* Aura mode: tall bottom drawers, content may grow further */   /* portrait: drawer content may zoom further, there is height to spare */
@@ -6036,7 +6053,7 @@ setTimeout(()=>{
   w.style.setProperty('--zb',zb.toFixed(3));if(aura&&dr.id==='dSet')w.style.setProperty('--zwh',Math.floor(avH/lo)+'px');
   c.remove();
   /* the LFO curve editor takes all the height that is left */
-  if(aura&&dr.id==='dLfo'){const ed=w.querySelector('.lfoEd');if(ed){ed.style.removeProperty('height');const free=avH-w.offsetHeight*lo;if(free>4)ed.style.setProperty('height',Math.floor(ed.offsetHeight+free/lo-4)+'px','important');try{window.dispatchEvent(new Event('resize'))}catch(_){}}}w.style.setProperty('--z',lo.toFixed(3));if(dr&&dr.id==='dSet'){const m=document.getElementById('main');if(m)m.style.setProperty('--zset',lo.toFixed(3));}
+  if(aura&&dr.id==='dLfo'){const ed=w.querySelector('.lfoEd'),lb=w.querySelector('.lfob');if(ed)ed.style.removeProperty('height');if(lb){lb.style.removeProperty('height');const extra=w.offsetHeight-lb.offsetHeight;lb.style.height=Math.floor(avH/lo-extra-2)+'px';}}   /* fixed height: the curve fills it, the connected list scrolls inside it */w.style.setProperty('--z',lo.toFixed(3));if(dr&&dr.id==='dSet'){const m=document.getElementById('main');if(m)m.style.setProperty('--zset',lo.toFixed(3));}
   for(const nav of w.querySelectorAll(':scope>.snav,.lfoShapes')){nav.style.zoom='';const bs=[...nav.querySelectorAll(':scope>button')];const need=bs.reduce((a,x)=>a+x.scrollWidth,0)+6*Math.max(0,bs.length-1),av=nav.clientWidth;if(av&&need>av)nav.style.zoom=(av/need).toFixed(3);}   /* the icon strip never overflows: it shrinks to fit */
   if(dr.classList.contains('zfit')!==fits)dr.classList.toggle('zfit',fits);try{window.__secPlace&&window.__secPlace()}catch(e){}};
  const setDr=document.getElementById('dSet'),lfoDr=document.getElementById('dLfo');
@@ -6486,14 +6503,34 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
  bank.addEventListener('dblclick',e=>{const el=e.target.closest('[data-lk]');if(!el)return;e.stopPropagation();const k=el.dataset.lk;if(k==='ph')lkSet('ph',0);else{const l=L();if(l.sync)l.div=9;else l.hzT=.45;render();push();}},true);
  // ---- destinations ----
  const pct=d=>(d>0?'+':d<0?'−':'')+Math.round(Math.abs(d)*100)+'%';
- function renderDst(){const l=L();bank.classList.toggle('isbi',!!l.bi);if(!l.dst.length){dstEl.innerHTML='<p class="lfoHint">Drag the dot onto any knob to modulate it. Alt-drag a knob to set the amount, right-click it to remove.</p>';return;}
-  dstEl.innerHTML=l.dst.map((q,i)=>`<div class="ld" data-i="${i}"><span class="ln">${SPEC[q.k]?SPEC[q.k].l:q.k}</span><span class="ls"><i style="--a:${Math.min(.5,.5+q.d/2)};--b:${Math.max(.5,.5+q.d/2)}"></i></span><span class="lv">${pct(q.d)}</span><span class="lnow">–</span><button type="button" class="lx" aria-label="Remove">×</button></div>`).join('');}
+ function renderDst(){const l=L();bank.classList.toggle('isbi',!!l.bi);try{window.__lfoTkSync&&window.__lfoTkSync()}catch(_){}if(!l.dst.length){dstEl.innerHTML=document.documentElement.classList.contains('perf')?'<p class="lfoHint">Drag the dot onto any knob to modulate it. Alt-drag a knob to set the amount, right-click it to remove.</p>':'<p class="lfoHint">Choose a parameter in Modulate to send the LFO to it.</p>';return;}
+  const sk=window.__lfoSelK?window.__lfoSelK():null;dstEl.innerHTML=l.dst.map((q,i)=>`<div class="ld${q.k===sk?' sel':''}" data-i="${i}"><span class="ln">${SPEC[q.k]?SPEC[q.k].l:q.k}</span><span class="ls"><i style="--a:${Math.min(.5,.5+q.d/2)};--b:${Math.max(.5,.5+q.d/2)}"></i></span><span class="lv">${pct(q.d)}</span><span class="lnow">–</span><button type="button" class="lx" aria-label="Remove">×</button></div>`).join('');}
  let sld=null;
  dstEl.addEventListener('pointerdown',e=>{const s=e.target.closest('.ls');if(!s)return;e.preventDefault();const i=+s.closest('.ld').dataset.i;sld={i,s,id:e.pointerId};s.setPointerCapture(e.pointerId);sldMove(e);});
  const sldMove=e=>{if(!sld)return;const r=sld.s.getBoundingClientRect();let d=((e.clientX-r.left)/r.width)*2-1;d=Math.max(-1,Math.min(1,d));if(Math.abs(d)<.03)d=0;L().dst[sld.i].d=Math.round(d*100)/100;const row=sld.s.closest('.ld');row.querySelector('.lv').textContent=pct(d);const ii=sld.s.querySelector('i');ii.style.setProperty('--a',Math.min(.5,.5+d/2));ii.style.setProperty('--b',Math.max(.5,.5+d/2));push();};
  dstEl.addEventListener('pointermove',sldMove);dstEl.addEventListener('pointerup',()=>{sld=null;});dstEl.addEventListener('pointercancel',()=>{sld=null;});
  dstEl.addEventListener('click',e=>{const x=e.target.closest('.lx');if(!x)return;L().dst.splice(+x.closest('.ld').dataset.i,1);render();push();});
  const addDst=k=>{if(!okKey(k))return;const l=L();if(l.dst.some(q=>q.k===k))return;if(l.dst.length>=8)l.dst.shift();l.dst.push({k,d:.35});if(!l.pw){l.pw=1;lcd('LFO','on');}render();push();};
+ // ---- pick a parameter (Aura): the drawer covers the panel, so instead of dragging, choose the target from a list and its knob appears here ----
+ let selK=null;const GN={kvoice:'Voice',kdrv:'Drive',keq:'EQ',kcp:'Compressor',kdly:'Delay',kmod:'Mod FX',krv:'Reverb',ksc:'Pump',kvin:'Vintage',ktr:'Groove'};
+ const tg=document.createElement('div');tg.className='fxpre lfoShapes lfoshp lfoTgt';
+ tg.innerHTML='<label class="f">Modulate<select id="lfoK"><option value="">Choose a parameter…</option>'+Object.keys(KN).map(g=>{const ks=KN[g].filter(a=>okKey(a[0]));return ks.length?`<optgroup label="${GN[g]||g}">`+ks.map(a=>`<option value="${a[0]}">${GN[g]||g} · ${a[1]}</option>`).join('')+'</optgroup>':'';}).join('')+'</select></label><button type="button" class="fxp" data-tk="-1" aria-label="Previous parameter">◀</button><button type="button" class="fxn" data-tk="1" aria-label="Next parameter">▶</button><button type="button" class="favb shsp" tabindex="-1" aria-hidden="true"></button><button type="button" class="favb shsp" tabindex="-1" aria-hidden="true"></button>';
+ const tkBox=document.createElement('div');tkBox.className='lfoTk';
+ bank.insertBefore(tg,dstEl);bank.insertBefore(tkBox,dstEl);
+ const tkSel=tg.querySelector('select');
+ const refit=()=>requestAnimationFrame(()=>{try{window.__fitDrawers&&window.__fitDrawers()}catch(_){}});
+ const showTk=()=>{refit();tkBox.innerHTML='';tkBox.classList.toggle('empty',!selK);if(tkSel.value!==(selK||'')){tkSel.value=selK||'';tkSel.dispatchEvent(new Event('change'));}
+  if(!selK)return;const src=[...document.querySelectorAll(`.kn[data-k="${selK}"]`)].find(e=>!e.closest('#dLfo'));if(!src)return;
+  const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('.mr,.mv').forEach(x=>x.remove());c.classList.remove('lfom','kact','lfoHover');c.classList.add('lfoTkn');c.style.removeProperty('display');tkBox.appendChild(c);
+  const ab=document.createElement('button');ab.type='button';ab.className='lfoAdd';tkBox.appendChild(ab);tkBtn();
+  try{drawK(selK)}catch(_){}markKnobs();refit();};
+ const tkBtn=()=>{const ab=tkBox.querySelector('.lfoAdd');if(!ab||!selK)return;const on=L().dst.some(q=>q.k===selK);ab.classList.toggle('on',on);ab.setAttribute('aria-pressed',String(on));ab.textContent=on?'Modulated · remove':'Modulate with LFO';};
+ tkBox.addEventListener('click',e=>{if(!e.target.closest('.lfoAdd')||!selK)return;const l=L(),i=l.dst.findIndex(q=>q.k===selK);if(i>=0){l.dst.splice(i,1);render();push();}else{addDst(selK);try{lcd('LFO →',SPEC[selK].l)}catch(_){}}tkBtn();});
+ const pickK=k=>{if(!k||!okKey(k)){selK=null;showTk();renderDst();return;}selK=k;showTk();renderDst();};   /* choosing only shows the knob; the button under it connects the LFO */
+ tkSel.addEventListener('change',()=>{const v=tkSel.value||null;if(v!==selK)pickK(v);});
+ tg.addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;const vs=[...tkSel.options].map(o=>o.value).filter(Boolean),n=vs.length;let i=vs.indexOf(selK||'');i=i<0?(+b.dataset.tk>0?0:n-1):(i+ +b.dataset.tk+n)%n;pickK(vs[i]);});   /* browse: shows each knob, connects nothing */
+ dstEl.addEventListener('click',e=>{if(e.target.closest('.lx,.ls'))return;const row=e.target.closest('.ld');if(!row)return;const q=L().dst[+row.dataset.i];if(q)pickK(q.k);});
+ window.__lfoSelK=()=>selK;window.__lfoTkSync=()=>{const l=L();if(selK&&!okKey(selK))selK=null;if(!selK&&l.dst.length)selK=l.dst[l.dst.length-1].k;const has=!!tkBox.querySelector(`.kn[data-k="${selK}"]`);if(!selK&&tkBox.firstChild||selK&&!has)showTk();else tkBtn();};
  // ---- drag the dot onto a knob ----
  const grab=bank.querySelector('.lfoGrab');let dd=null;
  grab.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();if(dd)endG();const g=document.createElement('div');g.className='lfoGhost';document.body.appendChild(g);dd={g,id:e.pointerId,tgt:null};grab.setPointerCapture(e.pointerId);document.body.classList.add('lfodrag');moveG(e);});
@@ -6544,7 +6581,7 @@ try{L();if(H.lfo.last!=null)H.lfo.last=histSnap('lfo');histBtns()}catch(e){}lTab
   const mark=i=>{hi=i;pop.querySelectorAll('.co').forEach((e,j)=>e.classList.toggle('hi',j===i));const e=pop.querySelectorAll('.co')[i];if(e)e.scrollIntoView({block:'nearest'});};
   const row=(sel,o)=>{if(sel.id==='lfoShp'){const n=o.value;let d='';if(n&&window.__lfoShapeAt){for(let i=0;i<=48;i++){const x=i/48,y=Math.max(0,Math.min(1,window.__lfoShapeAt(n,Math.min(x,.9999))));d+=(i?'L':'M')+(2+x*44).toFixed(1)+' '+(17-y*14).toFixed(1);}}return (d?`<i class="cshp"><svg viewBox="0 0 48 20"><path d="${d}"/></svg></i>`:'<i class="cshp"></i>')+`<span class="ct">${o.textContent}</span>`;}const fv=sel.__fav;if(!fv||!fv.can(o.value))return o.textContent;const on=fv.has(o.value),mine=/^u:/.test(o.value);return `<span class="ct">${o.textContent.replace(/^★ /,'')}</span>${mine?`<i class="cdel" data-v="${o.value}" role="button" title="Delete this preset">✕</i>`:''}<i class="cstar${on?' on':''}" data-v="${o.value}" role="button" title="${on?'Remove from':'Add to'} favourites">${STAR_S}</i>`;};
   const favH=()=>{const g=[...pop.querySelectorAll('.cg')];if(!g.length)return 0;const f=g[0].textContent.startsWith('★');const t=f?g[1]:g[0];return t?t.offsetTop:(f?pop.scrollHeight:0);};
-  const open=(sel,anc,keep)=>{if(openSel===sel&&!keep){close();return;}close();if(!keep)fold=null;openSel=sel;lastAnc=anc||null;sel.__cb.classList.add('open');pop.classList.toggle('big',sel.id==='snd'||sel.id==='pre'||sel.id==='lfoU'||sel.id==='lfoShp');items=[];let h='';
+  const open=(sel,anc,keep)=>{if(openSel===sel&&!keep){close();return;}close();if(!keep)fold=null;openSel=sel;lastAnc=anc||null;sel.__cb.classList.add('open');pop.classList.toggle('big',sel.id==='snd'||sel.id==='pre'||sel.id==='lfoU'||sel.id==='lfoShp'||sel.id==='lfoK');items=[];let h='';
    /* pattern menu: a folder per maqam; click a maqam to see its patterns */
    const gs=sel.id==='pre'?[...sel.children].filter(n=>n.tagName==='OPTGROUP'):null;
    if(gs&&fold==null){gs.forEach((g,gi)=>{const has=[...g.children].some(o=>o.selected);h+=`<div class="co cfold${has?' sel':''}" data-i="${items.length}"><span class="ct">${g.label}</span><i class="carr">›</i></div>`;items.push({f:gi,v:has?sel.value:undefined});});}
