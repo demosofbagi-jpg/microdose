@@ -6,7 +6,7 @@ on:
 
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: macos-latest
     permissions:
       contents: write
     steps:
